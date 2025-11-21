@@ -37,6 +37,7 @@ npm run test:e2e      # Run end-to-end tests
 
 ```bash
 npm run lint          # Run ESLint with auto-fix
+npm run types         # Run typecheck
 npm run format        # Format code with Prettier
 ```
 
@@ -65,4 +66,11 @@ The application follows NestJS modular architecture:
 
 ### Rules
 
-Always use context7 when I need code generation, setup or configuration steps, or library/API documentation. This means you should automatically use the Context7 MCP tools to resolve library id and get library docs without me having to explicitly ask.
+- Always install application dependencies with -E flag, we want them to be pinned
+  to a specific version. Dev dependencies don't need to be pinned.
+
+- Always use context7 when I need code generation, setup or configuration steps, or library/API documentation. This means you should automatically use the Context7 MCP tools to resolve library id and get library docs without me having to explicitly ask.
+
+- After making code changes, run typecheck and lint and fix errors
+
+- Don't use explicit 'any' type. Use unknown and handle different outputs.
