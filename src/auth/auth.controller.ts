@@ -7,6 +7,7 @@ import {
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import type {
   Response as ExpressResponse,
   Request as ExpressRequest,
@@ -25,6 +26,12 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   @UseGuards(LocalAuthGuard)
+  @Throttle({
+    default: {
+      limit: parseInt(process.env.THROTTLE_LOGIN_LIMIT ?? '5', 10),
+      ttl: parseInt(process.env.THROTTLE_TTL ?? '60000', 10),
+    },
+  })
   login(
     @Req() req: ExpressRequest,
     @Res({ passthrough: true }) res: ExpressResponse,
@@ -52,6 +59,12 @@ export class AuthController {
 
   @Post('refresh')
   @HttpCode(200)
+  @Throttle({
+    default: {
+      limit: parseInt(process.env.THROTTLE_REFRESH_LIMIT ?? '10', 10),
+      ttl: parseInt(process.env.THROTTLE_TTL ?? '60000', 10),
+    },
+  })
   refresh(
     @Req() req: ExpressRequest,
     @Res({ passthrough: true }) res: ExpressResponse,

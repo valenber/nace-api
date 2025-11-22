@@ -174,4 +174,35 @@ describe('AuthController (e2e)', () => {
       return request(app.getHttpServer()).post('/auth/logout').expect(401);
     });
   });
+
+  describe('Rate Limiting', () => {
+    it('should block login after 5 attempts', async () => {
+      const server = app.getHttpServer();
+
+      // Make 5 login attempts (should all go through)
+      for (let i = 0; i < 5; i++) {
+        await request(server)
+          .post('/auth/login')
+          .send({ username: 'john', password: 'wrongpassword' });
+      }
+
+      // 6th attempt should be rate limited
+      return request(server)
+        .post('/auth/login')
+        .send({ username: 'john', password: 'wrongpassword' })
+        .expect(429);
+    });
+
+    it('should block refresh after 10 attempts', async () => {
+      const server = app.getHttpServer();
+
+      // Make 10 refresh attempts (should all go through)
+      for (let i = 0; i < 10; i++) {
+        await request(server).post('/auth/refresh').send({});
+      }
+
+      // 11th attempt should be rate limited
+      return request(server).post('/auth/refresh').send({}).expect(429);
+    });
+  });
 });
