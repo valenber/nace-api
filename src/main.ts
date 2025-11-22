@@ -1,8 +1,10 @@
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import { json, urlencoded } from 'express';
+import { logger } from './logger/logger.config';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 // Validate JWT secret in production
 if (
@@ -10,19 +12,34 @@ if (
   (!process.env.JWT_SECRET ||
     process.env.JWT_SECRET === 'DO_NOT_USE_THIS_VALUE_IN_PRODUCTION')
 ) {
-  console.error(
-    '🚨 SECURITY ERROR: JWT_SECRET must be set to a secure value in production!',
-  );
-  console.error('Generate a secure secret with: openssl rand -base64 32');
+  logger.error({
+    event: 'security_config_error',
+    issue: 'weak_jwt_secret',
+    env: process.env.NODE_ENV,
+  });
   process.exit(1);
 }
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const port = process.env.PORT ?? 3000;
+
+  logger.info({
+    event: 'app_starting',
+    port,
+    env: process.env.NODE_ENV || 'development',
+    nodeVersion: process.version,
+  });
+
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    logger: false, // Disable NestJS default logger
+  });
+
+  // Global exception filter for logging
+  app.useGlobalFilters(new HttpExceptionFilter());
 
   // Security: Limit request payload size (prevent DoS via large payloads)
-  app.use(json({ limit: '10kb' }));
-  app.use(urlencoded({ limit: '10kb', extended: true }));
+  app.useBodyParser('json', { limit: '10kb' });
+  app.useBodyParser('urlencoded', { limit: '10kb', extended: true });
 
   // Security: Set security headers
   app.use(helmet());
@@ -30,9 +47,19 @@ async function bootstrap() {
   // Parse cookies
   app.use(cookieParser());
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(port);
+
+  logger.info({
+    event: 'app_ready',
+    port,
+    url: `http://localhost:${port}`,
+  });
 }
-bootstrap().catch((error) => {
-  console.error('Failed to start application:', error);
+bootstrap().catch((error: unknown) => {
+  logger.error({
+    event: 'app_start_failed',
+    error: error instanceof Error ? error.message : String(error),
+    stack: error instanceof Error ? error.stack : undefined,
+  });
   process.exit(1);
 });

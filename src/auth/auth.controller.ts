@@ -16,8 +16,14 @@ import { LocalAuthGuard } from './local-auth.guard';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { AuthService } from './auth.service';
 import { cookieMaxAge, COOKIE_NAMES } from './constants';
+import { securityLogger } from '../logger/logger.config';
+import { User } from 'src/user/user.entity';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
+
+interface AuthedRequest extends ExpressRequest {
+  user: Omit<User, 'password'>;
+}
 
 @Controller('auth')
 export class AuthController {
@@ -33,12 +39,11 @@ export class AuthController {
     },
   })
   login(
-    @Req() req: ExpressRequest,
+    @Req() req: AuthedRequest,
     @Res({ passthrough: true }) res: ExpressResponse,
   ) {
-    const tokens = this.authService.login(
-      req.user as { id: number; username: string },
-    );
+    const user = req.user;
+    const tokens = this.authService.login(user);
 
     res.cookie(ACCESS_TOKEN, tokens.access_token, {
       httpOnly: true,
@@ -52,6 +57,13 @@ export class AuthController {
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
       maxAge: cookieMaxAge.refreshToken,
+    });
+
+    securityLogger.info({
+      event: 'login_success',
+      userId: user.id,
+      username: user.username,
+      ip: req.ip,
     });
 
     return { message: 'Login successful' };
@@ -72,6 +84,11 @@ export class AuthController {
     const refreshToken: unknown = req.cookies?.[REFRESH_TOKEN];
 
     if (typeof refreshToken !== 'string') {
+      securityLogger.warn({
+        event: 'token_refresh_failed',
+        reason: 'missing_refresh_token',
+        ip: req.ip,
+      });
       throw new UnauthorizedException('Refresh token not found');
     }
 
@@ -96,15 +113,35 @@ export class AuthController {
       maxAge: cookieMaxAge.refreshToken,
     });
 
+    securityLogger.info({
+      event: 'token_refreshed',
+      userId: payload.sub,
+      username: payload.username,
+      ip: req.ip,
+    });
+
     return { message: 'Tokens refreshed' };
   }
 
   @Post('logout')
   @HttpCode(200)
   @UseGuards(JwtAuthGuard)
-  logout(@Res({ passthrough: true }) res: ExpressResponse) {
+  logout(
+    @Req() req: AuthedRequest,
+    @Res({ passthrough: true }) res: ExpressResponse,
+  ) {
+    const user = req.user;
+
     res.clearCookie(ACCESS_TOKEN);
     res.clearCookie(REFRESH_TOKEN);
+
+    securityLogger.info({
+      event: 'logout',
+      userId: user.id,
+      username: user.username,
+      ip: req.ip,
+    });
+
     return { message: 'Logout successful' };
   }
 }

@@ -2,6 +2,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UserService } from '../user/user.service';
 import { jwtConstants } from './constants';
+import { securityLogger } from '../logger/logger.config';
 
 @Injectable()
 export class AuthService {
@@ -70,8 +71,19 @@ export class AuthService {
         };
       }
 
+      securityLogger.warn({
+        event: 'token_validation_failed',
+        reason: 'invalid_payload',
+      });
       throw new UnauthorizedException('Invalid token payload');
-    } catch {
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error;
+      }
+      securityLogger.warn({
+        event: 'token_validation_failed',
+        reason: 'expired_or_malformed',
+      });
       throw new UnauthorizedException('Invalid refresh token');
     }
   }
