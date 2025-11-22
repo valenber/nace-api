@@ -45,6 +45,47 @@ async function bootstrap() {
     });
   }
 
+  // Security: CORS configuration
+  // In development: Allow all origins for localhost testing
+  // In production: Require ALLOWED_ORIGINS environment variable
+  app.enableCors({
+    origin: (origin, callback) => {
+      // In development, allow all origins for localhost testing
+      if (process.env.NODE_ENV !== 'production') {
+        callback(null, true);
+        return;
+      }
+
+      // In production, require ALLOWED_ORIGINS to be set
+      const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || [];
+
+      if (allowedOrigins.length === 0) {
+        logger.error({
+          event: 'cors_config_error',
+          message: 'ALLOWED_ORIGINS not set in production',
+          env: process.env.NODE_ENV,
+        });
+        callback(new Error('CORS not configured'));
+        return;
+      }
+
+      // Allow requests with no origin (like mobile apps, curl, postman)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        logger.warn({
+          event: 'cors_blocked',
+          origin,
+          allowedOrigins,
+        });
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true, // Allow cookies
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });
+
   // Global exception filter for logging
   app.useGlobalFilters(new HttpExceptionFilter());
 
