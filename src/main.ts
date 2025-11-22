@@ -34,6 +34,17 @@ async function bootstrap() {
     logger: false, // Disable NestJS default logger
   });
 
+  // Security: Trust proxy headers when behind load balancer/CDN (Cloudflare)
+  // This ensures req.ip returns the real client IP, not the proxy IP
+  // Critical for rate limiting and security logging to work correctly
+  if (process.env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+    logger.info({
+      event: 'trust_proxy_enabled',
+      message: 'Trusting first proxy for X-Forwarded-For headers',
+    });
+  }
+
   // Global exception filter for logging
   app.useGlobalFilters(new HttpExceptionFilter());
 
