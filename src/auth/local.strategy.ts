@@ -8,15 +8,20 @@ import type { User } from '../user/user.entity';
 @Injectable()
 export class LocalStrategy extends PassportStrategy(Strategy) {
   constructor(private authService: AuthService) {
-    super();
+    super({
+      usernameField: 'email', // Use email instead of username
+    });
   }
 
-  validate(username: string, password: string): Omit<User, 'password'> {
-    const user = this.authService.validateUser(username, password);
+  async validate(
+    email: string,
+    password: string,
+  ): Promise<Omit<User, 'passwordHash'>> {
+    const user = await this.authService.validateUser(email, password);
     if (!user) {
       securityLogger.warn({
         event: 'login_failed',
-        username,
+        email,
         reason: 'invalid_credentials',
       });
       throw new UnauthorizedException();

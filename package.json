@@ -21,6 +21,7 @@
     "types": "tsc --noEmit"
   },
   "dependencies": {
+    "@knaadh/nestjs-drizzle-postgres": "1.2.0",
     "@nestjs/common": "11.1.9",
     "@nestjs/core": "11.0.1",
     "@nestjs/jwt": "11.0.1",
@@ -28,12 +29,14 @@
     "@nestjs/platform-express": "11.0.1",
     "@nestjs/throttler": "6.4.0",
     "cookie-parser": "1.4.7",
+    "drizzle-orm": "0.44.7",
     "helmet": "8.1.0",
     "passport": "0.7.0",
     "passport-jwt": "4.0.1",
     "passport-local": "1.0.0",
     "pino": "10.1.0",
     "pino-http": "11.0.0",
+    "postgres": "3.4.7",
     "reflect-metadata": "0.2.2",
     "rotating-file-stream": "3.2.7",
     "rxjs": "7.8.1"
@@ -51,6 +54,7 @@
     "@types/passport-jwt": "4.0.1",
     "@types/passport-local": "1.0.38",
     "@types/supertest": "^6.0.2",
+    "drizzle-kit": "^0.31.7",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.2.2",

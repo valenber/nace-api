@@ -22,7 +22,7 @@ import { User } from 'src/user/user.entity';
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
 interface AuthedRequest extends ExpressRequest {
-  user: Omit<User, 'password'>;
+  user: Omit<User, 'passwordHash'>;
 }
 
 @Controller('auth')
@@ -62,7 +62,7 @@ export class AuthController {
     securityLogger.info({
       event: 'login_success',
       userId: user.id,
-      username: user.username,
+      email: user.email,
       ip: req.ip,
     });
 
@@ -96,7 +96,7 @@ export class AuthController {
 
     const tokens = this.authService.login({
       id: payload.sub,
-      username: payload.username,
+      email: payload.email,
     });
 
     res.cookie(ACCESS_TOKEN, tokens.access_token, {
@@ -116,7 +116,7 @@ export class AuthController {
     securityLogger.info({
       event: 'token_refreshed',
       userId: payload.sub,
-      username: payload.username,
+      email: payload.email,
       ip: req.ip,
     });
 
@@ -138,7 +138,7 @@ export class AuthController {
     securityLogger.info({
       event: 'logout',
       userId: user.id,
-      username: user.username,
+      email: user.email,
       ip: req.ip,
     });
 

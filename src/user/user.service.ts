@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { User, users } from './user.entity';
+import { User } from './user.entity';
 
 @Injectable()
 export class UserService {
-  findOne(username: string): User | undefined {
-    return users.find((user) => user.username === username);
+  // TODO: This will be replaced with database query after DatabaseModule is set up
+  findOne(_email: string): Promise<User | undefined> {
+    // Temporary: will be replaced with Drizzle query
+    return Promise.resolve(undefined);
   }
 }

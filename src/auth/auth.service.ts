@@ -3,6 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import { UserService } from '../user/user.service';
 import { jwtConstants } from './constants';
 import { securityLogger } from '../logger/logger.config';
+import { User } from '../user/user.entity';
 
 @Injectable()
 export class AuthService {
@@ -11,42 +12,42 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  validateUser(
-    username: string,
+  async validateUser(
+    email: string,
     password: string,
-  ): { id: number; username: string } | null {
-    const user = this.userService.findOne(username);
-    if (user && user.password === password) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { password: _password, ...result } = user;
+  ): Promise<Omit<User, 'passwordHash'> | null> {
+    const user = await this.userService.findOne(email);
+    // TODO: Replace with bcrypt comparison after password hashing is implemented
+    if (user && user.passwordHash === password) {
+      const { passwordHash: _passwordHash, ...result } = user;
       return result;
     }
     return null;
   }
 
-  login(user: { id: number; username: string }) {
-    const payload = { username: user.username, sub: user.id };
+  login(user: { id: string; email: string }) {
+    const payload = { email: user.email, sub: user.id };
     return {
       access_token: this.generateAccessToken(payload),
       refresh_token: this.generateRefreshToken(payload),
     };
   }
 
-  generateAccessToken(payload: { username: string; sub: number }): string {
+  generateAccessToken(payload: { email: string; sub: string }): string {
     return this.jwtService.sign(payload, {
       expiresIn: jwtConstants.accessTokenExpiry,
     });
   }
 
-  generateRefreshToken(payload: { username: string; sub: number }): string {
+  generateRefreshToken(payload: { email: string; sub: string }): string {
     return this.jwtService.sign(payload, {
       expiresIn: jwtConstants.refreshTokenExpiry,
     });
   }
 
   validateRefreshToken(token: string): {
-    username: string;
-    sub: number;
+    email: string;
+    sub: string;
     iat: number;
     exp: number;
   } {
@@ -58,14 +59,14 @@ export class AuthService {
       if (
         typeof payload === 'object' &&
         payload !== null &&
-        'username' in payload &&
+        'email' in payload &&
         'sub' in payload &&
-        typeof payload.username === 'string' &&
-        typeof payload.sub === 'number'
+        typeof payload.email === 'string' &&
+        typeof payload.sub === 'string'
       ) {
         return payload as {
-          username: string;
-          sub: number;
+          email: string;
+          sub: string;
           iat: number;
           exp: number;
         };
