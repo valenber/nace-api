@@ -15,7 +15,17 @@ import { jwtConstants } from './constants';
     UserModule,
     JwtModule.register({
       secret: jwtConstants.secret,
-      signOptions: { expiresIn: jwtConstants.accessTokenExpiry },
+      signOptions: {
+        expiresIn: jwtConstants.accessTokenExpiry,
+        algorithm: 'HS256', // Explicitly set algorithm to prevent algorithm substitution attacks
+        issuer: 'nace-api',
+        audience: 'nace-api-users',
+      },
+      verifyOptions: {
+        algorithms: ['HS256'], // Only allow HS256, reject other algorithms
+        issuer: 'nace-api',
+        audience: 'nace-api-users',
+      },
     }),
   ],
   controllers: [AuthController],

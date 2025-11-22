@@ -18,6 +18,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       ]),
       ignoreExpiration: false,
       secretOrKey: jwtConstants.secret,
+      algorithms: ['HS256'], // Only accept HS256 algorithm
+      issuer: 'nace-api', // Verify issuer claim
+      audience: 'nace-api-users', // Verify audience claim
     });
   }
 
