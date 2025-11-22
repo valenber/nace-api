@@ -26,11 +26,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       typeof payload === 'object' &&
       payload !== null &&
       'sub' in payload &&
-      'username' in payload &&
-      typeof payload.sub === 'number' &&
-      typeof payload.username === 'string'
+      'email' in payload &&
+      typeof payload.sub === 'string' &&
+      typeof payload.email === 'string'
     ) {
-      return { id: payload.sub, username: payload.username };
+      return { id: payload.sub, email: payload.email };
     }
     return null;
   }

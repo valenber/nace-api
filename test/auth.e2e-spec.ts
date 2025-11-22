@@ -5,11 +5,18 @@ import { App } from 'supertest/types';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './../src/app.module';
 import { COOKIE_NAMES } from './../src/auth/constants';
+import { seedTestData } from './setup/seed-test-data';
+import { TEST_USER } from './fixtures/test-users';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
 describe('AuthController (e2e)', () => {
   let app: INestApplication<App>;
+
+  beforeAll(async () => {
+    // Seed test user before all tests
+    await seedTestData();
+  });
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
@@ -29,7 +36,7 @@ describe('AuthController (e2e)', () => {
     it('should set cookies and return success message when credentials are valid', () => {
       return request(app.getHttpServer())
         .post('/auth/login')
-        .send({ username: 'john', password: 'changeme' })
+        .send({ email: TEST_USER.email, password: TEST_USER.password })
         .expect(200)
         .expect((res) => {
           expect(res.body).toEqual({ message: 'Login successful' });
@@ -43,14 +50,14 @@ describe('AuthController (e2e)', () => {
     it('should return 401 when password is invalid', () => {
       return request(app.getHttpServer())
         .post('/auth/login')
-        .send({ username: 'john', password: 'wrongpassword' })
+        .send({ email: TEST_USER.email, password: 'wrongpassword' })
         .expect(401);
     });
 
-    it('should return 401 when username is invalid', () => {
+    it('should return 401 when email is invalid', () => {
       return request(app.getHttpServer())
         .post('/auth/login')
-        .send({ username: 'invaliduser', password: 'changeme' })
+        .send({ email: 'invalid@example.com', password: TEST_USER.password })
         .expect(401);
     });
 
@@ -61,17 +68,17 @@ describe('AuthController (e2e)', () => {
         .expect(401);
     });
 
-    it('should return 401 when username is missing', () => {
+    it('should return 401 when email is missing', () => {
       return request(app.getHttpServer())
         .post('/auth/login')
-        .send({ password: 'changeme' })
+        .send({ password: TEST_USER.password })
         .expect(401);
     });
 
     it('should return 401 when password is missing', () => {
       return request(app.getHttpServer())
         .post('/auth/login')
-        .send({ username: 'john' })
+        .send({ email: TEST_USER.email })
         .expect(401);
     });
   });
@@ -81,7 +88,7 @@ describe('AuthController (e2e)', () => {
       // First login to get tokens
       const loginRes = await request(app.getHttpServer())
         .post('/auth/login')
-        .send({ username: 'john', password: 'changeme' });
+        .send({ email: TEST_USER.email, password: TEST_USER.password });
 
       const cookies: unknown = loginRes.headers['set-cookie'];
       const cookieArray = Array.isArray(cookies) ? cookies : [cookies];
@@ -142,7 +149,7 @@ describe('AuthController (e2e)', () => {
       // First login to get tokens
       const loginRes = await request(app.getHttpServer())
         .post('/auth/login')
-        .send({ username: 'john', password: 'changeme' });
+        .send({ email: TEST_USER.email, password: TEST_USER.password });
 
       const cookies: unknown = loginRes.headers['set-cookie'];
       const cookieArray = Array.isArray(cookies) ? cookies : [cookies];
@@ -183,13 +190,13 @@ describe('AuthController (e2e)', () => {
       for (let i = 0; i < 5; i++) {
         await request(server)
           .post('/auth/login')
-          .send({ username: 'john', password: 'wrongpassword' });
+          .send({ email: TEST_USER.email, password: 'wrongpassword' });
       }
 
       // 6th attempt should be rate limited
       return request(server)
         .post('/auth/login')
-        .send({ username: 'john', password: 'wrongpassword' })
+        .send({ email: TEST_USER.email, password: 'wrongpassword' })
         .expect(429);
     });
 

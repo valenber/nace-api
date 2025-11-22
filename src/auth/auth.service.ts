@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UserService } from '../user/user.service';
+import { PasswordService } from './password.service';
 import { jwtConstants } from './constants';
 import { securityLogger } from '../logger/logger.config';
 import { User } from '../user/user.entity';
@@ -10,6 +11,7 @@ export class AuthService {
   constructor(
     private userService: UserService,
     private jwtService: JwtService,
+    private passwordService: PasswordService,
   ) {}
 
   async validateUser(
@@ -17,8 +19,10 @@ export class AuthService {
     password: string,
   ): Promise<Omit<User, 'passwordHash'> | null> {
     const user = await this.userService.findOne(email);
-    // TODO: Replace with bcrypt comparison after password hashing is implemented
-    if (user && user.passwordHash === password) {
+    if (
+      user &&
+      (await this.passwordService.compare(password, user.passwordHash))
+    ) {
       const { passwordHash: _passwordHash, ...result } = user;
       return result;
     }

@@ -2,200 +2,59 @@
 
 ## Overview
 
-This application implements JWT-based authentication using Passport.js and NestJS. The system uses HttpOnly cookies for token storage and implements refresh token rotation for enhanced security. User credentials are hardcoded for initial development.
+JWT-based authentication using Passport.js and NestJS with email-based login, bcrypt password hashing, and HttpOnly cookie storage.
 
-## Architecture
+## Implementation
 
 ### Authentication Flow
 
-**Login Process:**
-
-1. Client sends POST `/auth/login` with username and password
-2. LocalAuthGuard triggers Passport's LocalStrategy
-3. LocalStrategy validates credentials via AuthService
-4. AuthService generates access token (30min) and refresh token (7 days)
-5. Server sets HttpOnly cookies for both tokens
-6. Returns 200 OK with success message
-
-**Token Refresh Process:**
-
-1. Client sends POST `/auth/refresh` with refresh token cookie
-2. Server validates refresh token
-3. Server generates new access and refresh tokens (rotation)
-4. Server sets new HttpOnly cookies
-5. Returns 200 OK with success message
-
-**Logout Process:**
-
-1. Client sends POST `/auth/logout` with access token cookie
-2. JwtAuthGuard validates access token
-3. Server clears both token cookies
-4. Returns 200 OK with success message
-
-**Protected Endpoint Access:**
-
-1. Client sends request with access token cookie
-2. JwtAuthGuard validates access token via JwtStrategy
-3. On success: request proceeds with user attached to `req.user`
-4. On failure: 401 Unauthorized response
+1. **Login**: POST `/auth/login` with email/password → validates with bcrypt → returns JWT tokens in HttpOnly cookies
+2. **Refresh**: POST `/auth/refresh` with refresh token cookie → rotates tokens → returns new cookies
+3. **Logout**: POST `/auth/logout` with access token cookie → clears cookies
+4. **Protected Routes**: JwtAuthGuard validates access token from cookie
 
 ### Components
 
-**Core Services:**
+- **UserService**: Database queries via Drizzle ORM (Neon PostgreSQL)
+- **AuthService**: Credential validation with bcrypt, JWT generation
+- **PasswordService**: bcrypt hashing
+- **LocalStrategy**: Email/password validation (configured with `usernameField: 'email'`)
+- **JwtStrategy**: JWT validation from cookies
+- **LocalAuthGuard**: Protects login endpoint
+- **JwtAuthGuard**: Protects authenticated endpoints
 
-- **UserService**: Manages user data and provides lookup by username
-- **AuthService**: Validates credentials and generates JWT tokens
+### Database
 
-**Strategies:**
+**Users table** (Neon PostgreSQL):
 
-- **LocalStrategy**: Validates username/password credentials
-- **JwtStrategy**: Validates JWT access tokens from cookies
+- UUID primary keys (non-enumerable)
+- Email (unique)
+- Password hash (bcrypt)
+- Active/verified flags
+- Timestamps (created, updated, last login)
 
-**Guards:**
+### Security Features
 
-- **LocalAuthGuard**: Protects login endpoint, triggers credential validation
-- **JwtAuthGuard**: Protects authenticated endpoints, validates JWT tokens
+- **Passwords**: bcrypt with salting
+- **Tokens**: Access (30min), Refresh (7 days), rotation on refresh
+- **Cookies**: HttpOnly, SameSite=strict, Secure (production)
+- **Rate Limiting**: 5 login/min, 10 refresh/min per IP
+- **Headers**: Helmet (CSP, XSS protection, etc.)
+- **Logging**: Structured JSON logs with security events
+- **JWT Secret**: Validated on startup (production check)
 
-**Controller:**
+### Test Data
 
-- **AuthController**: Exposes `/auth/login`, `/auth/refresh`, `/auth/logout` endpoints
+E2E tests use seeded user: `ruby@lennox.co.uk` / `Test1234!` (Neon development branch)
 
-## Security Model
+## Limitations / Future Improvements
 
-### Token Management
-
-- **Access tokens**: 30-minute expiration, stored in HttpOnly cookie
-- **Refresh tokens**: 7-day expiration, stored in HttpOnly cookie
-- **Token rotation**: New refresh token issued on each refresh request
-- **Stateless**: Tokens are self-contained, no server-side storage
-
-### Cookie Configuration
-
-- `httpOnly: true` - Prevents JavaScript access (XSS protection)
-- `secure: true` - HTTPS only (production)
-- `sameSite: 'strict'` - CSRF protection
-- Automatic inclusion in requests
-
-### Security Considerations
-
-- Passwords stored in plain text (development only - requires bcrypt implementation)
-- Password field excluded from authentication responses
-- Failed authentication returns 401 without revealing username/password validity
-- Token rotation limits exposure window if refresh token is compromised
-- Cannot revoke tokens before expiry (stateless design trade-off)
-
-## API Endpoints
-
-### POST /auth/login
-
-Authenticates user and sets token cookies.
-
-**Request:**
-
-```json
-{
-  "username": "john",
-  "password": "changeme"
-}
-```
-
-**Response:** `200 OK`
-
-```json
-{
-  "message": "Login successful"
-}
-```
-
-**Cookies Set:**
-
-- `access_token` (HttpOnly, 30min)
-- `refresh_token` (HttpOnly, 7 days)
-
-### POST /auth/refresh
-
-Refreshes access token using refresh token (rotation).
-
-**Request:** Requires `refresh_token` cookie
-
-**Response:** `200 OK`
-
-```json
-{
-  "message": "Tokens refreshed"
-}
-```
-
-**Cookies Set:**
-
-- New `access_token` (HttpOnly, 30min)
-- New `refresh_token` (HttpOnly, 7 days)
-
-### POST /auth/logout
-
-Clears authentication cookies (requires authentication).
-
-**Request:** Requires `access_token` cookie
-
-**Response:** `200 OK`
-
-```json
-{
-  "message": "Logout successful"
-}
-```
-
-**Cookies Cleared:**
-
-- `access_token`
-- `refresh_token`
-
-## Test Users
-
-Two hardcoded users available for testing:
-
-- john / changeme
-- maria / guess
-
-## Testing
-
-Comprehensive E2E test suite covers:
-
-**Login Endpoint:**
-
-- Successful authentication sets both cookies
-- Invalid password rejection (401)
-- Invalid username rejection (401)
-- Missing credentials rejection (401)
-
-**Refresh Endpoint:**
-
-- Successful token refresh with valid refresh token
-- Missing refresh token rejection (401)
-- Invalid refresh token rejection (401)
-
-**Logout Endpoint:**
-
-- Successful logout clears cookies
-- Missing access token rejection (401)
-
-## Usage Example
-
-**Protecting an endpoint:**
-
-```typescript
-@Get('profile')
-@UseGuards(JwtAuthGuard)
-getProfile(@Request() req) {
-  return req.user; // { id: 1, username: 'john' }
-}
-```
-
-## Future Enhancements
-
-- Replace hardcoded users with database storage
-- Implement password hashing (bcrypt)
-- Add database-backed refresh token storage for revocation
-- Implement "logout everywhere" functionality
-- Add session management UI
-- Consider JWT blacklist for immediate revocation needs
+- **No input validation**: Missing class-validator DTOs (SQL injection risk via ORM gaps)
+- **No CAPTCHA**: Vulnerable to automated login attacks
+- **No account lockout**: Can't stop distributed brute force across IPs
+- **No password policy**: Weak passwords accepted
+- **Stateless tokens**: Cannot revoke before expiry (no token blacklist)
+- **In-memory rate limiting**: Doesn't work across multiple servers
+- **No CORS**: Accepts requests from any origin
+- **No MFA**: Single factor authentication only
+- **No session management UI**: Cannot view/revoke active sessions

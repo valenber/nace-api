@@ -1,11 +1,23 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { User } from './user.entity';
+import { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
+import { users } from '../database/schema/index';
+import { eq } from 'drizzle-orm';
+import * as schema from '../database/schema/index';
 
 @Injectable()
 export class UserService {
-  // TODO: This will be replaced with database query after DatabaseModule is set up
-  findOne(_email: string): Promise<User | undefined> {
-    // Temporary: will be replaced with Drizzle query
-    return Promise.resolve(undefined);
+  constructor(
+    @Inject('DB') private readonly db: PostgresJsDatabase<typeof schema>,
+  ) {}
+
+  async findOne(email: string): Promise<User | undefined> {
+    const result = await this.db
+      .select()
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
+
+    return result[0];
   }
 }
