@@ -6,7 +6,7 @@ import cookieParser from 'cookie-parser';
 import { AppModule } from './../src/app.module';
 import { COOKIE_NAMES } from './../src/auth/constants';
 import { seedTestData } from './setup/seed-test-data';
-import { TEST_USER } from './fixtures/test-users';
+import { TEST_USER, INACTIVE_TEST_USER } from './fixtures/test-users';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
@@ -79,6 +79,16 @@ describe('AuthController (e2e)', () => {
       return request(app.getHttpServer())
         .post('/auth/login')
         .send({ email: TEST_USER.email })
+        .expect(401);
+    });
+
+    it('should return 401 when account is inactive', () => {
+      return request(app.getHttpServer())
+        .post('/auth/login')
+        .send({
+          email: INACTIVE_TEST_USER.email,
+          password: INACTIVE_TEST_USER.password,
+        })
         .expect(401);
     });
   });

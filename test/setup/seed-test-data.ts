@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import * as bcrypt from 'bcrypt';
 import { users } from '../../src/database/schema/index';
 import { eq } from 'drizzle-orm';
-import { TEST_USER } from '../fixtures/test-users';
+import { TEST_USER, INACTIVE_TEST_USER } from '../fixtures/test-users';
 
 export async function seedTestData() {
   const connectionString = process.env.DATABASE_URL;
@@ -17,39 +17,63 @@ export async function seedTestData() {
   const db = drizzle(client);
 
   try {
-    // Hash the test user password
-    const passwordHash = await bcrypt.hash(TEST_USER.password, 12);
+    // Hash the test user passwords
+    const activePasswordHash = await bcrypt.hash(TEST_USER.password, 12);
+    const inactivePasswordHash = await bcrypt.hash(
+      INACTIVE_TEST_USER.password,
+      12,
+    );
 
-    // Check if test user already exists
-    const existingUser = await db
+    // Seed active test user
+    const existingActiveUser = await db
       .select()
       .from(users)
       .where(eq(users.email, TEST_USER.email))
       .limit(1);
 
-    if (existingUser.length > 0) {
-      // Update existing user
+    if (existingActiveUser.length > 0) {
       await db
         .update(users)
         .set({
-          passwordHash,
+          passwordHash: activePasswordHash,
           isActive: true,
           emailVerified: true,
           updatedAt: new Date(),
         })
         .where(eq(users.email, TEST_USER.email));
-
-      console.log(`Test user updated: ${TEST_USER.email}`);
     } else {
-      // Insert new user
       await db.insert(users).values({
         email: TEST_USER.email,
-        passwordHash,
+        passwordHash: activePasswordHash,
         isActive: true,
         emailVerified: true,
       });
+    }
 
-      console.log(`Test user created: ${TEST_USER.email}`);
+    // Seed inactive test user
+    const existingInactiveUser = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, INACTIVE_TEST_USER.email))
+      .limit(1);
+
+    if (existingInactiveUser.length > 0) {
+      await db
+        .update(users)
+        .set({
+          passwordHash: inactivePasswordHash,
+          isActive: false,
+          emailVerified: true,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.email, INACTIVE_TEST_USER.email));
+    } else {
+      await db.insert(users).values({
+        email: INACTIVE_TEST_USER.email,
+        passwordHash: inactivePasswordHash,
+        isActive: false,
+        emailVerified: true,
+      });
     }
   } catch (error) {
     console.error('Error seeding test data:', error);

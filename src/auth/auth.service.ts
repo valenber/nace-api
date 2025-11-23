@@ -18,14 +18,33 @@ export class AuthService {
     email: string,
     password: string,
   ): Promise<Omit<User, 'passwordHash'> | null> {
+    // Dummy hash for timing attack prevention
+    // Valid bcrypt hash prevents email enumeration via response time analysis
+    const DUMMY_HASH =
+      '$2b$12$dummyHashToPreventTimingAttack1234567890123456789012';
+
     const user = await this.userService.findOne(email);
-    if (
-      user &&
-      (await this.passwordService.compare(password, user.passwordHash))
-    ) {
+
+    const hashToCompare = user?.passwordHash ?? DUMMY_HASH;
+    const isPasswordValid = await this.passwordService.compare(
+      password,
+      hashToCompare,
+    );
+
+    if (user && isPasswordValid) {
+      if (!user.isActive) {
+        securityLogger.warn({
+          event: 'login_failed',
+          email,
+          reason: 'account_inactive',
+        });
+        return null;
+      }
+
       const { passwordHash: _passwordHash, ...result } = user;
       return result;
     }
+
     return null;
   }
 
