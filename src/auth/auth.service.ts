@@ -35,7 +35,7 @@ export class AuthService {
       if (!user.isActive) {
         securityLogger.warn({
           event: 'login_failed',
-          email,
+          userId: user.id,
           reason: 'account_inactive',
         });
         return null;

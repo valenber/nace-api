@@ -65,7 +65,6 @@ export class AuthController {
     securityLogger.info({
       event: 'login_success',
       userId: user.id,
-      email: user.email,
       ip: req.ip,
     });
 
@@ -119,7 +118,6 @@ export class AuthController {
     securityLogger.info({
       event: 'token_refreshed',
       userId: payload.sub,
-      email: payload.email,
       ip: req.ip,
     });
 
@@ -141,7 +139,6 @@ export class AuthController {
     securityLogger.info({
       event: 'logout',
       userId: user.id,
-      email: user.email,
       ip: req.ip,
     });
 

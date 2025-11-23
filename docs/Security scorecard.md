@@ -10,9 +10,9 @@
 
 - **Critical Issues**: 3 fixed, 0 remaining (100% complete) ✅
 - **High Issues**: 1 fixed, 5 remaining (17% complete)
-- **Medium Issues**: 1 fixed, 5 remaining (17% complete)
+- **Medium Issues**: 2 fixed, 4 remaining (33% complete)
 - **Low Issues**: 0 fixed, 4 remaining (0% complete)
-- **Total Progress**: 5/17 blockers resolved (29%)
+- **Total Progress**: 6/17 blockers resolved (35%)
 
 ---
 
@@ -43,7 +43,7 @@
 
 | Status | ID  | Issue                           | Description                                                   |
 | ------ | --- | ------------------------------- | ------------------------------------------------------------- |
-| ❌     | M1  | Sensitive Data in Logs          | Email addresses logged in failed login attempts               |
+| ✅     | M1  | PII in Logs                     | **FIXED** - Email removed from logs, userId + IP only         |
 | ❌     | M2  | Environment Variable Validation | No validation of DATABASE_URL, THROTTLE_* config              |
 | ❌     | M3  | No Request ID Tracking          | Can't trace requests across services                          |
 | ❌     | M4  | Error Messages Leak Info        | Different messages reveal token validation status             |
@@ -56,7 +56,7 @@
 
 | Status | ID  | Issue                       | Description                                                       |
 | ------ | --- | --------------------------- | ----------------------------------------------------------------- |
-| ❌     | L1  | TypeScript Strict Mode      | Not all strict flags enabled                                      |
+| ⚠️     | L1  | TypeScript Strict Mode      | Partial strict mode (has strictNullChecks, noImplicitAny)         |
 | ❌     | L2  | Missing API Versioning      | No /v1/ prefix for endpoints                                      |
 | ❌     | L3  | No Health Check Endpoint    | No /health endpoint for load balancers                            |
 | ❌     | L4  | Deprecated Multer Dependency| Transitive dependency with known vulnerabilities (not used)       |
@@ -64,6 +64,12 @@
 ---
 
 ## Recent Fixes
+
+### ✅ M1: PII Removed from Logs (2025-11-23)
+- Email addresses removed from all security logs
+- Failed logins: no PII, only reason and IP
+- Successful logins: userId + IP (no email)
+- GDPR-compliant, sufficient tracking
 
 ### ✅ M6: Timing Attack Prevention (2025-11-23)
 - Dummy hash comparison for non-existent users
@@ -102,7 +108,8 @@
 
 ## Implementation Progress
 
-### Completed (5/17) - 29%
+### Completed (6/17) - 35%
+- [x] PII Removed from Logs (M1)
 - [x] Timing Attack Prevention (M6)
 - [x] Input Validation (C1)
 - [x] JWT Algorithm Configuration (C3)
@@ -137,10 +144,9 @@
 - [ ] **H2** - Password policy
 - [ ] **H5** - lastLoginAt tracking
 
-### Should Fix (6 items)
+### Should Fix (5 items)
 - [ ] **H6** - Token revocation
 - [ ] **M2** - Environment validation
-- [ ] **M1** - Remove PII from logs
 - [ ] **M5** - Custom Helmet config
 - [ ] **M3** - Request ID tracking
 - [ ] **L2** - Health check endpoint

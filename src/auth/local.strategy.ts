@@ -21,7 +21,6 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
     if (!user) {
       securityLogger.warn({
         event: 'login_failed',
-        email,
         reason: 'invalid_credentials',
       });
       throw new UnauthorizedException();
