@@ -20,4 +20,11 @@ export class UserService {
 
     return result[0];
   }
+
+  async updateLastLoginAt(userId: string): Promise<void> {
+    await this.db
+      .update(users)
+      .set({ lastLoginAt: new Date() })
+      .where(eq(users.id, userId));
+  }
 }

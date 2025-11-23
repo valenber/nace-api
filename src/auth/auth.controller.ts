@@ -20,6 +20,7 @@ import { cookieMaxAge, COOKIE_NAMES } from './constants';
 import { securityLogger } from '../logger/logger.config';
 import { User } from 'src/user/user.entity';
 import { LoginDto } from './dto';
+import { UserService } from '../user/user.service';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
@@ -29,7 +30,10 @@ interface AuthedRequest extends ExpressRequest {
 
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService) {}
+  constructor(
+    private authService: AuthService,
+    private userService: UserService,
+  ) {}
 
   @Post('login')
   @HttpCode(200)
@@ -40,7 +44,7 @@ export class AuthController {
       ttl: parseInt(process.env.THROTTLE_TTL ?? '60000', 10),
     },
   })
-  login(
+  async login(
     @Body() _loginDto: LoginDto, // Validates email and password before LocalAuthGuard
     @Req() req: AuthedRequest,
     @Res({ passthrough: true }) res: ExpressResponse,
@@ -61,6 +65,9 @@ export class AuthController {
       sameSite: 'strict',
       maxAge: cookieMaxAge.refreshToken,
     });
+
+    // Update lastLoginAt timestamp
+    await this.userService.updateLastLoginAt(user.id);
 
     securityLogger.info({
       event: 'login_success',
