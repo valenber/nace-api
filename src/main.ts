@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import cookieParser from 'cookie-parser';
@@ -33,6 +34,16 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: false, // Disable NestJS default logger
   });
+
+  // Security: Input validation with class-validator
+  // Validates all incoming requests against DTOs
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true, // Strip properties that don't have decorators
+      forbidNonWhitelisted: true, // Throw error if non-whitelisted properties are present
+      transform: true, // Auto-transform payloads to DTO instances
+    }),
+  );
 
   // Security: Trust proxy headers when behind load balancer/CDN (Cloudflare)
   // This ensures req.ip returns the real client IP, not the proxy IP

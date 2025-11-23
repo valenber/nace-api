@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   HttpCode,
   Post,
@@ -18,6 +19,7 @@ import { AuthService } from './auth.service';
 import { cookieMaxAge, COOKIE_NAMES } from './constants';
 import { securityLogger } from '../logger/logger.config';
 import { User } from 'src/user/user.entity';
+import { LoginDto } from './dto';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
@@ -39,6 +41,7 @@ export class AuthController {
     },
   })
   login(
+    @Body() _loginDto: LoginDto, // Validates email and password before LocalAuthGuard
     @Req() req: AuthedRequest,
     @Res({ passthrough: true }) res: ExpressResponse,
   ) {
