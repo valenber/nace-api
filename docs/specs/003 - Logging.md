@@ -111,120 +111,9 @@ HTTP request errors (4xx client errors, 5xx server errors):
 }
 ```
 
-### Discovering Events
-
-To see all event types currently logged:
-
-```bash
-# List all unique security events
-cat logs/security-*.log | jq -r '.event' | sort -u
-
-# List all application events
-cat logs/app-*.log | jq -r '.event' | sort -u
-
-# Count events by type
-cat logs/app-*.log | jq -r '.event' | sort | uniq -c | sort -rn
-```
-
-**Note:** The source code is the authoritative reference for event types and their schemas. See `src/auth/`, `src/main.ts`, and `src/common/filters/` for logging implementations.
-
-## Accessing Logs
-
-### View Logs in Terminal
-
-```bash
-# View today's logs (all)
-cat logs/app-$(date +%Y-%m-%d).log | jq '.'
-
-# View today's security events
-cat logs/security-$(date +%Y-%m-%d).log | jq '.'
-
-# View today's errors
-cat logs/error-$(date +%Y-%m-%d).log | jq '.'
-
-# Follow logs in real-time (pretty)
-tail -f logs/app-$(date +%Y-%m-%d).log | pino-pretty
-```
-
-### Search Logs
-
-```bash
-# Find all failed login attempts today
-cat logs/security-$(date +%Y-%m-%d).log | jq 'select(.event=="login_failed")'
-
-# Count failed logins by username
-cat logs/security-*.log | jq -r 'select(.event=="login_failed") | .username' | sort | uniq -c
-
-# Find all rate limit violations
-cat logs/security-*.log | jq 'select(.event=="rate_limit_exceeded")'
-
-# Find errors from specific IP
-cat logs/app-*.log | jq 'select(.ip=="192.168.1.1" and .level=="error")'
-
-# Search across all days
-grep "login_failed" logs/security-*.log
-```
-
-### Query Specific Time Ranges
-
-```bash
-# This week's logs
-cat logs/app-2025-11-{16..22}.log | jq '.'
-
-# Yesterday's errors
-cat logs/error-$(date -d yesterday +%Y-%m-%d).log | jq '.'
-
-# Specific user activity
-cat logs/security-*.log | jq 'select(.username=="john")'
-```
-
-### Development Mode
-
-In development, logs are also printed to console with pretty formatting:
-
-```bash
-npm run start:dev
-
-# Output:
-[14:32:01.234] INFO: login_success
-    userId: 1
-    username: "john"
-    ip: "192.168.1.1"
-```
-
-## Log Management
-
-### Retention
-
-Logs are automatically deleted after 30 days by `rotating-file-stream`. No manual cleanup required.
-
-### Archive Old Logs
-
-```bash
-# Archive and compress last month
-tar -czf archive/logs-2025-10.tar.gz logs/*-2025-10-*.log.gz
-rm logs/*-2025-10-*.log.gz
-
-# Or use a cron job
-0 0 1 * * tar -czf ~/archive/logs-$(date -d "last month" +\%Y-\%m).tar.gz ~/nace-api/logs/*-$(date -d "last month" +\%Y-\%m)-*.log.gz && rm ~/nace-api/logs/*-$(date -d "last month" +\%Y-\%m)-*.log.gz
-```
-
-### Disk Space Monitoring
-
-```bash
-# Check logs directory size
-du -sh logs/
-
-# List files by size
-du -h logs/* | sort -h
-
-# Count total log files
-ls -1 logs/ | wc -l
-```
-
 ## Configuration
 
-### Environment Variables
+**Environment Variables**:
 
 ```env
 # Log level (debug, info, warn, error)
@@ -234,8 +123,13 @@ LOG_LEVEL=info              # Default: info
 NODE_ENV=production         # production | development
 ```
 
-**Development**: Logs to console (pretty) + files
-**Production**: Logs to files only (JSON)
+**Modes**:
+- **Development**: Logs to console (pretty) + files
+- **Production**: Logs to files only (JSON)
+
+## Retention
+
+Logs are automatically deleted after 30 days by rotating-file-stream.
 
 ## Security Considerations
 
@@ -263,9 +157,123 @@ NODE_ENV=production         # production | development
 - Only authorized personnel should access logs
 - Consider encrypting archived logs
 
-## Monitoring & Alerts
+## Future Enhancements
 
-For production, consider setting up alerts for:
+- HTTP request logging middleware (track all API calls)
+- Performance metrics (response time tracking)
+- Log forwarding to external services (optional)
+- Log aggregation for multi-instance deployments
+- Automated anomaly detection
+- Dashboard for log visualization
+
+---
+
+## Appendix: Log Operations
+
+### Discovering Events
+
+To see all event types currently logged:
+
+```bash
+# List all unique security events
+cat logs/security-*.log | jq -r '.event' | sort -u
+
+# List all application events
+cat logs/app-*.log | jq -r '.event' | sort -u
+
+# Count events by type
+cat logs/app-*.log | jq -r '.event' | sort | uniq -c | sort -rn
+```
+
+### Viewing Logs
+
+```bash
+# View today's logs (all)
+cat logs/app-$(date +%Y-%m-%d).log | jq '.'
+
+# View today's security events
+cat logs/security-$(date +%Y-%m-%d).log | jq '.'
+
+# View today's errors
+cat logs/error-$(date +%Y-%m-%d).log | jq '.'
+
+# Follow logs in real-time (pretty)
+tail -f logs/app-$(date +%Y-%m-%d).log | pino-pretty
+```
+
+### Searching Logs
+
+```bash
+# Find all failed login attempts today
+cat logs/security-$(date +%Y-%m-%d).log | jq 'select(.event=="login_failed")'
+
+# Count failed logins by username
+cat logs/security-*.log | jq -r 'select(.event=="login_failed") | .username' | sort | uniq -c
+
+# Find all rate limit violations
+cat logs/security-*.log | jq 'select(.event=="rate_limit_exceeded")'
+
+# Find errors from specific IP
+cat logs/app-*.log | jq 'select(.ip=="192.168.1.1" and .level=="error")'
+
+# Search across all days
+grep "login_failed" logs/security-*.log
+```
+
+### Time Range Queries
+
+```bash
+# This week's logs
+cat logs/app-2025-11-{16..22}.log | jq '.'
+
+# Yesterday's errors
+cat logs/error-$(date -d yesterday +%Y-%m-%d).log | jq '.'
+
+# Specific user activity
+cat logs/security-*.log | jq 'select(.username=="john")'
+```
+
+### Development Mode
+
+In development, logs are also printed to console with pretty formatting:
+
+```bash
+npm run start:dev
+
+# Output:
+[14:32:01.234] INFO: login_success
+    userId: 1
+    username: "john"
+    ip: "192.168.1.1"
+```
+
+### Archiving Logs
+
+```bash
+# Archive and compress last month
+tar -czf archive/logs-2025-10.tar.gz logs/*-2025-10-*.log.gz
+rm logs/*-2025-10-*.log.gz
+
+# Or use a cron job
+0 0 1 * * tar -czf ~/archive/logs-$(date -d "last month" +\%Y-\%m).tar.gz ~/nace-api/logs/*-$(date -d "last month" +\%Y-\%m)-*.log.gz && rm ~/nace-api/logs/*-$(date -d "last month" +\%Y-\%m)-*.log.gz
+```
+
+### Disk Space Monitoring
+
+```bash
+# Check logs directory size
+du -sh logs/
+
+# List files by size
+du -h logs/* | sort -h
+
+# Count total log files
+ls -1 logs/ | wc -l
+```
+
+### Monitoring & Alerts
+
+Recommended alerts for production:
 
 - Multiple failed login attempts from same IP (potential brute force)
 - Rate limit violations spike (potential DoS)
@@ -284,18 +292,3 @@ cat logs/security-$(date +%Y-%m-%d).log | \
 cat logs/app-$(date +%Y-%m-%d).log | \
   jq -e 'select(.event=="security_config_error")' && echo "ALERT: Security misconfiguration"
 ```
-
-## Future Enhancements
-
-- HTTP request logging middleware (track all API calls)
-- Performance metrics (response time tracking)
-- Log forwarding to external services (optional)
-- Log aggregation for multi-instance deployments
-- Automated anomaly detection
-- Dashboard for log visualization
-
-## References
-
-- [Pino Documentation](https://getpino.io/)
-- [rotating-file-stream](https://github.com/iccicci/rotating-file-stream)
-- [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)

@@ -12,15 +12,15 @@ Email-first self-service registration with token-only verification. Users submit
 2. **Set Password**: GET `/auth/set-password?token=<jwt>` → displays password form → POST `/auth/set-password` with token + password → creates verified account
 3. **Login**: POST `/auth/login` (existing) → works immediately (account already active)
 
-### Components
+### Requirements
 
-- **RegisterDto**: Email validation only (password set later)
-- **SetPasswordDto**: Token + password validation (12-128 chars, valid JWT)
-- **AuthService.generateRegistrationToken**: JWT with 24h expiry (payload: `{email: string, type: 'email-registration'}`)
-- **AuthService.verifyRegistrationToken**: JWT verification + email extraction
-- **UserService.create**: Insert user with `isActive: true`, `emailVerified: true` (created post-verification)
-- **EmailService**: Send registration emails with set-password link (see [005 - Email System](./005%20-%20Email%20System.md))
-- **EmailThrottlerGuard**: Custom throttle guard tracking by email address (prevents email bombing)
+- **Email Validation**: Validate email format on registration request
+- **Password Validation**: 12-128 characters on set-password request
+- **Registration Token**: JWT with 24h expiry containing email and type (`email-registration`)
+- **Token Verification**: Validate JWT and extract email before account creation
+- **User Creation**: Insert user with `isActive: true`, `emailVerified: true` (post-verification only)
+- **Email Delivery**: Send verification emails with set-password link (see [005 - Email System](./005%20-%20Email%20System.md))
+- **Email Rate Limiting**: Track throttling by email address (prevents email bombing)
 
 ### Database
 
@@ -47,28 +47,11 @@ Email-first self-service registration with token-only verification. Users submit
 
 ### Security Logging
 
-```typescript
-// Registration requested (email may or may not exist)
-securityLogger.info({
-  event: 'registration_requested',
-  email: hash(dto.email), // Hashed for privacy
-  ip: req.ip,
-});
+Log security events following [003 - Logging](./003%20-%20Logging.md) patterns:
 
-// Account created successfully
-securityLogger.info({
-  event: 'account_created',
-  userId: user.id,
-  ip: req.ip,
-});
-
-// Set password failed (expired token, duplicate)
-securityLogger.warn({
-  event: 'set_password_failed',
-  reason: 'expired_token' | 'duplicate_email',
-  ip: req.ip,
-});
-```
+- **registration_requested**: Hash email for privacy, include IP
+- **account_created**: Include userId (not email), include IP
+- **set_password_failed**: Include failure reason and IP
 
 ## Limitations / Future Improvements
 

@@ -15,13 +15,10 @@ JWT-based authentication using Passport.js and NestJS with email-based login, bc
 
 ### Components
 
-- **UserService**: Database queries via Drizzle ORM (Neon PostgreSQL)
-- **AuthService**: Credential validation with bcrypt, JWT generation
-- **PasswordService**: bcrypt hashing
-- **LocalStrategy**: Email/password validation (configured with `usernameField: 'email'`)
-- **JwtStrategy**: JWT validation from cookies
-- **LocalAuthGuard**: Protects login endpoint
-- **JwtAuthGuard**: Protects authenticated endpoints
+- **User Management**: Database queries via Drizzle ORM (Neon PostgreSQL)
+- **Credential Validation**: Email/password verification with bcrypt
+- **Token Management**: JWT generation and validation
+- **Route Protection**: Guards for login endpoint and authenticated routes
 
 ### Database
 
@@ -42,10 +39,6 @@ JWT-based authentication using Passport.js and NestJS with email-based login, bc
 - **Headers**: Helmet (CSP, XSS protection, etc.)
 - **Logging**: Structured JSON logs with security events
 - **JWT Secret**: Validated on startup (production check)
-
-### Test Data
-
-E2E tests use seeded user: `ruby@lennox.co.uk` / `Test1234!` (Neon development branch)
 
 ## Limitations / Future Improvements
 

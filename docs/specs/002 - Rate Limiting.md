@@ -80,14 +80,6 @@ X-RateLimit-Remaining: <remaining>
 X-RateLimit-Reset: <reset_time>
 ```
 
-## Testing
-
-Rate limiting behavior is tested in E2E tests:
-
-- Verifies login endpoint blocks after 5 attempts
-- Verifies refresh endpoint blocks after 10 attempts
-- Confirms 429 status code is returned
-
 ## Security Benefits
 
 1. **Brute Force Protection**: Limits password guessing attempts
