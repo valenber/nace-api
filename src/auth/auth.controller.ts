@@ -8,7 +8,7 @@ import {
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { Throttle, SkipThrottle } from '@nestjs/throttler';
 import type {
   Response as ExpressResponse,
   Request as ExpressRequest,
@@ -19,8 +19,11 @@ import { AuthService } from './auth.service';
 import { cookieMaxAge, COOKIE_NAMES } from './constants';
 import { securityLogger } from '../logger/logger.config';
 import { User } from 'src/user/user.entity';
-import { LoginDto } from './dto';
+import { LoginDto, RegisterDto } from './dto';
 import { UserService } from '../user/user.service';
+import { EmailService } from '../email/email.service';
+import { EmailThrottlerGuard } from '../email/guards/email-throttler.guard';
+import { hashEmail } from '../email/utils/email-hash.util';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
@@ -33,7 +36,28 @@ export class AuthController {
   constructor(
     private authService: AuthService,
     private userService: UserService,
+    private emailService: EmailService,
   ) {}
+
+  @Post('register')
+  @HttpCode(200)
+  @SkipThrottle({ default: true })
+  @Throttle({ register: { limit: 3, ttl: 3600000 } })
+  @UseGuards(EmailThrottlerGuard)
+  async register(@Body() registerDto: RegisterDto, @Req() req: ExpressRequest) {
+    const token = this.authService.generateRegistrationToken(registerDto.email);
+
+    await this.emailService.sendRegistrationEmail(registerDto.email, token);
+
+    securityLogger.info({
+      event: 'registration_requested',
+      email_hash: hashEmail(registerDto.email),
+      ip: req.ip,
+    });
+
+    // always return success (prevents email enumeration)
+    return { message: 'Registration email sent' };
+  }
 
   @Post('login')
   @HttpCode(200)

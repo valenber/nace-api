@@ -111,4 +111,23 @@ export class AuthService {
       throw new UnauthorizedException('Invalid refresh token');
     }
   }
+
+  /**
+   * Generate registration token for email verification
+   * Contains email and type for identification
+   *
+   * @param email - User's email address
+   * @returns JWT token valid for 24 hours
+   */
+  generateRegistrationToken(email: string): string {
+    return this.jwtService.sign(
+      {
+        email,
+        type: 'email-registration',
+      },
+      {
+        expiresIn: '24h',
+      },
+    );
+  }
 }

@@ -6,16 +6,19 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { DatabaseModule } from './database/database.module';
+import { EmailModule } from './email/email.module';
 
 @Module({
   imports: [
     DatabaseModule,
     ThrottlerModule.forRoot([
       {
+        name: 'default',
         ttl: parseInt(process.env.THROTTLE_TTL ?? '60000', 10),
         limit: parseInt(process.env.THROTTLE_LIMIT ?? '100', 10),
       },
     ]),
+    EmailModule,
     AuthModule,
     UserModule,
   ],
