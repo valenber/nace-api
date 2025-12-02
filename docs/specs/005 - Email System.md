@@ -102,7 +102,7 @@ Email events integrate with existing Pino logger (see [003 - Logging](./003%20-%
 ### Email Security
 
 - **Input Sanitization**: Email addresses validated before sending (prevents header injection)
-- **Error Sanitization**: Sanitize SMTP errors before logging (strip auth details, connection strings)
+- **Error Sanitization**: Conservative approach - only log error type and code, discard message entirely to prevent credential leakage in unexpected error formats
 - **Error Hiding**: Never expose SMTP errors to API responses (prevents email enumeration)
 - **Privacy**: Never log full email content or tokens
 - **Content Security**: Templates are static files (no user-controlled template content)
@@ -140,7 +140,9 @@ If email service is unavailable:
 For local development and testing, set the transport to `console` to avoid sending real emails:
 
 ```bash
-EMAIL_TRANSPORT=console  # Prints emails to stdout instead of sending
+EMAIL_TRANSPORT=console  # Logs emails to Pino logger instead of sending
+                        # Includes: email_hash, subject, body_preview (200 chars, URLs redacted)
+                        # URLs replaced with [set_password_url] to prevent token leakage
 ```
 
 ## Integration Points
