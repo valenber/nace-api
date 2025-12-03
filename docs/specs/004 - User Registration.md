@@ -16,6 +16,7 @@ Email-first self-service registration with token-only verification. Users submit
 
 - **Email Validation**: Validate email format on registration request
 - **Password Validation**: 12-128 characters on set-password request
+- **Password Breach Check**: Validate password against Have I Been Pwned database using k-anonymity API (sends only first 5 chars of SHA-1 hash)
 - **Registration Token**: JWT with 24h expiry containing email and type (`email-registration`)
 - **Token Verification**: Validate JWT and extract email before account creation
 - **User Creation**: Insert user with `isActive: true`, `emailVerified: true` (post-verification only)
@@ -35,13 +36,13 @@ Email-first self-service registration with token-only verification. Users submit
 - **Dual Rate Limiting**: 3 requests/hour per IP + 3 requests/hour per email (in-memory throttler)
 - **Token-Only Verification**: Stateless JWT proves email ownership (no database writes for spam)
 - **Generic Success Responses**: Always returns `200 OK` regardless of email status
-- **Password Security**: bcrypt hashing (cost 12) only for verified emails
+- **Password Security**: Breach database validation + bcrypt hashing (cost 12) only for verified emails
 - **Input Validation**: class-validator on both DTOs (SQL injection, XSS prevention)
 - **Audit Logging**: Security events (registration_requested, account_created, set_password_failed)
 
 ### Error Handling
 
-- **400 Bad Request**: Invalid email format, weak password (<12 chars), missing fields
+- **400 Bad Request**: Invalid email format, weak password (<12 chars, >128 chars, or found in breach database), missing fields
 - **401 Unauthorized**: Invalid/expired registration token (set-password endpoint)
 - **429 Too Many Requests**: Rate limit exceeded (IP or email threshold)
 
@@ -56,6 +57,6 @@ Log security events following [003 - Logging](./003%20-%20Logging.md) patterns:
 ## Limitations / Future Improvements
 
 - **In-memory rate limiting**: Doesn't work across multiple servers, resets on restart (P3.4: upgrade to Redis for horizontal scaling)
-- **No password strength requirements**: Accepts any 12+ character password (P2.2: add complexity validation)
 - **Token reuse possible**: Same token can create account if first attempt fails (acceptable - idempotent operation)
 - **24h token expiry**: User must complete within 24h or start over (could extend to 7 days)
+- **No HIBP caching**: Each password check makes API request (could cache common breach results with TTL)
