@@ -162,7 +162,7 @@ jobs:
           EOF
 
       - name: Run database migrations
-        run: npx drizzle-kit push
+        run: npx drizzle-kit push --force
         env:
           DATABASE_URL: postgresql://test_user:test_password@localhost:5432/test_db
 
