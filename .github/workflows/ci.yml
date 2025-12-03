@@ -153,8 +153,8 @@ jobs:
           JWT_REFRESH_TOKEN_TTL=604800
           THROTTLE_TTL=60000
           THROTTLE_LIMIT=1000
-          THROTTLE_LOGIN_LIMIT=100
-          THROTTLE_REFRESH_LIMIT=100
+          THROTTLE_LOGIN_LIMIT=5
+          THROTTLE_REFRESH_LIMIT=10
           EMAIL_TRANSPORT=console
           EMAIL_FROM=test@example.com
           EMAIL_FROM_NAME=Test
