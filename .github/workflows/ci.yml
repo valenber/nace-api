@@ -161,5 +161,10 @@ jobs:
           APP_URL=http://localhost:3000
           EOF
 
+      - name: Run database migrations
+        run: npx drizzle-kit push
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/test_db
+
       - name: Run e2e tests
         run: npm run test:e2e
