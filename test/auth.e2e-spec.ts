@@ -14,7 +14,6 @@ describe('AuthController (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeAll(async () => {
-    // Seed test user before all tests
     await seedTestData();
   });
 
