@@ -19,16 +19,27 @@ import { AuthService } from './auth.service';
 import { cookieMaxAge, COOKIE_NAMES } from './constants';
 import { securityLogger } from '../logger/logger.config';
 import { User } from 'src/user/user.entity';
-import { LoginDto, RegisterDto } from './dto';
+import { LoginDto, RegisterDto, SetPasswordDto } from './dto';
 import { UserService } from '../user/user.service';
 import { EmailService } from '../email/email.service';
 import { EmailThrottlerGuard } from '../email/guards/email-throttler.guard';
 import { hashEmail } from '../email/utils/email-hash.util';
+import { HibpService } from './hibp.service';
+import { PasswordService } from './password.service';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
 interface AuthedRequest extends ExpressRequest {
   user: Omit<User, 'passwordHash'>;
+}
+
+function isErrorWithCode(error: unknown): error is { code: string } {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    typeof error.code === 'string'
+  );
 }
 
 @Controller('auth')
@@ -37,6 +48,8 @@ export class AuthController {
     private authService: AuthService,
     private userService: UserService,
     private emailService: EmailService,
+    private passwordService: PasswordService,
+    private hibpService: HibpService,
   ) {}
 
   @Post('register')
@@ -57,6 +70,70 @@ export class AuthController {
 
     // always return success (prevents email enumeration)
     return { message: 'Registration email sent' };
+  }
+
+  @Post('set-password')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 3, ttl: 3600000 } })
+  async setPassword(
+    @Body() setPasswordDto: SetPasswordDto,
+    @Req() req: ExpressRequest,
+  ) {
+    let email: string;
+
+    try {
+      email = this.authService.validateRegistrationToken(setPasswordDto.token);
+    } catch {
+      securityLogger.warn({
+        event: 'set_password_failed',
+        reason: 'invalid_token',
+        ip: req.ip,
+      });
+      throw new UnauthorizedException('Invalid or expired registration token');
+    }
+
+    const existingUser = await this.userService.findOne(email);
+    if (existingUser) {
+      securityLogger.warn({
+        event: 'set_password_failed',
+        reason: 'user_already_exists',
+        email_hash: hashEmail(email),
+        ip: req.ip,
+      });
+      throw new UnauthorizedException('Invalid or expired registration token');
+    }
+
+    await this.hibpService.checkPassword(setPasswordDto.password);
+
+    const passwordHash = await this.passwordService.hash(
+      setPasswordDto.password,
+    );
+
+    try {
+      await this.userService.create(email, passwordHash);
+    } catch (error) {
+      if (isErrorWithCode(error) && error.code === '23505') {
+        // PostgreSQL unique violation
+        securityLogger.warn({
+          event: 'set_password_failed',
+          reason: 'duplicate_email_race_condition',
+          email_hash: hashEmail(email),
+          ip: req.ip,
+        });
+        throw new UnauthorizedException(
+          'Invalid or expired registration token',
+        );
+      }
+      throw error;
+    }
+
+    securityLogger.info({
+      event: 'account_created',
+      email_hash: hashEmail(email),
+      ip: req.ip,
+    });
+
+    return { message: 'Account created successfully' };
   }
 
   @Post('login')

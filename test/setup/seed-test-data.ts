@@ -82,3 +82,20 @@ export async function seedTestData() {
     await client.end();
   }
 }
+
+export async function cleanupTestData() {
+  const connectionString = process.env.DATABASE_URL;
+
+  if (!connectionString) {
+    throw new Error('DATABASE_URL is not set');
+  }
+
+  const client = postgres(connectionString);
+  const db = drizzle(client);
+
+  try {
+    await db.delete(users);
+  } finally {
+    await client.end();
+  }
+}

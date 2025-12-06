@@ -60,3 +60,5 @@ Log security events following [003 - Logging](./003%20-%20Logging.md) patterns:
 - **Token reuse possible**: Same token can create account if first attempt fails (acceptable - idempotent operation)
 - **24h token expiry**: User must complete within 24h or start over (could extend to 7 days)
 - **No HIBP caching**: Each password check makes API request (could cache common breach results with TTL)
+- **HIBP fail-open**: If HIBP API is unavailable, passwords are allowed without breach check (logged as `hibp_check_skipped` security event). Future: add `passwordVerifiedByHibp` flag to user entity to track and prompt password reset for unverified accounts
+- **Set-password timing variance**: Response time differs based on whether account exists (~10ms) vs new account (~300ms for HIBP + bcrypt). Low risk: attacker needs valid token which already contains the email, so no enumeration value

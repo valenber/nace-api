@@ -130,4 +130,38 @@ export class AuthService {
       },
     );
   }
+
+  validateRegistrationToken(token: string): string {
+    try {
+      const payload: unknown = this.jwtService.verify(token, {
+        secret: jwtConstants.secret,
+      });
+
+      if (
+        typeof payload === 'object' &&
+        payload !== null &&
+        'email' in payload &&
+        'type' in payload &&
+        typeof payload.email === 'string' &&
+        payload.type === 'email-registration'
+      ) {
+        return payload.email;
+      }
+
+      securityLogger.warn({
+        event: 'token_validation_failed',
+        reason: 'invalid_registration_token_payload',
+      });
+      throw new UnauthorizedException('Invalid registration token');
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error;
+      }
+      securityLogger.warn({
+        event: 'token_validation_failed',
+        reason: 'expired_or_malformed_registration_token',
+      });
+      throw new UnauthorizedException('Invalid or expired registration token');
+    }
+  }
 }

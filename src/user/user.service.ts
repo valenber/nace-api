@@ -27,4 +27,18 @@ export class UserService {
       .set({ lastLoginAt: new Date() })
       .where(eq(users.id, userId));
   }
+
+  async create(email: string, passwordHash: string): Promise<User> {
+    const [user] = await this.db
+      .insert(users)
+      .values({
+        email,
+        passwordHash,
+        isActive: true,
+        emailVerified: true,
+      })
+      .returning();
+
+    return user;
+  }
 }

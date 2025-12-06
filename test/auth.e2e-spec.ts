@@ -1,12 +1,16 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access --
+ * we assert on the responses of the endpoints there is not point typing them */
 import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './../src/app.module';
 import { COOKIE_NAMES } from './../src/auth/constants';
-import { seedTestData } from './setup/seed-test-data';
+import { seedTestData, cleanupTestData } from './setup/seed-test-data';
 import { TEST_USER, INACTIVE_TEST_USER } from './fixtures/test-users';
+import { AuthService } from './../src/auth/auth.service';
+import { JwtService } from '@nestjs/jwt';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
@@ -17,6 +21,10 @@ describe('AuthController (e2e)', () => {
     await seedTestData();
   });
 
+  afterAll(async () => {
+    await cleanupTestData();
+  });
+
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
@@ -24,6 +32,13 @@ describe('AuthController (e2e)', () => {
 
     app = moduleFixture.createNestApplication();
     app.use(cookieParser());
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    );
     await app.init();
   });
 
@@ -188,6 +203,155 @@ describe('AuthController (e2e)', () => {
 
     it('should return 401 when access token is missing', () => {
       return request(app.getHttpServer()).post('/auth/logout').expect(401);
+    });
+  });
+
+  describe('/auth/set-password (POST)', () => {
+    it('should create account with valid token and strong password', async () => {
+      const authService = app.get(AuthService);
+      const email = `test-${Date.now()}@example.com`;
+      const token = authService.generateRegistrationToken(email);
+      const password = 'very-strong-password-12345';
+
+      const res = await request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token, password })
+        .expect(200);
+
+      expect(res.body).toEqual({ message: 'Account created successfully' });
+
+      await request(app.getHttpServer())
+        .post('/auth/login')
+        .send({ email, password })
+        .expect(200);
+    });
+
+    it('should return 401 for invalid token', () => {
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token: 'invalid-token', password: 'strong-password-123' })
+        .expect(401)
+        .expect((res) =>
+          expect(res.body.message).toBe(
+            'Invalid or expired registration token',
+          ),
+        );
+    });
+
+    it('should return 401 for expired token', async () => {
+      const jwtService = app.get(JwtService);
+      const email = `expired-${Date.now()}@example.com`;
+      const expiredToken = jwtService.sign(
+        { email, type: 'email-registration' },
+        { expiresIn: '0s' },
+      );
+
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token: expiredToken, password: 'strong-password-123' })
+        .expect(401);
+    });
+
+    it('should return 401 if user already exists', async () => {
+      const authService = app.get(AuthService);
+      const token = authService.generateRegistrationToken(TEST_USER.email);
+
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token, password: 'strong-password-123' })
+        .expect(401)
+        .expect((res) =>
+          expect(res.body.message).toBe(
+            'Invalid or expired registration token',
+          ),
+        );
+    });
+
+    it('should return 400 for compromised password', async () => {
+      const authService = app.get(AuthService);
+      const email = `breach-${Date.now()}@example.com`;
+      const token = authService.generateRegistrationToken(email);
+
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token, password: 'password123456' })
+        .expect(400)
+        .expect((res) => expect(res.body.message).toContain('compromised'));
+    });
+
+    it('should return 400 for password too short', async () => {
+      const authService = app.get(AuthService);
+      const email = `short-${Date.now()}@example.com`;
+      const token = authService.generateRegistrationToken(email);
+
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token, password: 'short' })
+        .expect(400)
+        .expect((res) =>
+          expect(res.body.message).toContain(
+            'Password must be at least 12 characters',
+          ),
+        );
+    });
+
+    it('should return 400 for password too long', async () => {
+      const authService = app.get(AuthService);
+      const email = `long-${Date.now()}@example.com`;
+      const token = authService.generateRegistrationToken(email);
+      const longPassword = 'a'.repeat(129);
+
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token, password: longPassword })
+        .expect(400)
+        .expect((res) =>
+          expect(res.body.message).toContain('Password is too long'),
+        );
+    });
+
+    it('should return 400 for missing token field', () => {
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ password: 'strong-password-123' })
+        .expect(400)
+        .expect((res) =>
+          expect(res.body.message).toContain('Token must be a string'),
+        );
+    });
+
+    it('should return 400 for missing password field', async () => {
+      const authService = app.get(AuthService);
+      const email = `missing-${Date.now()}@example.com`;
+      const token = authService.generateRegistrationToken(email);
+
+      return request(app.getHttpServer())
+        .post('/auth/set-password')
+        .send({ token })
+        .expect(400);
+    });
+
+    it('should return 429 after rate limit exceeded', async () => {
+      const server = app.getHttpServer();
+
+      // Make 3 failed attempts (invalid tokens - should all return 401)
+      for (let i = 0; i < 3; i++) {
+        await request(server)
+          .post('/auth/set-password')
+          .send({ token: 'invalid-token', password: 'test-password-123' });
+      }
+
+      // 4th attempt should be rate limited (even with valid token)
+      const authService = app.get(AuthService);
+      const email = `ratelimit-test-${Date.now()}@example.com`;
+      const validToken = authService.generateRegistrationToken(email);
+
+      return request(server)
+        .post('/auth/set-password')
+        .send({ token: validToken, password: 'test-password-final-123' })
+        .expect(429);
     });
   });
 
