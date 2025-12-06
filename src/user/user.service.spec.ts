@@ -37,4 +37,19 @@ describe('UserService', () => {
   it('should be defined', () => {
     expect(service).toBeDefined();
   });
+
+  describe('create', () => {
+    it('should create user as active and email-verified', async () => {
+      mockDb.returning.mockResolvedValue([{ id: 'user-id' }]);
+
+      await service.create('test@example.com', 'hashed-password');
+
+      expect(mockDb.values).toHaveBeenCalledWith(
+        expect.objectContaining({
+          isActive: true,
+          emailVerified: true,
+        }),
+      );
+    });
+  });
 });

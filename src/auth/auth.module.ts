@@ -6,6 +6,7 @@ import { AuthController } from './auth.controller';
 import { LocalStrategy } from './local.strategy';
 import { JwtStrategy } from './jwt.strategy';
 import { PasswordService } from './password.service';
+import { HibpService } from './hibp.service';
 import { UserModule } from '../user/user.module';
 import { jwtConstants } from './constants';
 
@@ -29,6 +30,12 @@ import { jwtConstants } from './constants';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, LocalStrategy, JwtStrategy, PasswordService],
+  providers: [
+    AuthService,
+    LocalStrategy,
+    JwtStrategy,
+    PasswordService,
+    HibpService,
+  ],
 })
 export class AuthModule {}
