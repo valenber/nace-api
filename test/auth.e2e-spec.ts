@@ -7,7 +7,7 @@ import { App } from 'supertest/types';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './../src/app.module';
 import { COOKIE_NAMES } from './../src/auth/constants';
-import { seedTestData } from './setup/seed-test-data';
+import { seedTestData, cleanupTestData } from './setup/seed-test-data';
 import { TEST_USER, INACTIVE_TEST_USER } from './fixtures/test-users';
 import { AuthService } from './../src/auth/auth.service';
 import { JwtService } from '@nestjs/jwt';
@@ -19,6 +19,10 @@ describe('AuthController (e2e)', () => {
 
   beforeAll(async () => {
     await seedTestData();
+  });
+
+  afterAll(async () => {
+    await cleanupTestData();
   });
 
   beforeEach(async () => {
