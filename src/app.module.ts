@@ -7,6 +7,8 @@ import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { DatabaseModule } from './database/database.module';
 import { EmailModule } from './email/email.module';
+import { ApiKeysModule } from './api-keys/api-keys.module';
+import { ClassifyModule } from './classify/classify.module';
 
 @Module({
   imports: [
@@ -21,6 +23,8 @@ import { EmailModule } from './email/email.module';
     EmailModule,
     AuthModule,
     UserModule,
+    ApiKeysModule,
+    ClassifyModule,
   ],
   controllers: [AppController],
   providers: [
