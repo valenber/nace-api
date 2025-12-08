@@ -8,7 +8,7 @@ import {
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
-import { Throttle, SkipThrottle } from '@nestjs/throttler';
+import { Throttle } from '@nestjs/throttler';
 import type {
   Response as ExpressResponse,
   Request as ExpressRequest,
@@ -54,8 +54,7 @@ export class AuthController {
 
   @Post('register')
   @HttpCode(200)
-  @SkipThrottle({ default: true })
-  @Throttle({ register: { limit: 3, ttl: 3600000 } })
+  @Throttle({ default: { limit: 3, ttl: 3600000 } })
   @UseGuards(EmailThrottlerGuard)
   async register(@Body() registerDto: RegisterDto, @Req() req: ExpressRequest) {
     const token = this.authService.generateRegistrationToken(registerDto.email);

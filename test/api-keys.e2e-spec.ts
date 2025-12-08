@@ -5,9 +5,11 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import cookieParser from 'cookie-parser';
+import type { StartedTestContainer } from 'testcontainers';
 import { AppModule } from './../src/app.module';
 import { COOKIE_NAMES } from './../src/auth/constants';
 import { seedTestData, cleanupTestData } from './setup/seed-test-data';
+import { startRedisContainer } from './setup/redis-container';
 import { TEST_USER } from './fixtures/test-users';
 
 const { ACCESS_TOKEN } = COOKIE_NAMES;
@@ -15,13 +17,16 @@ const { ACCESS_TOKEN } = COOKIE_NAMES;
 describe('ApiKeysController (e2e)', () => {
   let app: INestApplication<App>;
   let accessTokenCookie: string;
+  let redisContainer: StartedTestContainer;
 
   beforeAll(async () => {
+    redisContainer = await startRedisContainer();
     await seedTestData();
-  });
+  }, 30000);
 
   afterAll(async () => {
     await cleanupTestData();
+    await redisContainer.stop();
   });
 
   beforeEach(async () => {

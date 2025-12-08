@@ -82,6 +82,5 @@ Revisit if moving to multi-tenant model or adding additional database clients.
 ## Future Improvements
 
 - Daily rate limiting (300/day) - requires Redis for persistent counting across restarts
-- Rate limit headers (`X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`) to inform clients
 - Publishable keys with domain restrictions for frontend usage
 - Optional key expiry (user-defined)
