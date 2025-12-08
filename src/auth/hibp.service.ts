@@ -1,6 +1,6 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { createHash } from 'crypto';
-import { logger, securityLogger } from '../logger/logger.config';
+import { logSecurity } from '../logger/logger.config';
 
 @Injectable()
 export class HibpService {
@@ -41,9 +41,9 @@ export class HibpService {
       });
 
       if (found) {
-        logger.warn({
+        logSecurity.warn({
           event: 'weak_password_detected',
-          reason: 'found_in_hibp',
+          context: { reason: 'found_in_hibp' },
         });
         throw new BadRequestException(
           'Password has been compromised in a data breach. Please choose a different password.',
@@ -54,14 +54,16 @@ export class HibpService {
         throw error;
       }
 
-      logger.error({
+      logSecurity.error({
         event: 'hibp_check_failed',
-        error: error instanceof Error ? error.message : String(error),
+        context: {
+          error: error instanceof Error ? error.message : String(error),
+        },
       });
 
-      securityLogger.warn({
+      logSecurity.warn({
         event: 'hibp_check_skipped',
-        reason: 'service_unavailable',
+        context: { reason: 'service_unavailable' },
       });
     }
   }

@@ -42,74 +42,47 @@ logs/
 - **info**: Normal operations, auth events, app lifecycle
 - **debug**: Disabled in production (set via `LOG_LEVEL` env var)
 
-## Event Categories
+## Event Structure
 
-All events follow a structured JSON format with standard fields:
+All events follow a structured JSON format:
+
+**Standard fields** (top-level, queryable):
+
 - `level` - Log level (info, warn, error)
 - `time` - ISO 8601 timestamp
 - `event` - Event type identifier
-- Additional context fields (userId, ip, etc.)
+- `ip` - Client IP address (when available)
+- `userId` - User ID (when applicable)
+- `anomaly` - Boolean flag for situations that shouldn't be happening
 
-### Security Events (security-YYYY-MM-DD.log)
+**Context field** (event-specific data):
 
-Authentication and security-related events with `context: "security"`:
-- Login attempts (success/failure)
-- Token operations (refresh, validation)
-- Logout events
-- Rate limiting violations
+- `context` - Object containing event-specific details (reason, error, etc.)
 
-**Example structure:**
+**Example:**
+
 ```json
 {
-  "level": "info",
+  "level": "warn",
   "time": "2025-11-22T14:32:01.234Z",
-  "context": "security",
-  "event": "login_success",
-  "userId": 1,
-  "username": "john",
-  "ip": "192.168.1.1"
+  "event": "login_failed",
+  "ip": "192.168.1.1",
+  "context": { "reason": "invalid_credentials" }
 }
 ```
 
-### Application Events (app-YYYY-MM-DD.log)
+## Event Categories
 
-Application lifecycle and operational events:
-- Startup/shutdown
-- Configuration errors
-- System-level issues
+Events are grouped into four categories, each with typed helpers in `logger.config.ts`:
 
-**Example structure:**
-```json
-{
-  "level": "info",
-  "time": "2025-11-22T10:00:00.000Z",
-  "event": "app_starting",
-  "port": 3000,
-  "env": "development",
-  "nodeVersion": "v20.10.0"
-}
-```
+| Category     | Logger        | Destination        | Purpose                      |
+| ------------ | ------------- | ------------------ | ---------------------------- |
+| **System**   | `logSystem`   | app.log            | App lifecycle, config errors |
+| **Request**  | `logRequest`  | app.log, error.log | HTTP errors (4xx, 5xx)       |
+| **Auth**     | `logAuth`     | security.log       | Authentication events        |
+| **Security** | `logSecurity` | security.log       | Audit events, rate limits    |
 
-### HTTP Errors (app-YYYY-MM-DD.log & error-YYYY-MM-DD.log)
-
-HTTP request errors (4xx client errors, 5xx server errors):
-- Client errors (400-499)
-- Server errors (500-599)
-- Includes request context (method, URL, IP)
-
-**Example structure:**
-```json
-{
-  "level": "error",
-  "time": "2025-11-22T14:30:00.456Z",
-  "event": "http_error",
-  "status": 500,
-  "message": "Internal server error",
-  "method": "GET",
-  "url": "/api/data",
-  "ip": "192.168.1.1"
-}
-```
+Event names are defined as TypeScript literal unions in `log-events.types.ts` for compile-time validation.
 
 ## Configuration
 
@@ -124,6 +97,7 @@ NODE_ENV=production         # production | development
 ```
 
 **Modes**:
+
 - **Development**: Logs to console (pretty) + files
 - **Production**: Logs to files only (JSON)
 
@@ -143,19 +117,12 @@ Logs are automatically deleted after 30 days by rotating-file-stream.
 
 ### What to Log
 
-- Usernames (for audit trail)
+- User IDs (for audit trail)
 - IP addresses
 - Event types
 - Timestamps
 - Error messages (sanitized)
 - Request paths
-
-### Log Access
-
-- Logs contain sensitive audit information
-- Restrict file system access: `chmod 600 logs/*.log`
-- Only authorized personnel should access logs
-- Consider encrypting archived logs
 
 ## Future Enhancements
 
@@ -269,26 +236,4 @@ du -h logs/* | sort -h
 
 # Count total log files
 ls -1 logs/ | wc -l
-```
-
-### Monitoring & Alerts
-
-Recommended alerts for production:
-
-- Multiple failed login attempts from same IP (potential brute force)
-- Rate limit violations spike (potential DoS)
-- High error rates (application issues)
-- Security config errors (critical)
-
-**Example alert queries:**
-
-```bash
-# Alert if >10 failed logins from same IP in 1 minute
-cat logs/security-$(date +%Y-%m-%d).log | \
-  jq -r 'select(.event=="login_failed") | .ip' | \
-  sort | uniq -c | awk '$1 > 10'
-
-# Alert if any security config errors
-cat logs/app-$(date +%Y-%m-%d).log | \
-  jq -e 'select(.event=="security_config_error")' && echo "ALERT: Security misconfiguration"
 ```

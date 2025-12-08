@@ -4,7 +4,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import { logger } from './logger/logger.config';
+import { logSystem } from './logger/logger.config';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 // Validate JWT secret in production
@@ -13,10 +13,9 @@ if (
   (!process.env.JWT_SECRET ||
     process.env.JWT_SECRET === 'DO_NOT_USE_THIS_VALUE_IN_PRODUCTION')
 ) {
-  logger.error({
+  logSystem.error({
     event: 'security_config_error',
-    issue: 'weak_jwt_secret',
-    env: process.env.NODE_ENV,
+    context: { issue: 'weak_jwt_secret', env: process.env.NODE_ENV },
   });
   process.exit(1);
 }
@@ -24,11 +23,13 @@ if (
 async function bootstrap() {
   const port = process.env.PORT ?? 3000;
 
-  logger.info({
+  logSystem.info({
     event: 'app_starting',
-    port,
-    env: process.env.NODE_ENV || 'development',
-    nodeVersion: process.version,
+    context: {
+      port,
+      env: process.env.NODE_ENV || 'development',
+      nodeVersion: process.version,
+    },
   });
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -50,9 +51,9 @@ async function bootstrap() {
   // Critical for rate limiting and security logging to work correctly
   if (process.env.NODE_ENV === 'production') {
     app.set('trust proxy', 1);
-    logger.info({
+    logSystem.info({
       event: 'trust_proxy_enabled',
-      message: 'Trusting first proxy for X-Forwarded-For headers',
+      context: { message: 'Trusting first proxy for X-Forwarded-For headers' },
     });
   }
 
@@ -71,10 +72,12 @@ async function bootstrap() {
       const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || [];
 
       if (allowedOrigins.length === 0) {
-        logger.error({
+        logSystem.error({
           event: 'cors_config_error',
-          message: 'ALLOWED_ORIGINS not set in production',
-          env: process.env.NODE_ENV,
+          context: {
+            message: 'ALLOWED_ORIGINS not set in production',
+            env: process.env.NODE_ENV,
+          },
         });
         callback(new Error('CORS not configured'));
         return;
@@ -84,10 +87,9 @@ async function bootstrap() {
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        logger.warn({
+        logSystem.warn({
           event: 'cors_blocked',
-          origin,
-          allowedOrigins,
+          context: { origin, allowedOrigins },
         });
         callback(new Error('Not allowed by CORS'));
       }
@@ -112,17 +114,18 @@ async function bootstrap() {
 
   await app.listen(port);
 
-  logger.info({
+  logSystem.info({
     event: 'app_ready',
-    port,
-    url: `http://localhost:${port}`,
+    context: { port },
   });
 }
 bootstrap().catch((error: unknown) => {
-  logger.error({
+  logSystem.error({
     event: 'app_start_failed',
-    error: error instanceof Error ? error.message : String(error),
-    stack: error instanceof Error ? error.stack : undefined,
+    context: {
+      error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+    },
   });
   process.exit(1);
 });

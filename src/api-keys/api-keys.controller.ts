@@ -13,7 +13,7 @@ import type { Request as ExpressRequest } from 'express';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ApiKeysService } from './api-keys.service';
 import { CreateApiKeyDto } from './dto';
-import { securityLogger } from '../logger/logger.config';
+import { logSecurity } from '../logger/logger.config';
 import { User } from '../user/user.entity';
 
 interface AuthedRequest extends ExpressRequest {
@@ -36,11 +36,11 @@ export class ApiKeysController {
       createApiKeyDto.name,
     );
 
-    securityLogger.info({
+    logSecurity.info({
       event: 'api_key_created',
       userId: req.user.id,
-      keyId: apiKey.id,
       ip: req.ip,
+      context: { keyId: apiKey.id },
     });
 
     return {
@@ -74,11 +74,11 @@ export class ApiKeysController {
       throw new NotFoundException('API key not found');
     }
 
-    securityLogger.info({
+    logSecurity.info({
       event: 'api_key_revoked',
       userId: req.user.id,
-      keyId: apiKey.id,
       ip: req.ip,
+      context: { keyId: apiKey.id },
     });
 
     return {

@@ -2,6 +2,12 @@ import pino from 'pino';
 import { createStream } from 'rotating-file-stream';
 import { join } from 'path';
 import { mkdirSync } from 'fs';
+import type {
+  SystemEvent,
+  RequestEvent,
+  AuthEvent,
+  SecurityEvent,
+} from './log-events.types';
 
 // Ensure logs directory exists
 const logsDir = join(process.cwd(), 'logs');
@@ -45,7 +51,7 @@ const errorStream = createRotatingStream('error');
 const securityStream = createRotatingStream('security');
 
 // Create logger with multiple streams
-export const logger = pino(
+const logger = pino(
   {
     level: process.env.LOG_LEVEL || 'info',
     formatters: {
@@ -98,7 +104,7 @@ const securityMultistream = pino.multistream([
     : []),
 ]);
 
-export const securityLogger = pino(
+const securityLogger = pino(
   {
     level: process.env.LOG_LEVEL || 'info',
     formatters: {
@@ -110,3 +116,27 @@ export const securityLogger = pino(
   },
   securityMultistream,
 ).child({ context: 'security' });
+
+export const logSystem = {
+  info: (data: SystemEvent) => logger.info(data),
+  warn: (data: SystemEvent) => logger.warn(data),
+  error: (data: SystemEvent) => logger.error(data),
+};
+
+export const logRequest = {
+  info: (data: RequestEvent) => logger.info(data),
+  warn: (data: RequestEvent) => logger.warn(data),
+  error: (data: RequestEvent) => logger.error(data),
+};
+
+export const logAuth = {
+  info: (data: AuthEvent) => securityLogger.info(data),
+  warn: (data: AuthEvent) => securityLogger.warn(data),
+  error: (data: AuthEvent) => securityLogger.error(data),
+};
+
+export const logSecurity = {
+  info: (data: SecurityEvent) => securityLogger.info(data),
+  warn: (data: SecurityEvent) => securityLogger.warn(data),
+  error: (data: SecurityEvent) => securityLogger.error(data),
+};

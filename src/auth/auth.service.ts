@@ -3,7 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import { UserService } from '../user/user.service';
 import { PasswordService } from './password.service';
 import { jwtConstants } from './constants';
-import { securityLogger } from '../logger/logger.config';
+import { logAuth } from '../logger/logger.config';
 import { User } from '../user/user.entity';
 
 @Injectable()
@@ -33,10 +33,10 @@ export class AuthService {
 
     if (user && isPasswordValid) {
       if (!user.isActive) {
-        securityLogger.warn({
+        logAuth.warn({
           event: 'login_failed',
           userId: user.id,
-          reason: 'account_inactive',
+          context: { reason: 'account_inactive' },
         });
         return null;
       }
@@ -95,18 +95,18 @@ export class AuthService {
         };
       }
 
-      securityLogger.warn({
+      logAuth.warn({
         event: 'token_validation_failed',
-        reason: 'invalid_payload',
+        context: { reason: 'invalid_payload' },
       });
       throw new UnauthorizedException('Invalid token payload');
     } catch (error) {
       if (error instanceof UnauthorizedException) {
         throw error;
       }
-      securityLogger.warn({
+      logAuth.warn({
         event: 'token_validation_failed',
-        reason: 'expired_or_malformed',
+        context: { reason: 'expired_or_malformed' },
       });
       throw new UnauthorizedException('Invalid refresh token');
     }
@@ -148,18 +148,18 @@ export class AuthService {
         return payload.email;
       }
 
-      securityLogger.warn({
+      logAuth.warn({
         event: 'token_validation_failed',
-        reason: 'invalid_registration_token_payload',
+        context: { reason: 'invalid_registration_token_payload' },
       });
       throw new UnauthorizedException('Invalid registration token');
     } catch (error) {
       if (error instanceof UnauthorizedException) {
         throw error;
       }
-      securityLogger.warn({
+      logAuth.warn({
         event: 'token_validation_failed',
-        reason: 'expired_or_malformed_registration_token',
+        context: { reason: 'expired_or_malformed_registration_token' },
       });
       throw new UnauthorizedException('Invalid or expired registration token');
     }
