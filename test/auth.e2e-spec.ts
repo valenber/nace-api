@@ -5,9 +5,11 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import cookieParser from 'cookie-parser';
+import type { StartedTestContainer } from 'testcontainers';
 import { AppModule } from './../src/app.module';
 import { COOKIE_NAMES } from './../src/auth/constants';
 import { seedTestData, cleanupTestData } from './setup/seed-test-data';
+import { startRedisContainer } from './setup/redis-container';
 import { TEST_USER, INACTIVE_TEST_USER } from './fixtures/test-users';
 import { AuthService } from './../src/auth/auth.service';
 import { JwtService } from '@nestjs/jwt';
@@ -16,13 +18,16 @@ const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
 describe('AuthController (e2e)', () => {
   let app: INestApplication<App>;
+  let redisContainer: StartedTestContainer;
 
   beforeAll(async () => {
+    redisContainer = await startRedisContainer();
     await seedTestData();
-  });
+  }, 30000);
 
   afterAll(async () => {
     await cleanupTestData();
+    await redisContainer.stop();
   });
 
   beforeEach(async () => {
@@ -356,6 +361,19 @@ describe('AuthController (e2e)', () => {
   });
 
   describe('Rate Limiting', () => {
+    it('should block register after 3 attempts for same email', async () => {
+      const server = app.getHttpServer();
+      const email = `ratelimit-${Date.now()}@example.com`;
+
+      // Make 3 register attempts with same email (should all go through)
+      for (let i = 0; i < 3; i++) {
+        await request(server).post('/auth/register').send({ email });
+      }
+
+      // 4th attempt should be rate limited
+      return request(server).post('/auth/register').send({ email }).expect(429);
+    });
+
     it('should block login after 5 attempts', async () => {
       const server = app.getHttpServer();
 
