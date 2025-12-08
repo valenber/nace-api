@@ -8,6 +8,13 @@
       "when": 1763829171494,
       "tag": "0000_ordinary_dark_beast",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1765094286525,
+      "tag": "0001_tranquil_jubilee",
+      "breakpoints": true
     }
   ]
 }

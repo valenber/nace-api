@@ -6,14 +6,15 @@ Secret API keys for authenticating machine-to-machine requests to protected endp
 
 ## Key Format
 
-- **Format:** `nace_sk_<32 random bytes as base62>`
-- **Example:** `nace_sk_7Kx9mPqR2vN5tYwL8jHg3cBf6dAs4eZu`
+- **Format:** `nace_sk_<16 random bytes as hex>`
+- **Example:** `nace_sk_a3f8b2c1d4e5f6789012345678901234`
 - **Prefix:** `nace_sk_` identifies as NACE secret key, enables secret scanning tools (GitHub, GitGuardian)
+- **Entropy:** 128 bits (uniform distribution, no bias)
 
 ## Storage
 
 - **Hash only:** Keys are SHA-256 hashed before storage, never stored in plain text
-- **Hint:** Last 4 characters stored for identification in dashboard
+- **Hint:** Masked format stored for identification in dashboard (e.g., `nace_sk_****5678`)
 - **Soft revoke:** Revoked keys retain `revoked_at` timestamp for audit trail
 
 **Stored fields:** id, user_id, key_hash, key_hint, name, created_at, revoked_at
@@ -23,7 +24,7 @@ Secret API keys for authenticating machine-to-machine requests to protected endp
 Clients pass the key via `Authorization` header:
 
 ```
-Authorization: Bearer nace_sk_7Kx9mPqR2vN5tYwL8jHg3cBf6dAs4eZu
+Authorization: Bearer nace_sk_a3f8b2c1d4e5f6789012345678901234
 ```
 
 ## Key Management
@@ -64,10 +65,23 @@ Response: `429 Too Many Requests` with `retry_after` in body.
 - **Revocation:** Immediate effect, key remains in database for audit
 - **Rotation:** Manual process - create new key, update integration, revoke old key
 - **Logging:** Never log full key, only key's id
-- **Validation:** Constant-time hash comparison to prevent timing attacks
+
+## Design Decisions
+
+### No Row Level Security (RLS)
+
+Considered PostgreSQL RLS to enforce user isolation at database level. Decided against because:
+
+- **Already protected:** Application layer enforces `user_id` filtering via JWT-authenticated requests
+- **Complexity cost:** Requires setting connection context (`app.user_id`) per request, complicates connection pooling and Drizzle ORM integration
+- **Debugging opacity:** RLS silently returns empty results vs explicit errors
+- **Single-app architecture:** RLS provides more value in multi-tenant/multi-app scenarios
+
+Revisit if moving to multi-tenant model or adding additional database clients.
 
 ## Future Improvements
 
+- Daily rate limiting (300/day) - requires Redis for persistent counting across restarts
 - Rate limit headers (`X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`) to inform clients
 - Publishable keys with domain restrictions for frontend usage
 - Optional key expiry (user-defined)
