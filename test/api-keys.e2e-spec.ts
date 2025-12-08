@@ -1,0 +1,191 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call --
+ * e2e tests assert on untyped response bodies */
+import { Test, TestingModule } from '@nestjs/testing';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
+import request from 'supertest';
+import { App } from 'supertest/types';
+import cookieParser from 'cookie-parser';
+import { AppModule } from './../src/app.module';
+import { COOKIE_NAMES } from './../src/auth/constants';
+import { seedTestData, cleanupTestData } from './setup/seed-test-data';
+import { TEST_USER } from './fixtures/test-users';
+
+const { ACCESS_TOKEN } = COOKIE_NAMES;
+
+describe('ApiKeysController (e2e)', () => {
+  let app: INestApplication<App>;
+  let accessTokenCookie: string;
+
+  beforeAll(async () => {
+    await seedTestData();
+  });
+
+  afterAll(async () => {
+    await cleanupTestData();
+  });
+
+  beforeEach(async () => {
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
+
+    app = moduleFixture.createNestApplication();
+    app.use(cookieParser());
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    );
+    await app.init();
+
+    // login to get access token
+    const loginRes = await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: TEST_USER.email, password: TEST_USER.password });
+
+    const cookies: unknown = loginRes.headers['set-cookie'];
+    const cookieArray = Array.isArray(cookies) ? cookies : [cookies];
+
+    const foundCookie = cookieArray.find(
+      (cookie): cookie is string =>
+        typeof cookie === 'string' && cookie.startsWith(`${ACCESS_TOKEN}=`),
+    );
+
+    if (!foundCookie) {
+      throw new Error('Access token cookie not found');
+    }
+
+    accessTokenCookie = foundCookie;
+  });
+
+  afterEach(async () => {
+    await app.close();
+  });
+
+  describe('API key lifecycle: create → list → use → revoke → list → use again', () => {
+    it('should manage API keys through full lifecycle', async () => {
+      const server = app.getHttpServer();
+
+      // 1. create API key
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({ name: 'Test Key' })
+        .expect(201);
+
+      expect(createRes.body.id).toBeDefined();
+      expect(createRes.body.key).toMatch(/^nace_sk_[0-9a-f]{32}$/);
+      expect(createRes.body.name).toBe('Test Key');
+      expect(createRes.body.keyHint).toMatch(/^nace_sk_\*\*\*\*[0-9a-f]{4}$/);
+      expect(createRes.body.createdAt).toBeDefined();
+
+      const keyId = createRes.body.id;
+      const fullKey = createRes.body.key;
+
+      // 2. list keys - should contain the created key
+      const listRes = await request(server)
+        .get('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .expect(200);
+
+      expect(Array.isArray(listRes.body)).toBe(true);
+      const createdKey = listRes.body.find(
+        (k: { id: string }) => k.id === keyId,
+      );
+      expect(createdKey).toBeDefined();
+      expect(createdKey.name).toBe('Test Key');
+      expect(createdKey.revokedAt).toBeNull();
+      // full key should NOT be returned in list
+      expect(createdKey.key).toBeUndefined();
+
+      // 3. use the key - should work
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${fullKey}`)
+        .expect(200);
+
+      // 4. revoke the key
+      const revokeRes = await request(server)
+        .post(`/api-keys/${keyId}/revoke`)
+        .set('Cookie', accessTokenCookie)
+        .expect(200);
+
+      expect(revokeRes.body.id).toBe(keyId);
+      expect(revokeRes.body.revokedAt).toBeDefined();
+
+      // 5. list keys - should show revoked key
+      const listAfterRevokeRes = await request(server)
+        .get('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .expect(200);
+
+      const revokedKey = listAfterRevokeRes.body.find(
+        (k: { id: string }) => k.id === keyId,
+      );
+      expect(revokedKey).toBeDefined();
+      expect(revokedKey.revokedAt).not.toBeNull();
+
+      // 6. use revoked key - should fail
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${fullKey}`)
+        .expect(401);
+    });
+  });
+
+  describe('authentication requirements', () => {
+    it('should reject unauthenticated requests to create', () => {
+      return request(app.getHttpServer())
+        .post('/api-keys')
+        .send({ name: 'Test' })
+        .expect(401);
+    });
+
+    it('should reject unauthenticated requests to list', () => {
+      return request(app.getHttpServer()).get('/api-keys').expect(401);
+    });
+
+    it('should reject unauthenticated requests to revoke', () => {
+      return request(app.getHttpServer())
+        .post('/api-keys/some-id/revoke')
+        .expect(401);
+    });
+  });
+
+  describe('validation', () => {
+    it('should reject empty name', () => {
+      return request(app.getHttpServer())
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({ name: '' })
+        .expect(400);
+    });
+
+    it('should reject missing name', () => {
+      return request(app.getHttpServer())
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({})
+        .expect(400);
+    });
+
+    it('should reject name over 100 characters', () => {
+      return request(app.getHttpServer())
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({ name: 'a'.repeat(101) })
+        .expect(400);
+    });
+  });
+
+  describe('revoke non-existent key', () => {
+    it('should return 404 for non-existent key', () => {
+      return request(app.getHttpServer())
+        .post('/api-keys/00000000-0000-0000-0000-000000000000/revoke')
+        .set('Cookie', accessTokenCookie)
+        .expect(404);
+    });
+  });
+});
