@@ -26,9 +26,7 @@ import { ClassifyModule } from './classify/classify.module';
     ApiKeysModule,
     ClassifyModule,
   ],
-  controllers: [AppController],
   providers: [
-    AppService,
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
