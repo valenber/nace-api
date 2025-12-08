@@ -6,7 +6,7 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { logger, securityLogger } from '../../logger/logger.config';
+import { logRequest, logSecurity } from '../../logger/logger.config';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
@@ -27,36 +27,36 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     // Log rate limit violations to security log
     if (status === 429) {
-      securityLogger.warn({
+      logSecurity.warn({
         event: 'rate_limit_exceeded',
         ip: request.ip,
-        endpoint: request.url,
-        method: request.method,
+        context: { endpoint: request.url, method: request.method },
       });
     }
 
     // Log all errors
     if (status >= 500) {
-      logger.error({
+      logRequest.error({
         event: 'http_error',
-        status,
-        message,
+        ip: request.ip,
         method: request.method,
         url: request.url,
-        ip: request.ip,
-        error:
-          exception instanceof Error
-            ? { message: exception.message, stack: exception.stack }
-            : exception,
+        context: {
+          status,
+          message,
+          error:
+            exception instanceof Error
+              ? { message: exception.message, stack: exception.stack }
+              : exception,
+        },
       });
     } else if (status >= 400) {
-      logger.warn({
+      logRequest.warn({
         event: 'http_client_error',
-        status,
-        message,
+        ip: request.ip,
         method: request.method,
         url: request.url,
-        ip: request.ip,
+        context: { status, message },
       });
     }
 

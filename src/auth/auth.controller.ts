@@ -17,7 +17,7 @@ import { LocalAuthGuard } from './local-auth.guard';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { AuthService } from './auth.service';
 import { cookieMaxAge, COOKIE_NAMES } from './constants';
-import { securityLogger } from '../logger/logger.config';
+import { logAuth } from '../logger/logger.config';
 import { User } from 'src/user/user.entity';
 import { LoginDto, RegisterDto, SetPasswordDto } from './dto';
 import { UserService } from '../user/user.service';
@@ -61,10 +61,10 @@ export class AuthController {
 
     await this.emailService.sendRegistrationEmail(registerDto.email, token);
 
-    securityLogger.info({
+    logAuth.info({
       event: 'registration_requested',
-      email_hash: hashEmail(registerDto.email),
       ip: req.ip,
+      context: { email_hash: hashEmail(registerDto.email) },
     });
 
     // always return success (prevents email enumeration)
@@ -83,21 +83,23 @@ export class AuthController {
     try {
       email = this.authService.validateRegistrationToken(setPasswordDto.token);
     } catch {
-      securityLogger.warn({
+      logAuth.warn({
         event: 'set_password_failed',
-        reason: 'invalid_token',
         ip: req.ip,
+        context: { reason: 'invalid_token' },
       });
       throw new UnauthorizedException('Invalid or expired registration token');
     }
 
     const existingUser = await this.userService.findOne(email);
     if (existingUser) {
-      securityLogger.warn({
+      logAuth.warn({
         event: 'set_password_failed',
-        reason: 'user_already_exists',
-        email_hash: hashEmail(email),
         ip: req.ip,
+        context: {
+          reason: 'user_already_exists',
+          email_hash: hashEmail(email),
+        },
       });
       throw new UnauthorizedException('Invalid or expired registration token');
     }
@@ -113,11 +115,13 @@ export class AuthController {
     } catch (error) {
       if (isErrorWithCode(error) && error.code === '23505') {
         // PostgreSQL unique violation
-        securityLogger.warn({
+        logAuth.warn({
           event: 'set_password_failed',
-          reason: 'duplicate_email_race_condition',
-          email_hash: hashEmail(email),
           ip: req.ip,
+          context: {
+            reason: 'duplicate_email_race_condition',
+            email_hash: hashEmail(email),
+          },
         });
         throw new UnauthorizedException(
           'Invalid or expired registration token',
@@ -126,10 +130,10 @@ export class AuthController {
       throw error;
     }
 
-    securityLogger.info({
+    logAuth.info({
       event: 'account_created',
-      email_hash: hashEmail(email),
       ip: req.ip,
+      context: { email_hash: hashEmail(email) },
     });
 
     return { message: 'Account created successfully' };
@@ -169,7 +173,7 @@ export class AuthController {
     // Update lastLoginAt timestamp
     await this.userService.updateLastLoginAt(user.id);
 
-    securityLogger.info({
+    logAuth.info({
       event: 'login_success',
       userId: user.id,
       ip: req.ip,
@@ -193,10 +197,10 @@ export class AuthController {
     const refreshToken: unknown = req.cookies?.[REFRESH_TOKEN];
 
     if (typeof refreshToken !== 'string') {
-      securityLogger.warn({
+      logAuth.warn({
         event: 'token_refresh_failed',
-        reason: 'missing_refresh_token',
         ip: req.ip,
+        context: { reason: 'missing_refresh_token' },
       });
       throw new UnauthorizedException('Refresh token not found');
     }
@@ -222,7 +226,7 @@ export class AuthController {
       maxAge: cookieMaxAge.refreshToken,
     });
 
-    securityLogger.info({
+    logAuth.info({
       event: 'token_refreshed',
       userId: payload.sub,
       ip: req.ip,
@@ -243,7 +247,7 @@ export class AuthController {
     res.clearCookie(ACCESS_TOKEN);
     res.clearCookie(REFRESH_TOKEN);
 
-    securityLogger.info({
+    logAuth.info({
       event: 'logout',
       userId: user.id,
       ip: req.ip,

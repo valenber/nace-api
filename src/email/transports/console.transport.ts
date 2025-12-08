@@ -1,4 +1,3 @@
-import { logger } from '../../logger/logger.config';
 import { hashEmail } from '../utils/email-hash.util';
 import { EmailTransport, EmailMessage } from './email-transport.interface';
 
@@ -9,11 +8,13 @@ export class ConsoleTransport implements EmailTransport {
       .replace(/\s+/g, ' ')
       .replace(/https?:\/\/[^\s]+/g, '[set_password_url]');
 
-    logger.info({
+    console.log({
       event: 'email_sent_console',
-      email_hash: hashEmail(message.to),
-      subject: message.subject,
-      body_preview: normalizedText.substring(0, 200),
+      context: {
+        email_hash: hashEmail(message.to),
+        subject: message.subject,
+        body_preview: normalizedText.substring(0, 200),
+      },
     });
     return Promise.resolve();
   }

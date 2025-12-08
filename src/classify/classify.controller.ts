@@ -3,7 +3,6 @@ import { Throttle } from '@nestjs/throttler';
 import { ApiKeyGuard } from '../api-keys/guards/api-key.guard';
 import type { ApiKeyRequest } from '../api-keys/guards/api-key.guard';
 import { ApiKeyThrottlerGuard } from '../api-keys/guards/api-key-throttler.guard';
-import { securityLogger } from '../logger/logger.config';
 
 @Controller('classify')
 export class ClassifyController {
@@ -16,14 +15,7 @@ export class ClassifyController {
       ttl: 60000,
     },
   })
-  classify(@Req() req: ApiKeyRequest) {
-    securityLogger.info({
-      event: 'classify_request',
-      keyId: req.apiKey.id,
-      userId: req.apiKey.userId,
-      ip: req.ip,
-    });
-
+  classify(@Req() _req: ApiKeyRequest) {
     return { message: 'Classification successful' };
   }
 }

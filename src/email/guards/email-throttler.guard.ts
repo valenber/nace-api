@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { hashEmail } from '../utils/email-hash.util';
-import { logger } from '../../logger/logger.config';
+import { logSecurity } from '../../logger/logger.config';
 
 @Injectable()
 export class EmailThrottlerGuard extends ThrottlerGuard {
@@ -10,13 +10,13 @@ export class EmailThrottlerGuard extends ThrottlerGuard {
     const email = body?.email;
 
     if (!email || typeof email !== 'string') {
-      // this should never happen
-      logger.error({
-        type: 'anomaly',
+      logSecurity.error({
         event: 'email_missing_in_request',
-        source: 'EmailThrottlerGuard',
-        component_type: 'guard',
-        req,
+        anomaly: true,
+        context: {
+          source: 'EmailThrottlerGuard',
+          req,
+        },
       });
 
       return Promise.resolve('missing-email');
