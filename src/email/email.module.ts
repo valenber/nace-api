@@ -3,33 +3,25 @@ import { EmailService } from './email.service';
 import { SmtpTransport } from './transports/smtp.transport';
 import { ConsoleTransport } from './transports/console.transport';
 import { EmailTransport } from './transports/email-transport.interface';
+import { config } from '../config';
 
-/**
- * Factory provider for EMAIL_TRANSPORT
- * Selects transport implementation based on environment variable
- */
 const emailTransportProvider = {
   provide: 'EMAIL_TRANSPORT',
   useFactory: (): EmailTransport => {
-    const transportType = process.env.EMAIL_TRANSPORT || 'smtp';
-
-    if (transportType === 'console') {
+    if (config.email.transport === 'console') {
       return new ConsoleTransport();
     }
 
-    // default to SMTP transport
     return new SmtpTransport({
-      host: process.env.SMTP_HOST,
-      port: process.env.SMTP_PORT
-        ? parseInt(process.env.SMTP_PORT, 10)
-        : undefined,
-      secure: process.env.SMTP_SECURE === 'true',
+      host: config.email.smtp.host,
+      port: config.email.smtp.port,
+      secure: config.email.smtp.secure,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: config.email.smtp.user,
+        pass: config.email.smtp.pass,
       },
-      from: process.env.EMAIL_FROM,
-      fromName: process.env.EMAIL_FROM_NAME,
+      from: config.email.from,
+      fromName: config.email.fromName,
     });
   },
 };

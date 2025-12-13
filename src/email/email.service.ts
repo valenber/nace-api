@@ -8,6 +8,7 @@ import {
 import { hashEmail } from './utils/email-hash.util';
 import { sanitizeSmtpError } from './utils/error-sanitizer.util';
 import { logSecurity } from '../logger/logger.config';
+import { config } from '../config';
 
 /**
  * Email service for sending transactional emails
@@ -48,7 +49,7 @@ export class EmailService implements OnModuleInit {
    */
   async sendRegistrationEmail(email: string, token: string): Promise<void> {
     try {
-      const setPasswordUrl = `${process.env.APP_URL}/auth/set-password?token=${token}`;
+      const setPasswordUrl = `${config.email.appUrl}/auth/set-password?token=${token}`;
 
       const template = parseTemplate('registration-verification');
       const { subject, body } = substituteVariables(template, {
@@ -66,7 +67,7 @@ export class EmailService implements OnModuleInit {
         context: {
           email_hash: hashEmail(email),
           template: 'registration-verification',
-          transport: process.env.EMAIL_TRANSPORT ?? 'smtp',
+          transport: config.email.transport,
         },
       });
     } catch (error) {

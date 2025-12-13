@@ -1,6 +1,7 @@
 import nodemailer, { Transporter } from 'nodemailer';
 import { EmailTransport, EmailMessage } from './email-transport.interface';
 import { sanitizeSmtpError } from '../utils/error-sanitizer.util';
+import { config as appConfig } from '../../config';
 
 export interface SmtpConfig {
   host?: string;
@@ -19,10 +20,7 @@ export class SmtpTransport implements EmailTransport {
 
   constructor(private config: SmtpConfig) {
     // validate configuration exists in production
-    if (
-      process.env.EMAIL_TRANSPORT === 'smtp' &&
-      process.env.NODE_ENV === 'production'
-    ) {
+    if (appConfig.email.transport === 'smtp' && appConfig.server.isProduction) {
       if (
         !config.host ||
         !config.auth?.user ||
