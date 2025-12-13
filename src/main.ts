@@ -6,28 +6,16 @@ import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { logSystem } from './logger/logger.config';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
-
-// Validate JWT secret in production
-if (
-  process.env.NODE_ENV === 'production' &&
-  (!process.env.JWT_SECRET ||
-    process.env.JWT_SECRET === 'DO_NOT_USE_THIS_VALUE_IN_PRODUCTION')
-) {
-  logSystem.error({
-    event: 'security_config_error',
-    context: { issue: 'weak_jwt_secret', env: process.env.NODE_ENV },
-  });
-  process.exit(1);
-}
+import { config } from './config';
 
 async function bootstrap() {
-  const port = process.env.PORT ?? 3000;
+  const { port, nodeEnv } = config.server;
 
   logSystem.info({
     event: 'app_starting',
     context: {
       port,
-      env: process.env.NODE_ENV || 'development',
+      env: nodeEnv,
       nodeVersion: process.version,
     },
   });
@@ -49,7 +37,7 @@ async function bootstrap() {
   // Security: Trust proxy headers when behind load balancer/CDN (Cloudflare)
   // This ensures req.ip returns the real client IP, not the proxy IP
   // Critical for rate limiting and security logging to work correctly
-  if (process.env.NODE_ENV === 'production') {
+  if (config.server.isProduction) {
     app.set('trust proxy', 1);
     logSystem.info({
       event: 'trust_proxy_enabled',
@@ -63,20 +51,20 @@ async function bootstrap() {
   app.enableCors({
     origin: (origin, callback) => {
       // In development, allow all origins for localhost testing
-      if (process.env.NODE_ENV !== 'production') {
+      if (!config.server.isProduction) {
         callback(null, true);
         return;
       }
 
       // In production, require ALLOWED_ORIGINS to be set
-      const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || [];
+      const { allowedOrigins } = config.server;
 
       if (allowedOrigins.length === 0) {
         logSystem.error({
           event: 'cors_config_error',
           context: {
             message: 'ALLOWED_ORIGINS not set in production',
-            env: process.env.NODE_ENV,
+            env: nodeEnv,
           },
         });
         callback(new Error('CORS not configured'));

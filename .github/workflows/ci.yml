@@ -104,6 +104,14 @@ jobs:
           path: node_modules
           key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
+      - name: Create test env file
+        run: |
+          cat > .env.test << EOF
+          DATABASE_URL=postgresql://test:test@localhost:5432/test
+          JWT_SECRET=test-secret-key-for-ci-at-least-32-chars
+          EMAIL_TRANSPORT=console
+          EOF
+
       - name: Run unit tests
         run: npm test
 
@@ -148,7 +156,7 @@ jobs:
         run: |
           cat > .env.test << EOF
           DATABASE_URL=postgresql://test_user:test_password@localhost:5432/test_db
-          JWT_SECRET=test-secret-key-for-ci
+          JWT_SECRET=test-secret-key-for-ci-at-least-32-chars
           JWT_ACCESS_TOKEN_TTL=1800
           JWT_REFRESH_TOKEN_TTL=604800
           THROTTLE_TTL=60000

@@ -18,14 +18,15 @@ import { JwtAuthGuard } from './jwt-auth.guard';
 import { AuthService } from './auth.service';
 import { cookieMaxAge, COOKIE_NAMES } from './constants';
 import { logAuth } from '../logger/logger.config';
-import { User } from 'src/user/user.entity';
-import { LoginDto, RegisterDto, SetPasswordDto } from './dto';
+import { User } from '../user/user.entity';
+import { LoginDto, RegisterDto, SetPasswordDto } from './dto/index';
 import { UserService } from '../user/user.service';
 import { EmailService } from '../email/email.service';
 import { EmailThrottlerGuard } from '../email/guards/email-throttler.guard';
 import { hashEmail } from '../email/utils/email-hash.util';
 import { HibpService } from './hibp.service';
 import { PasswordService } from './password.service';
+import { config } from '../config';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
@@ -144,8 +145,8 @@ export class AuthController {
   @UseGuards(LocalAuthGuard)
   @Throttle({
     default: {
-      limit: parseInt(process.env.THROTTLE_LOGIN_LIMIT ?? '5', 10),
-      ttl: parseInt(process.env.THROTTLE_TTL ?? '60000', 10),
+      limit: config.throttle.loginLimit,
+      ttl: config.throttle.ttl,
     },
   })
   async login(
@@ -158,14 +159,14 @@ export class AuthController {
 
     res.cookie(ACCESS_TOKEN, tokens.access_token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: config.server.isProduction,
       sameSite: 'strict',
       maxAge: cookieMaxAge.accessToken,
     });
 
     res.cookie(REFRESH_TOKEN, tokens.refresh_token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: config.server.isProduction,
       sameSite: 'strict',
       maxAge: cookieMaxAge.refreshToken,
     });
@@ -186,8 +187,8 @@ export class AuthController {
   @HttpCode(200)
   @Throttle({
     default: {
-      limit: parseInt(process.env.THROTTLE_REFRESH_LIMIT ?? '10', 10),
-      ttl: parseInt(process.env.THROTTLE_TTL ?? '60000', 10),
+      limit: config.throttle.refreshLimit,
+      ttl: config.throttle.ttl,
     },
   })
   refresh(
@@ -214,14 +215,14 @@ export class AuthController {
 
     res.cookie(ACCESS_TOKEN, tokens.access_token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: config.server.isProduction,
       sameSite: 'strict',
       maxAge: cookieMaxAge.accessToken,
     });
 
     res.cookie(REFRESH_TOKEN, tokens.refresh_token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: config.server.isProduction,
       sameSite: 'strict',
       maxAge: cookieMaxAge.refreshToken,
     });

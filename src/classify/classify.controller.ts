@@ -3,6 +3,7 @@ import { Throttle } from '@nestjs/throttler';
 import { ApiKeyGuard } from '../api-keys/guards/api-key.guard';
 import type { ApiKeyRequest } from '../api-keys/guards/api-key.guard';
 import { ApiKeyThrottlerGuard } from '../api-keys/guards/api-key-throttler.guard';
+import { config } from '../config';
 
 @Controller('classify')
 export class ClassifyController {
@@ -11,7 +12,7 @@ export class ClassifyController {
   @UseGuards(ApiKeyGuard, ApiKeyThrottlerGuard)
   @Throttle({
     default: {
-      limit: parseInt(process.env.API_RATE_LIMIT_PER_MINUTE ?? '60', 10),
+      limit: config.throttle.apiRateLimit,
       ttl: 60000,
     },
   })

@@ -9,9 +9,10 @@ import { DatabaseModule } from './database/database.module';
 import { EmailModule } from './email/email.module';
 import { ApiKeysModule } from './api-keys/api-keys.module';
 import { ClassifyModule } from './classify/classify.module';
+import { config } from './config';
 
-const throttlerStorage = process.env.REDIS_URL
-  ? new ThrottlerStorageRedisService(new Redis(process.env.REDIS_URL))
+const throttlerStorage = config.redis.enabled
+  ? new ThrottlerStorageRedisService(new Redis(config.redis.url!))
   : undefined;
 
 @Module({
@@ -21,8 +22,8 @@ const throttlerStorage = process.env.REDIS_URL
       throttlers: [
         {
           name: 'default',
-          ttl: parseInt(process.env.THROTTLE_TTL ?? '60000', 10),
-          limit: parseInt(process.env.THROTTLE_LIMIT ?? '100', 10),
+          ttl: config.throttle.ttl,
+          limit: config.throttle.limit,
         },
       ],
       storage: throttlerStorage,
