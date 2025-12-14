@@ -66,6 +66,10 @@ const logger = pino(
     { stream: appStream },
     // Errors to error file
     { level: 'error', stream: errorStream },
+    // stdout for container/Railway logs (production only)
+    ...(process.env.NODE_ENV === 'production'
+      ? [{ stream: process.stdout }]
+      : []),
     // Console in development (pretty printed)
     ...(process.env.NODE_ENV !== 'production'
       ? [
@@ -88,6 +92,10 @@ const logger = pino(
 const securityMultistream = pino.multistream([
   { stream: securityStream },
   { stream: appStream },
+  // stdout for container/Railway logs (production only)
+  ...(process.env.NODE_ENV === 'production'
+    ? [{ stream: process.stdout }]
+    : []),
   ...(process.env.NODE_ENV !== 'production'
     ? [
         {
