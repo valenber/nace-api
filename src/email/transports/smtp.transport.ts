@@ -56,7 +56,9 @@ export class SmtpTransport implements EmailTransport {
         text: message.text,
       });
     } catch (error) {
-      // remove credentials
+      // full error to stderr for debugging (Railway captures this)
+      console.error('[SMTP send error]', error);
+      // sanitized version for structured logs (no credentials)
       const sanitized = new Error(sanitizeSmtpError(error as Error));
       sanitized.name = 'SMTPError';
       throw sanitized;
@@ -68,7 +70,9 @@ export class SmtpTransport implements EmailTransport {
       // check connection to provider
       await this.transporter.verify();
     } catch (error) {
-      // remove credentials
+      // full error to stderr for debugging (Railway captures this)
+      console.error('[SMTP verify error]', error);
+      // sanitized version for structured logs (no credentials)
       const sanitized = new Error(sanitizeSmtpError(error as Error));
       sanitized.name = 'SMTPVerifyError';
       throw sanitized;
