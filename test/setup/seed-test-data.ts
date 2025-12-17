@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import * as bcrypt from 'bcrypt';
-import { users, apiKeys } from '../../src/database/schema/index';
+import { users, apiKeys, subscriptions } from '../../src/database/schema/index';
 import { eq } from 'drizzle-orm';
 import { TEST_USER, INACTIVE_TEST_USER } from '../fixtures/test-users';
 
@@ -94,8 +94,9 @@ export async function cleanupTestData() {
   const db = drizzle(client);
 
   try {
-    // delete api_keys first (foreign key to users)
+    // delete in order: api_keys, subscriptions (foreign keys to users), then users
     await db.delete(apiKeys);
+    await db.delete(subscriptions);
     await db.delete(users);
   } finally {
     await client.end();

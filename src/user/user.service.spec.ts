@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { UserService } from './user.service';
+import { SubscriptionService } from '../subscription/subscription.service';
 
 describe('UserService', () => {
   let service: UserService;
@@ -16,6 +17,10 @@ describe('UserService', () => {
     returning: jest.fn().mockResolvedValue([]),
   };
 
+  const mockSubscriptionService = {
+    create: jest.fn().mockResolvedValue({ id: 'sub-id', tier: 'free' }),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -23,6 +28,10 @@ describe('UserService', () => {
         {
           provide: 'DB',
           useValue: mockDb,
+        },
+        {
+          provide: SubscriptionService,
+          useValue: mockSubscriptionService,
         },
       ],
     }).compile();
