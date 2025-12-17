@@ -81,4 +81,9 @@ export const config = {
     fromName: env.EMAIL_FROM_NAME,
     appUrl: env.APP_URL,
   },
+  subscription: {
+    tierLimits: {
+      free: 100,
+    } as const,
+  },
 } as const;
