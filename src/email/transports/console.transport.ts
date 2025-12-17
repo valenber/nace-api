@@ -18,9 +18,4 @@ export class ConsoleTransport implements EmailTransport {
     });
     return Promise.resolve();
   }
-
-  verify(): Promise<void> {
-    // console always works - nothing to verify
-    return Promise.resolve();
-  }
 }

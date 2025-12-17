@@ -35,12 +35,8 @@ const schema = z.object({
   API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
 
   // email
-  EMAIL_TRANSPORT: z.enum(['smtp', 'console']).default('console'),
-  SMTP_HOST: z.string().optional(),
-  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
-  SMTP_SECURE: z.stringbool().default(false),
-  SMTP_USER: z.string().optional(),
-  SMTP_PASS: z.string().optional(),
+  EMAIL_TRANSPORT: z.enum(['resend', 'console']).default('console'),
+  EMAIL_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().email().optional(),
   EMAIL_FROM_NAME: z.string().optional(),
   APP_URL: z.string().url().optional(),
@@ -80,13 +76,7 @@ export const config = {
   },
   email: {
     transport: env.EMAIL_TRANSPORT,
-    smtp: {
-      host: env.SMTP_HOST,
-      port: env.SMTP_PORT,
-      secure: env.SMTP_SECURE,
-      user: env.SMTP_USER,
-      pass: env.SMTP_PASS,
-    },
+    apiKey: env.EMAIL_API_KEY,
     from: env.EMAIL_FROM,
     fromName: env.EMAIL_FROM_NAME,
     appUrl: env.APP_URL,
