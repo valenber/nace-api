@@ -10,6 +10,7 @@ import { EmailModule } from './email/email.module';
 import { ApiKeysModule } from './api-keys/api-keys.module';
 import { ClassifyModule } from './classify/classify.module';
 import { RedisModule, REDIS_CLIENT } from './redis/redis.module';
+import { SubscriptionModule } from './subscription/subscription.module';
 import { config } from './config';
 
 @Module({
@@ -34,6 +35,7 @@ import { config } from './config';
     UserModule,
     ApiKeysModule,
     ClassifyModule,
+    SubscriptionModule,
   ],
   providers: [
     {
