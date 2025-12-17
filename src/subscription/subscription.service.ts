@@ -11,6 +11,7 @@ import {
 import { REDIS_CLIENT } from '../redis/redis.module';
 import { config } from '../config';
 import { calculateBillingPeriodEnd } from './billing-period.util';
+import { logSystem } from '../logger/logger.config';
 
 @Injectable()
 export class SubscriptionService {
@@ -24,6 +25,12 @@ export class SubscriptionService {
       .insert(subscriptions)
       .values({ userId })
       .returning();
+
+    logSystem.info({
+      event: 'subscription_created',
+      context: { userId, tier: subscription.tier },
+    });
+
     return subscription;
   }
 

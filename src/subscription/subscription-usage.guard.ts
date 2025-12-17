@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { SubscriptionService } from './subscription.service';
 import { ApiKeyRequest } from '../api-keys/guards/api-key.guard';
+import { logSecurity } from '../logger/logger.config';
 
 @Injectable()
 export class SubscriptionUsageGuard implements CanActivate {
@@ -24,6 +25,11 @@ export class SubscriptionUsageGuard implements CanActivate {
     );
 
     if (!subscription) {
+      logSecurity.warn({
+        event: 'subscription_not_found',
+        userId: request.apiKey.userId,
+        anomaly: true,
+      });
       throw new HttpException(
         'No active subscription found',
         HttpStatus.PAYMENT_REQUIRED,
@@ -38,6 +44,11 @@ export class SubscriptionUsageGuard implements CanActivate {
       );
 
     if (!allowed) {
+      logSecurity.warn({
+        event: 'subscription_limit_exceeded',
+        userId: request.apiKey.userId,
+        context: { currentUsage, limit, tier: subscription.tier },
+      });
       throw new HttpException(
         {
           message: 'Monthly request limit exceeded',

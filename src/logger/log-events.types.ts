@@ -5,6 +5,7 @@ export type SystemEventName =
   | 'cors_blocked'
   | 'cors_config_error'
   | 'security_config_error'
+  | 'subscription_created'
   | 'trust_proxy_enabled';
 
 export type RequestEventName = 'http_error' | 'http_client_error';
@@ -30,6 +31,8 @@ export type SecurityEventName =
   | 'hibp_check_failed'
   | 'hibp_check_skipped'
   | 'rate_limit_exceeded'
+  | 'subscription_limit_exceeded'
+  | 'subscription_not_found'
   | 'weak_password_detected';
 
 type LogEventName =
