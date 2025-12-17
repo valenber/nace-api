@@ -7,6 +7,4 @@ export interface EmailMessage {
 
 export interface EmailTransport {
   send(message: EmailMessage): Promise<void>;
-
-  verify(): Promise<void>;
 }

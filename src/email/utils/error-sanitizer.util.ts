@@ -1,9 +1,6 @@
-import SMTPConnection from 'nodemailer/lib/smtp-connection';
-
-export function sanitizeSmtpError(error: SMTPConnection.SMTPError): string {
-  // only log type and code, discard message entirely to prevent credential leakage
+export function sanitizeEmailError(error: Error): string {
   const errorType = error.name || 'Error';
-  const errorCode = error.code || 'UNKNOWN';
+  const errorCode = (error as { code?: string }).code || 'UNKNOWN';
 
-  return `SMTP ${errorType} (code: ${errorCode})`;
+  return `${errorType} (code: ${errorCode})`;
 }

@@ -1,121 +1,54 @@
-import { sanitizeSmtpError } from './error-sanitizer.util';
-import SMTPConnection from 'nodemailer/lib/smtp-connection';
+import { sanitizeEmailError } from './error-sanitizer.util';
 
-class TestSMTPError extends Error implements SMTPConnection.SMTPError {
+class TestError extends Error {
   code?: string;
-  response?: string;
-  responseCode?: number;
-  command?: string;
 }
 
 describe('error-sanitizer.util', () => {
-  describe('sanitizeSmtpError', () => {
+  describe('sanitizeEmailError', () => {
     it('should return error type and code', () => {
-      const error = new TestSMTPError('Connection failed');
-      error.name = 'SMTPError';
-      error.code = 'ECONNREFUSED';
+      const error = new TestError('Connection failed');
+      error.name = 'ResendError';
+      error.code = 'validation_error';
 
-      const result = sanitizeSmtpError(error);
+      const result = sanitizeEmailError(error);
 
-      expect(result).toBe('SMTP SMTPError (code: ECONNREFUSED)');
+      expect(result).toBe('ResendError (code: validation_error)');
     });
 
     it('should use default error name if not provided', () => {
-      const error = new TestSMTPError('Some error');
+      const error = new TestError('Some error');
       error.code = 'ETIMEDOUT';
 
-      const result = sanitizeSmtpError(error);
+      const result = sanitizeEmailError(error);
 
-      expect(result).toBe('SMTP Error (code: ETIMEDOUT)');
+      expect(result).toBe('Error (code: ETIMEDOUT)');
     });
 
     it('should use UNKNOWN for missing code', () => {
-      const error = new TestSMTPError('Error without code');
+      const error = new TestError('Error without code');
 
-      const result = sanitizeSmtpError(error);
+      const result = sanitizeEmailError(error);
 
-      expect(result).toBe('SMTP Error (code: UNKNOWN)');
+      expect(result).toBe('Error (code: UNKNOWN)');
     });
 
     it('should never include original error message', () => {
-      const error = new TestSMTPError(
-        'Auth failed for user@host.com with password secret123',
-      );
-      error.code = 'EAUTH';
+      const error = new TestError('Auth failed with API key re_xxxxx');
+      error.code = 'unauthorized';
 
-      const result = sanitizeSmtpError(error);
+      const result = sanitizeEmailError(error);
 
-      expect(result).toBe('SMTP Error (code: EAUTH)');
+      expect(result).toBe('Error (code: unauthorized)');
+      expect(result).not.toContain('re_xxxxx');
     });
 
-    it('should handle error with credentials in message', () => {
-      const error = new TestSMTPError(
-        'smtp://user:password@smtp.example.com connection refused',
-      );
-      error.code = 'ECONNREFUSED';
+    it('should handle standard Error objects', () => {
+      const error = new Error('Generic error');
 
-      const result = sanitizeSmtpError(error);
+      const result = sanitizeEmailError(error);
 
-      expect(result).toBe('SMTP Error (code: ECONNREFUSED)');
-    });
-
-    it('should handle error with stack trace', () => {
-      const error = new TestSMTPError('Sensitive data in message');
-      error.stack =
-        'Error: Sensitive data in message\n    at Object.<anonymous> (file.js:10:15)';
-      error.code = 'ERR001';
-
-      const result = sanitizeSmtpError(error);
-
-      expect(result).toBe('SMTP Error (code: ERR001)');
-    });
-
-    it('should handle nodemailer-specific errors', () => {
-      const error = new TestSMTPError(
-        'Invalid login: 535-5.7.8 Username and Password not accepted',
-      );
-      error.name = 'AuthError';
-      error.code = 'EAUTH';
-      error.command = 'AUTH PLAIN';
-
-      const result = sanitizeSmtpError(error);
-
-      expect(result).toBe('SMTP AuthError (code: EAUTH)');
-    });
-
-    it('should handle network errors', () => {
-      const error = new TestSMTPError('getaddrinfo ENOTFOUND smtp.example.com');
-      error.code = 'ENOTFOUND';
-
-      const result = sanitizeSmtpError(error);
-
-      expect(result).toBe('SMTP Error (code: ENOTFOUND)');
-    });
-
-    it('should handle timeout errors', () => {
-      const error = new TestSMTPError('Connection timeout');
-      error.code = 'ETIMEDOUT';
-
-      const result = sanitizeSmtpError(error);
-
-      expect(result).toBe('SMTP Error (code: ETIMEDOUT)');
-    });
-
-    it('should handle errors without code property', () => {
-      const error = new TestSMTPError('Generic SMTP error');
-      error.name = 'SMTPConnectionError';
-
-      const result = sanitizeSmtpError(error);
-
-      expect(result).toBe('SMTP SMTPConnectionError (code: UNKNOWN)');
-    });
-
-    it('should handle malformed errors', () => {
-      const error = new TestSMTPError('');
-
-      const result = sanitizeSmtpError(error);
-
-      expect(result).toBe('SMTP Error (code: UNKNOWN)');
+      expect(result).toBe('Error (code: UNKNOWN)');
     });
   });
 });
