@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
-import Redis from 'ioredis';
+import type Redis from 'ioredis';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
@@ -9,30 +9,33 @@ import { DatabaseModule } from './database/database.module';
 import { EmailModule } from './email/email.module';
 import { ApiKeysModule } from './api-keys/api-keys.module';
 import { ClassifyModule } from './classify/classify.module';
+import { RedisModule, REDIS_CLIENT } from './redis/redis.module';
+import { SubscriptionModule } from './subscription/subscription.module';
 import { config } from './config';
-
-const throttlerStorage = config.redis.enabled
-  ? new ThrottlerStorageRedisService(new Redis(config.redis.url!))
-  : undefined;
 
 @Module({
   imports: [
     DatabaseModule,
-    ThrottlerModule.forRoot({
-      throttlers: [
-        {
-          name: 'default',
-          ttl: config.throttle.ttl,
-          limit: config.throttle.limit,
-        },
-      ],
-      storage: throttlerStorage,
+    RedisModule,
+    ThrottlerModule.forRootAsync({
+      inject: [REDIS_CLIENT],
+      useFactory: (redis: Redis | null) => ({
+        throttlers: [
+          {
+            name: 'default',
+            ttl: config.throttle.ttl,
+            limit: config.throttle.limit,
+          },
+        ],
+        storage: redis ? new ThrottlerStorageRedisService(redis) : undefined,
+      }),
     }),
     EmailModule,
     AuthModule,
     UserModule,
     ApiKeysModule,
     ClassifyModule,
+    SubscriptionModule,
   ],
   providers: [
     {

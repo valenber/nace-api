@@ -1,115 +1,43 @@
-# Subscription Management Specification
+# Subscription Management
 
-## Overview
+## Requirements
 
-Vendor-agnostic subscription system enabling swapping payment providers (Polar, Stripe, Paddle) without changing business logic. Application database is the source of truth for user accounts and subscription state.
+We manage the users' access to the service via a subscription model.
 
-**Design Principle**: Payment providers handle payment processing only. Application owns customer relationships and subscription data.
+All users will automatically be assigned to a free tier subscription
+when their account is created. This tier limit is 100 requests per month.
 
-### Provider Abstraction
+Subscription tier is linked to the user's account and shared among all API keys
+belonging to that account.
 
-Payment provider logic isolated behind abstraction layer. Providers are swappable without affecting application business logic.
+## Implementation
 
-**Application Layer** (subscription business logic):
+### Data storage
 
-- Subscription tier enforcement
-- Usage tracking and limits
-- User subscription state management
+Subscription metadata (tier, creation date) is stored in PostgreSQL. Usage counting is handled by Redis for performance—database writes on every API request would be too slow.
 
-**Provider Layer** (payment processing):
+### Tier limits
 
-- Checkout flow
-- Subscription lifecycle (create, update, cancel)
-- Webhook event handling
-- Payment retry logic
+Request limits per tier are stored in application config as a simple mapping (e.g., `free: 100`). This avoids a database read on every request. When paid tiers are added, this can be migrated to a database table with in-memory caching if dynamic limit changes are needed.
 
-**Current Provider**: Polar.sh
-**Future Providers**: Stripe, Paddle (can be added without changing app logic)
+### Usage tracking
 
-### Data Ownership
+Each user's request count is stored in Redis using an atomic INCR operation. This avoids race conditions where concurrent requests could bypass the limit due to stale reads.
 
-**Application Database** (source of truth):
+The Redis key uses a TTL (time-to-live) set to expire at the end of the user's billing period. When the key expires, the counter automatically resets to zero for the new period.
 
-- User accounts
-- Subscription tier and status
-- Provider identifiers (for sync only)
-- Subscription history
+### Billing period calculation
 
-**Provider System** (payment processing):
+Each user has a rolling monthly billing period starting from their subscription creation date. For example, a user who signed up on January 15th has billing periods of Jan 15 - Feb 14, Feb 15 - Mar 14, and so on.
 
-- Payment methods
-- Billing automation
-- Invoice generation
-- Dunning management
+The TTL for the Redis counter is calculated as the time remaining until the current billing period ends.
 
-## User Flows
+### Rate limit enforcement
 
-### Subscribing to Paid Tier
+A NestJS guard checks usage before processing protected requests:
 
-1. User logs into dashboard
-2. Selects subscription tier (Pro or Enterprise)
-3. Redirected to payment provider checkout
-4. Completes payment on provider's system
-5. Provider notifies application via webhook
-6. Application updates user's tier and status
-7. User gains access to tier features immediately
+1. Increment the Redis counter (atomic operation)
+2. If the new count exceeds the tier limit, reject the request
+3. Otherwise, allow the request to proceed
 
-### Canceling Subscription
-
-1. User initiates cancellation from dashboard
-2. Application requests cancellation from provider
-3. Provider confirms and sets end date (end of billing period)
-4. User retains access until subscription period ends
-5. Application automatically downgrades to free tier after expiration
-
-### Payment Failure
-
-1. Provider attempts payment renewal
-2. Payment fails (expired card, insufficient funds)
-3. Provider enters grace period (7 days)
-4. Application notifies user via email (see [005 - Email System](./005%20-%20Email%20System.md))
-5. If payment succeeds within grace period: subscription continues
-6. If grace period expires: subscription canceled, downgrade to free tier
-
-## Webhook Integration
-
-Provider sends webhook events for subscription lifecycle changes:
-
-- Subscription created/activated
-- Subscription updated (tier change, payment method)
-- Subscription canceled
-- Payment succeeded/failed
-
-**Requirements**:
-
-- Webhook signature verification (prevent spoofed events)
-- Idempotent processing (handle duplicate events)
-- Asynchronous processing (return 200 immediately, process in background)
-- Audit logging (see [003 - Logging](./003%20-%20Logging.md))
-
-## Subscription State
-
-Track subscription status in application database:
-
-- **active**: Subscription paid and valid
-- **trialing**: In trial period (if enabled)
-- **past_due**: Payment failed, in grace period
-- **canceled**: Subscription canceled, may have remaining access until period end
-- **expired**: Subscription fully terminated
-
-## API Access Enforcement
-
-Subscription tier determines API access:
-
-- Validate subscription status before processing API requests
-- Enforce monthly usage limits based on tier
-- Return appropriate errors (403 for expired, 429 for limit exceeded)
-- See [002 - Rate Limiting](./002%20-%20Rate%20Limiting.md)
-
-## Security Considerations
-
-### Data Privacy
-
-- Store minimal payment information (provider handles PCI compliance)
-- Provider customer/subscription IDs only (no payment methods, card numbers)
-- Hash email addresses in logs (see [003 - Logging](./003%20-%20Logging.md))
+If Redis is unavailable, requests are allowed through (fail-open). This is acceptable for the free tier where the failure mode is "users get free requests" rather than "paying users are blocked."

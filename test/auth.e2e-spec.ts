@@ -22,6 +22,7 @@ describe('AuthController (e2e)', () => {
 
   beforeAll(async () => {
     redisContainer = await startRedisContainer();
+    await cleanupTestData();
     await seedTestData();
   }, 30000);
 
