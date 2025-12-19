@@ -11,6 +11,10 @@
   --color-bg: #f0f4f8;
   --color-text: #1a202c;
   --color-heading: #2d3748;
+  --color-border: #cbd5e1;
+  --color-placeholder: #94a3b8;
+  --color-disabled: #f1f5f9;
+  --color-focus-ring: color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 body {
@@ -151,4 +155,61 @@ button:focus-visible,
 .btn-tertiary:hover {
   color: var(--color-primary-hover);
   text-decoration: underline;
+}
+
+label {
+  display: block;
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: white;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+select {
+  cursor: pointer;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-placeholder);
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+form input + label,
+form textarea + label,
+form select + label {
+  margin-top: 1rem;
 }

@@ -132,6 +132,36 @@
       </p>
     </section>
 
+    <hr style="margin: 2rem 0" />
+
+    <section>
+      <h2>Forms</h2>
+
+      <form style="max-width: 24rem">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+
+        <label for="country">Country</label>
+        <select id="country">
+          <option value="">Select a country</option>
+          <option value="us">United States</option>
+          <option value="uk">United Kingdom</option>
+          <option value="de">Germany</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Your message..."></textarea>
+
+        <label for="disabled">Disabled input</label>
+        <input type="text" id="disabled" value="Cannot edit this" disabled />
+
+        <button class="btn-primary" style="margin-top: 1.5rem">Submit</button>
+      </form>
+    </section>
+
     <script src="/js/dashboard.js"></script>
   </body>
 </html>
