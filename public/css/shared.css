@@ -1,0 +1,33 @@
+body {
+  background-color: #f0f4f8;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  padding: 2rem;
+  color: #1a202c;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #2d3748;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1, .header-1 { font-size: 3rem; }
+h2, .header-2 { font-size: 2.25rem; }
+h3, .header-3 { font-size: 1.875rem; }
+h4, .header-4 { font-size: 1.5rem; }
+h5, .header-5 { font-size: 1.25rem; }
+h6, .header-6 { font-size: 1rem; }
+
+p, .body { font-size: 1rem; }
+.body-sm { font-size: 0.875rem; }
+.body-lg { font-size: 1.125rem; }

@@ -1,15 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard</title>
-  <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
-  <h1>Dashboard</h1>
-  <p>If you see this with a colored background, static files are working.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/shared.css" />
+  </head>
+  <body>
+    <h1>Dashboard</h1>
+    <p>If you see this with a colored background, static files are working.</p>
 
-  <script src="/js/dashboard.js"></script>
-</body>
+    <hr style="margin: 2rem 0" />
+
+    <section>
+      <h2>Typography Scale</h2>
+
+      <h1>h1 — Page Title (3rem)</h1>
+      <h2>h2 — Section Title (2.25rem)</h2>
+      <h3>h3 — Subsection (1.875rem)</h3>
+      <h4>h4 — Card Header (1.5rem)</h4>
+      <h5>h5 — Small Header (1.25rem)</h5>
+      <h6>h6 — Label (1rem)</h6>
+
+      <p style="margin-top: 2rem"><strong>Header classes on spans:</strong></p>
+      <span class="header-1">header-1</span><br />
+      <span class="header-2">header-2</span><br />
+      <span class="header-3">header-3</span>
+
+      <p style="margin-top: 2rem"><strong>Body text:</strong></p>
+      <p class="body-lg">body-lg — Larger body text for emphasis (1.125rem)</p>
+      <p class="body">body — Default body text for paragraphs (1rem)</p>
+      <p>paragraph — Default (without classes)</p>
+      <p class="body-sm">
+        body-sm — Smaller text for captions and metadata (0.875rem)
+      </p>
+    </section>
+
+    <script src="/js/dashboard.js"></script>
+  </body>
 </html>
