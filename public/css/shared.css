@@ -1,11 +1,28 @@
+:root {
+  --color-primary: #14b8a6;
+  --color-primary-hover: #0d9488;
+  --color-primary-text: #0f766e; /* 4.5:1 contrast on white */
+
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-error: #ef4444;
+  --color-success-text: #15803d; /* 4.5:1+ on white */
+  --color-warning-text: #a16207;
+  --color-error-text: #dc2626;
+
+  --color-bg: #f0f4f8;
+  --color-text: #1a202c;
+  --color-heading: #2d3748;
+}
+
 body {
-  background-color: #f0f4f8;
+  background-color: var(--color-bg);
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
   padding: 2rem;
-  color: #1a202c;
+  color: var(--color-text);
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -16,7 +33,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: #2d3748;
+  color: var(--color-heading);
   font-weight: 700;
   line-height: 1.25;
 }
