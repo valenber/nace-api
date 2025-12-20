@@ -40,6 +40,8 @@ const schema = z.object({
   EMAIL_FROM: z.string().email().optional(),
   EMAIL_FROM_NAME: z.string().optional(),
   APP_URL: z.string().url().optional(),
+
+  OPENAI_API_KEY: z.string().min(1),
 });
 
 export type Env = z.infer<typeof schema>;
@@ -85,5 +87,8 @@ export const config = {
     tierLimits: {
       free: 100,
     } as const,
+  },
+  openai: {
+    apiKey: env.OPENAI_API_KEY,
   },
 } as const;
