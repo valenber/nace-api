@@ -1,0 +1,88 @@
+export interface NaceClass {
+  code: string;
+  labels: Record<string, string>;
+  descriptions: Record<string, string>;
+}
+
+export interface NaceGroup {
+  code: string;
+  labels: Record<string, string>;
+  descriptions: Record<string, string>;
+  classes: Record<string, NaceClass>;
+}
+
+export interface NaceDivision {
+  code: string;
+  labels: Record<string, string>;
+  descriptions: Record<string, string>;
+  groups: Record<string, NaceGroup>;
+}
+
+export interface NaceSection {
+  code: string;
+  labels: Record<string, string>;
+  descriptions: Record<string, string>;
+  divisions: Record<string, NaceDivision>;
+}
+
+export type NaceData = Record<string, NaceSection>;
+
+export type NaceLevel = 'section' | 'division' | 'group' | 'class';
+
+export interface FlattenedCode {
+  code: string;
+  level: NaceLevel;
+  parentCode: string | null;
+  labels: Record<string, string>;
+  descriptions: Record<string, string> | null;
+}
+
+function nonEmptyOrNull(obj: Record<string, string>): Record<string, string> | null {
+  return Object.keys(obj).length > 0 ? obj : null;
+}
+
+export function flattenNaceData(data: NaceData): FlattenedCode[] {
+  const result: FlattenedCode[] = [];
+
+  for (const section of Object.values(data)) {
+    result.push({
+      code: section.code,
+      level: 'section',
+      parentCode: null,
+      labels: section.labels,
+      descriptions: nonEmptyOrNull(section.descriptions),
+    });
+
+    for (const division of Object.values(section.divisions)) {
+      result.push({
+        code: division.code,
+        level: 'division',
+        parentCode: section.code,
+        labels: division.labels,
+        descriptions: nonEmptyOrNull(division.descriptions),
+      });
+
+      for (const group of Object.values(division.groups)) {
+        result.push({
+          code: group.code,
+          level: 'group',
+          parentCode: division.code,
+          labels: group.labels,
+          descriptions: nonEmptyOrNull(group.descriptions),
+        });
+
+        for (const naceClass of Object.values(group.classes)) {
+          result.push({
+            code: naceClass.code,
+            level: 'class',
+            parentCode: group.code,
+            labels: naceClass.labels,
+            descriptions: nonEmptyOrNull(naceClass.descriptions),
+          });
+        }
+      }
+    }
+  }
+
+  return result;
+}
