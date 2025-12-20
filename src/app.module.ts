@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
+import { ServeStaticModule } from '@nestjs/serve-static';
 import type Redis from 'ioredis';
+import { join } from 'path';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
@@ -15,6 +17,12 @@ import { config } from './config';
 
 @Module({
   imports: [
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', 'public'),
+      serveStaticOptions: {
+        extensions: ['html'],
+      },
+    }),
     DatabaseModule,
     RedisModule,
     ThrottlerModule.forRootAsync({

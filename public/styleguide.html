@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/shared.css" />
+  </head>
+  <body>
+    <section>
+      <h2>Typography Scale</h2>
+
+      <h1>h1 — Page Title (3rem)</h1>
+      <h2>h2 — Section Title (2.25rem)</h2>
+      <h3>h3 — Subsection (1.875rem)</h3>
+      <h4>h4 — Card Header (1.5rem)</h4>
+      <h5>h5 — Small Header (1.25rem)</h5>
+      <h6>h6 — Label (1rem)</h6>
+
+      <p style="margin-top: 2rem"><strong>Header classes on spans:</strong></p>
+      <span class="header-1">header-1</span><br />
+      <span class="header-2">header-2</span><br />
+      <span class="header-3">header-3</span>
+
+      <p style="margin-top: 2rem"><strong>Body text:</strong></p>
+      <p class="body-lg">body-lg — Larger body text for emphasis (1.125rem)</p>
+      <p class="body">body — Default body text for paragraphs (1rem)</p>
+      <p>paragraph — Default (without classes)</p>
+      <p class="body-sm">
+        body-sm — Smaller text for captions and metadata (0.875rem)
+      </p>
+    </section>
+
+    <hr style="margin: 2rem 0" />
+
+    <section>
+      <h2>Colors</h2>
+
+      <p><strong>Primary (teal):</strong></p>
+      <div style="display: flex; gap: 1rem; margin-bottom: 1rem">
+        <div
+          style="
+            background: var(--color-primary);
+            padding: 1rem;
+            color: white;
+            border-radius: 4px;
+          "
+        >
+          primary
+        </div>
+        <div
+          style="
+            background: var(--color-primary-hover);
+            padding: 1rem;
+            color: white;
+            border-radius: 4px;
+          "
+        >
+          primary-hover
+        </div>
+        <span style="color: var(--color-primary-text); font-weight: 600">
+          primary-text (accessible on white)
+        </span>
+      </div>
+
+      <p><strong>Semantic:</strong></p>
+      <div
+        style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem"
+      >
+        <div
+          style="
+            background: var(--color-success);
+            padding: 1rem;
+            color: white;
+            border-radius: 4px;
+          "
+        >
+          success
+        </div>
+        <div
+          style="
+            background: var(--color-warning);
+            padding: 1rem;
+            border-radius: 4px;
+          "
+        >
+          warning
+        </div>
+        <div
+          style="
+            background: var(--color-error);
+            padding: 1rem;
+            color: white;
+            border-radius: 4px;
+          "
+        >
+          error
+        </div>
+      </div>
+
+      <p><strong>Semantic text (accessible):</strong></p>
+      <p>
+        <span style="color: var(--color-success-text)">Success message</span> ·
+        <span style="color: var(--color-warning-text)">Warning message</span> ·
+        <span style="color: var(--color-error-text)">Error message</span>
+      </p>
+    </section>
+
+    <hr style="margin: 2rem 0" />
+
+    <section>
+      <h2>Interactive Elements</h2>
+
+      <p><strong>Buttons:</strong></p>
+      <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem">
+        <button class="btn-primary">Primary</button>
+        <button class="btn-secondary">Secondary</button>
+        <button class="btn-tertiary">Tertiary</button>
+      </div>
+
+      <p><strong>Buttons as links:</strong></p>
+      <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem">
+        <a href="#" class="btn btn-primary">Primary link</a>
+        <a href="#" class="btn btn-secondary">Secondary link</a>
+        <a href="#" class="btn btn-tertiary">Tertiary link</a>
+      </div>
+
+      <p><strong>Links:</strong></p>
+      <p>
+        This is a paragraph with an <a href="#">inline link</a> that shows the
+        default link styling. Try hovering and focusing (tab) to see states.
+      </p>
+    </section>
+
+    <hr style="margin: 2rem 0" />
+
+    <section>
+      <h2>Forms</h2>
+
+      <form style="max-width: 24rem">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+
+        <label for="country">Country</label>
+        <select id="country">
+          <option value="">Select a country</option>
+          <option value="us">United States</option>
+          <option value="uk">United Kingdom</option>
+          <option value="de">Germany</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Your message..."></textarea>
+
+        <label for="disabled">Disabled input</label>
+        <input type="text" id="disabled" value="Cannot edit this" disabled />
+
+        <button class="btn-primary" style="margin-top: 1.5rem">Submit</button>
+      </form>
+    </section>
+
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>
