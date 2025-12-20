@@ -37,10 +37,24 @@ export interface FlattenedCode {
   descriptions: Record<string, string> | null;
 }
 
+/**
+ * Return the input map if it contains at least one key, otherwise return `null`.
+ *
+ * @param obj - A mapping of string keys to string values (e.g., localized labels or descriptions)
+ * @returns The original `obj` when it has one or more keys, `null` when it is empty
+ */
 function nonEmptyOrNull(obj: Record<string, string>): Record<string, string> | null {
   return Object.keys(obj).length > 0 ? obj : null;
 }
 
+/**
+ * Produce a flat list of NACE entries from hierarchical NaceData.
+ *
+ * Flattens sections, divisions, groups, and classes into a single array while preserving hierarchical order and parent relationships.
+ *
+ * @param data - Mapping of section keys to NaceSection objects; each section may contain divisions, groups, and classes.
+ * @returns An array of FlattenedCode entries in hierarchical order (section → division → group → class). Each entry includes its `parentCode` (or `null` for sections) and `descriptions` which will be `null` when empty.
+ */
 export function flattenNaceData(data: NaceData): FlattenedCode[] {
   const result: FlattenedCode[] = [];
 

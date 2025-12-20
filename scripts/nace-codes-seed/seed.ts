@@ -9,6 +9,12 @@ import { naceCodes, type NewNaceCode } from '../../src/database/schema/nace-code
 const EMBEDDING_MODEL = 'text-embedding-3-small';
 const EMBEDDING_DIMENSIONS = 1536;
 
+/**
+ * Constructs the text to embed for a FlattenedCode by selecting a label and optional English description.
+ *
+ * @param code - The flattened NACE code; an English label is preferred and a fallback label is used if no English label exists
+ * @returns The chosen label, optionally followed by two newlines and `Includes: <English description>` when an English description is present
+ */
 function getEmbeddingText(code: FlattenedCode): string {
   const label = code.labels.en || Object.values(code.labels)[0] || '';
   if (code.descriptions?.en) {
@@ -17,6 +23,14 @@ function getEmbeddingText(code: FlattenedCode): string {
   return label;
 }
 
+/**
+ * Request an embedding vector for the provided text from the OpenAI embeddings API.
+ *
+ * @param text - The input text to embed
+ * @returns The embedding vector as an array of numbers
+ * @throws If the OpenAI response contains no embedding data
+ * @throws If the returned embedding does not have the expected number of dimensions
+ */
 async function generateEmbedding(openai: OpenAI, text: string): Promise<number[]> {
   const response = await openai.embeddings.create({
     model: EMBEDDING_MODEL,
@@ -35,6 +49,14 @@ async function generateEmbedding(openai: OpenAI, text: string): Promise<number[]
   return embedding;
 }
 
+/**
+ * Seeds the database with flattened NACE codes and their OpenAI embeddings.
+ *
+ * Reads NACE JSON (path from CLI or 'docs/NACE-codes.json'), flattens the hierarchy, generates embedding vectors for each code via OpenAI, inserts records into the `nace_codes` table, creates an HNSW index on the embedding column, runs ANALYZE, and closes the database connection.
+ *
+ * @throws If the `DATABASE_URL` environment variable is not set.
+ * @throws If the `OPENAI_API_KEY` environment variable is not set.
+ */
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
