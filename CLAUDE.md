@@ -74,5 +74,7 @@ The application follows NestJS modular architecture:
 - After making code changes, run typecheck and lint and fix errors
 
 - Don't use explicit 'any' type. Use unknown and handle different outputs.
+
 - When testing with curl, use temporary files in /tmp/ to avoid cluttering the
   repo
+
