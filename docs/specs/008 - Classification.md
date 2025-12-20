@@ -15,7 +15,7 @@ The core product feature: classify business activity descriptions into NACE Rev.
   - ~90 division-level codes (e.g., "62")
   - ~270 group-level codes (e.g., "62.0")
   - ~615 class-level codes (e.g., "62.01")
-- descriptions in official EU langages (24 languages)
+- descriptions in official EU languages (24 languages)
 - "Includes" and "Excludes" clarification text per class code
 
 **Indexing:**
@@ -46,7 +46,7 @@ text for class codes only.
 
 We return a ranked list of class objects with section-division-group context
 included. If confidence is low, we return list of classes at group or division
-level depending on the confidence. In this case, we returm top matches event if
+level depending on the confidence. In this case, we return top matches even if
 confidence for individual class is below threshold.
 
 We never return more than 10 class-level matches.
