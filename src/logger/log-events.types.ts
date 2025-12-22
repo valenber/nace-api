@@ -4,7 +4,9 @@ export type SystemEventName =
   | 'app_starting'
   | 'cors_blocked'
   | 'cors_config_error'
+  | 'embedding_generation_failed'
   | 'security_config_error'
+  | 'similarity_search_failed'
   | 'subscription_created'
   | 'trust_proxy_enabled';
 

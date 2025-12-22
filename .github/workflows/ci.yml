@@ -135,6 +135,7 @@ jobs:
           DATABASE_URL=postgresql://test:test@localhost:5432/test
           JWT_SECRET=test-secret-key-for-ci-at-least-32-chars
           EMAIL_TRANSPORT=console
+          OPENAI_API_KEY=sk-xxxxxxxxxxxxx
           EOF
 
       - name: Run unit tests
@@ -192,6 +193,7 @@ jobs:
           EMAIL_FROM=test@example.com
           EMAIL_FROM_NAME=Test
           APP_URL=http://localhost:3000
+          OPENAI_API_KEY=sk-xxxxxxxxxxxxx
           EOF
 
       - name: Run database migrations

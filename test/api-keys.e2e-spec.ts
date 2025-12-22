@@ -8,9 +8,22 @@ import cookieParser from 'cookie-parser';
 import type { StartedTestContainer } from 'testcontainers';
 import { AppModule } from './../src/app.module';
 import { COOKIE_NAMES } from './../src/auth/constants';
+import { NaceService } from './../src/nace/nace.service';
 import { seedTestData, cleanupTestData } from './setup/seed-test-data';
 import { startRedisContainer } from './setup/redis-container';
 import { TEST_USER } from './fixtures/test-users';
+
+const mockNaceService = {
+  searchSimilar: () =>
+    Promise.resolve([
+      {
+        code: '62.01',
+        level: 'class',
+        labels: { en: 'Computer programming activities' },
+        similarity: 0.85,
+      },
+    ]),
+};
 
 const { ACCESS_TOKEN } = COOKIE_NAMES;
 
@@ -33,7 +46,10 @@ describe('ApiKeysController (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(NaceService)
+      .useValue(mockNaceService)
+      .compile();
 
     app = moduleFixture.createNestApplication();
     app.use(cookieParser());
@@ -110,6 +126,7 @@ describe('ApiKeysController (e2e)', () => {
       await request(server)
         .post('/classify')
         .set('Authorization', `Bearer ${fullKey}`)
+        .send({ text: 'software development company' })
         .expect(200);
 
       // 4. revoke the key
@@ -137,6 +154,7 @@ describe('ApiKeysController (e2e)', () => {
       await request(server)
         .post('/classify')
         .set('Authorization', `Bearer ${fullKey}`)
+        .send({ text: 'software development company' })
         .expect(401);
     });
   });
