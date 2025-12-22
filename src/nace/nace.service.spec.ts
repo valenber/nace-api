@@ -65,7 +65,12 @@ describe('NaceService', () => {
 
     it('should map database results to typed objects', async () => {
       mockDb.execute.mockResolvedValue([
-        { code: '62.01', level: 'class', labels: { en: 'Programming' }, similarity: 0.92 },
+        {
+          code: '62.01',
+          level: 'class',
+          labels: { en: 'Programming' },
+          similarity: 0.92,
+        },
       ]);
 
       const result = await service.searchSimilar('coding', 5);
@@ -90,31 +95,9 @@ describe('NaceService', () => {
     it('should throw when OpenAI fails', async () => {
       mockOpenAI.embeddings.create.mockRejectedValue(new Error('API error'));
 
-      await expect(service.searchSimilar('test', 5)).rejects.toThrow('API error');
-    });
-  });
-
-  describe('findByCode', () => {
-    const mockCode = {
-      code: '01.11',
-      level: 'class',
-      labels: { en: 'Growing of cereals' },
-    };
-
-    it('should return code when found', async () => {
-      mockDb.limit.mockResolvedValue([mockCode]);
-
-      const result = await service.findByCode('01.11');
-
-      expect(result).toEqual(mockCode);
-    });
-
-    it('should return null when not found', async () => {
-      mockDb.limit.mockResolvedValue([]);
-
-      const result = await service.findByCode('99.99');
-
-      expect(result).toBeNull();
+      await expect(service.searchSimilar('test', 5)).rejects.toThrow(
+        'API error',
+      );
     });
   });
 });

@@ -1,9 +1,8 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
-import { sql, eq } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import OpenAI from 'openai';
 import * as schema from '../database/schema';
-import { naceCodes } from '../database/schema/nace-codes.schema';
 import { config } from '../config';
 
 interface SimilarityResult {
@@ -51,16 +50,6 @@ export class NaceService {
       labels: row.labels as Record<string, string>,
       similarity: Number(row.similarity),
     }));
-  }
-
-  async findByCode(code: string) {
-    const result = await this.db
-      .select()
-      .from(naceCodes)
-      .where(eq(naceCodes.code, code))
-      .limit(1);
-
-    return result[0] || null;
   }
 
   private async generateEmbedding(text: string): Promise<number[]> {
