@@ -52,20 +52,10 @@ async function main() {
   const data: NaceData = JSON.parse(rawData);
 
   console.log('Flattening hierarchy...');
-  const codes = flattenNaceData(data);
+  const allCodes = flattenNaceData(data);
+  const codes = allCodes.filter((c) => c.level === 'class');
 
-  const counts = {
-    section: codes.filter((c) => c.level === 'section').length,
-    division: codes.filter((c) => c.level === 'division').length,
-    group: codes.filter((c) => c.level === 'group').length,
-    class: codes.filter((c) => c.level === 'class').length,
-  };
-
-  console.log(`Found ${codes.length} codes:`);
-  console.log(`  - ${counts.section} sections`);
-  console.log(`  - ${counts.division} divisions`);
-  console.log(`  - ${counts.group} groups`);
-  console.log(`  - ${counts.class} classes`);
+  console.log(`Found ${allCodes.length} total codes, using ${codes.length} classes only`);
 
   const client = postgres(databaseUrl);
   const db = drizzle(client);
@@ -95,7 +85,6 @@ async function main() {
     const record: NewNaceCode = {
       code: code.code,
       level: code.level,
-      parentCode: code.parentCode,
       labels: code.labels,
       embedding,
     };
