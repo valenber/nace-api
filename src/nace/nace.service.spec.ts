@@ -96,7 +96,15 @@ describe('NaceService', () => {
       mockOpenAI.embeddings.create.mockRejectedValue(new Error('API error'));
 
       await expect(service.searchSimilar('test', 5)).rejects.toThrow(
-        'API error',
+        'Failed to generate text embedding',
+      );
+    });
+
+    it('should throw when DB request fails', async () => {
+      mockDb.execute.mockRejectedValue(new Error('invalid request'));
+
+      await expect(service.searchSimilar('test', 5)).rejects.toThrow(
+        'Database operation failed',
       );
     });
   });
