@@ -6,6 +6,12 @@ header {
   align-items: center;
 }
 
+header .user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 header .user-email {
   color: var(--color-primary-text);
 }

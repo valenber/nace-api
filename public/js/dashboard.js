@@ -7,6 +7,14 @@ async function refreshSession() {
   }
 }
 
+async function logout() {
+  try {
+    await fetch('/auth/logout', { method: 'POST' });
+  } finally {
+    window.location.href = '/login';
+  }
+}
+
 async function fetchCurrentUser(skipRefresh = false) {
   try {
     const response = await fetch('/auth/me');
@@ -37,12 +45,18 @@ function displayUserEmail(email) {
   }
 }
 
-async function initDashboard() {
+async function refreshUserState() {
   const response = await fetchCurrentUser();
   if (response) {
     const { email } = response;
     displayUserEmail(email);
   }
+}
+
+function initDashboard() {
+  document.getElementById('logout-btn').addEventListener('click', logout);
+
+  refreshUserState();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -51,6 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
-    initDashboard();
+    refreshUserState();
   }
 });
