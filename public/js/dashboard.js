@@ -15,7 +15,10 @@ async function fetchCurrentUser() {
 }
 
 function displayUserEmail(email) {
-  document.getElementById('user-email').textContent = email;
+  const element = document.getElementById('user-email');
+  if (element) {
+    element.textContent = email;
+  }
 }
 
 async function initDashboard() {
