@@ -11,6 +11,7 @@
   --color-warning-text: #a16207;
   --color-error-text: #dc2626;
   --color-bg: #f0f4f8;
+  --color-bg-focus: #fff;
   --color-text: #1a202c;
   --color-heading: #2d3748;
   --color-border: #cbd5e1;
@@ -80,6 +81,11 @@ p,
 
 .body-lg {
   font-size: 1.125rem;
+}
+
+.body-primary {
+  color: var(--color-primary-text);
+  font-weight: 500;
 }
 
 a {
