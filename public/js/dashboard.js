@@ -1,14 +1,30 @@
-async function fetchCurrentUser() {
+async function refreshSession() {
+  try {
+    const response = await fetch('/auth/refresh', { method: 'POST' });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function fetchCurrentUser(skipRefresh = false) {
   try {
     const response = await fetch('/auth/me');
 
-    if (!response.ok) {
-      window.location.href = '/login';
-      return null;
+    if (response.ok) {
+      return await response.json();
     }
 
-    return await response.json();
-  } catch (error) {
+    if (response.status === 401 && !skipRefresh) {
+      const refreshed = await refreshSession();
+      if (refreshed) {
+        return fetchCurrentUser(true);
+      }
+    }
+
+    window.location.href = '/login';
+    return null;
+  } catch {
     window.location.href = '/login';
     return null;
   }
