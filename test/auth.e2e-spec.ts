@@ -284,7 +284,9 @@ describe('AuthController (e2e)', () => {
         .post('/auth/set-password')
         .send({ token, password: 'password123456' })
         .expect(400)
-        .expect((res) => expect(res.body.message).toContain('compromised'));
+        .expect((res) =>
+          expect(res.body.message).toContain('leaked in a data breach'),
+        );
     });
 
     it('should return 400 for password too short', async () => {

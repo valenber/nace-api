@@ -46,7 +46,7 @@ export class HibpService {
           context: { reason: 'found_in_hibp' },
         });
         throw new BadRequestException(
-          'Password has been compromised in a data breach. Please choose a different password.',
+          'This password has been leaked in a data breach. Please choose a different one.',
         );
       }
     } catch (error) {

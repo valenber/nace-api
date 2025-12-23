@@ -29,7 +29,7 @@ form .error-text {
   color: var(--color-error-text);
   margin: 1rem 0 0;
   font-weight: 500;
-  height: 1.2rem;
+  min-height: 1.2rem;
 }
 
 /* CARD COMPONENT */
