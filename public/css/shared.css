@@ -1,3 +1,5 @@
+@import url('reset.css');
+
 :root {
   --color-primary: #14b8a6;
   --color-primary-hover: #0d9488;
@@ -23,10 +25,7 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
-  padding: 2rem;
   color: var(--color-text);
-  font-size: 1rem;
-  line-height: 1.5;
 }
 
 h1,
@@ -179,6 +178,11 @@ select {
   border-radius: 6px;
 }
 
+input[type='submit'] {
+  width: auto;
+  min-width: 160px;
+}
+
 textarea {
   resize: vertical;
   min-height: 6rem;
@@ -211,5 +215,5 @@ select:disabled {
 form input + label,
 form textarea + label,
 form select + label {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
