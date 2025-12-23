@@ -1,6 +1,13 @@
 header {
   padding: 20px;
   box-shadow: 0 2px 4px var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .user-email {
+  color: var(--color-primary-text);
 }
 
 main {
