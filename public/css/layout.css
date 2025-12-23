@@ -1,0 +1,42 @@
+header {
+  padding: 20px;
+  box-shadow: 0 2px 4px var(--color-border);
+}
+
+main {
+  height: calc(100% - 85px); /* Adjust based on header/footer height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FORM COMPONENT */
+form {
+  width: calc(100% - 1.5rem);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+form .form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 0.5rem;
+}
+
+form .error-text {
+  color: var(--color-error-text);
+  margin: 1rem 0 0;
+  font-weight: 500;
+  min-height: 1.2rem;
+}
+
+/* CARD COMPONENT */
+.card {
+  box-shadow: 0 2px 4px var(--color-border);
+  border-radius: 8px;
+  padding: 2rem;
+  background-color: var(--color-bg-focus);
+  max-width: 520px;
+}

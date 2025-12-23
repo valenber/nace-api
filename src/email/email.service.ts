@@ -36,7 +36,7 @@ export class EmailService implements OnModuleInit {
    */
   async sendRegistrationEmail(email: string, token: string): Promise<void> {
     try {
-      const setPasswordUrl = `${config.email.appUrl}/auth/set-password?token=${token}`;
+      const setPasswordUrl = `${config.email.appUrl}/password?token=${token}`;
 
       const template = parseTemplate('registration-verification');
       const { subject, body } = substituteVariables(template, {

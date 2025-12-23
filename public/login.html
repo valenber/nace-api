@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>NACE codes - Login</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="css/shared.css" rel="stylesheet" />
+    <link href="css/layout.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <span class="header-3">NACE codes</span>
+    </header>
+    <main>
+      <form id="login-form" action="/auth/login" method="post">
+        <label for="email" class="body-lg">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          autocomplete="email"
+        />
+        <label for="password" class="body-lg">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          autocomplete="current-password"
+        />
+
+        <p class="error-text" id="error-message"></p>
+
+        <div class="form-actions">
+          <p>
+            No account yet?
+            <a class="btn btn-tertiary" href="/register">Register here</a>
+          </p>
+          <input type="submit" class="btn-primary" value="Login" />
+        </div>
+      </form>
+    </main>
+    <script src="js/login.js"></script>
+  </body>
+</html>

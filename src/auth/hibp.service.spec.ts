@@ -35,7 +35,7 @@ describe('HibpService', () => {
         BadRequestException,
       );
       await expect(service.checkPassword(password)).rejects.toThrow(
-        'Password has been compromised in a data breach',
+        'This password has been leaked in a data breach. Please choose a different one.',
       );
 
       expect(mockFetch).toHaveBeenCalledWith(
