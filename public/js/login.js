@@ -1,18 +1,4 @@
-async function login(email, password) {
-  const response = await fetch('/auth/login', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ email, password }),
-  });
-
-  if (!response.ok) {
-    throw new Error('Login failed');
-  }
-
-  return await response.json();
-}
+import { user } from './services/user';
 
 function setError(message) {
   const errorDiv = document.getElementById('error-message');
@@ -27,7 +13,7 @@ function connectLoginForm() {
     const password = form.elements['password'].value;
 
     try {
-      await login(email, password);
+      await user.login(email, password);
       window.location.href = '/dashboard';
     } catch (error) {
       setError('Invalid email or password.');
