@@ -17,7 +17,82 @@
     </header>
     <main>
       <h1>Dashboard</h1>
+      <section id="api-keys">
+        <div class="api-keys-header">
+          <h2>API Keys</h2>
+          <button class="btn-primary" id="create-key-btn">Create New Key</button>
+        </div>
+        <div id="api-keys-list"></div>
+      </section>
     </main>
+
+    <dialog id="create-key-dialog">
+      <form id="create-key-form">
+        <h3>Create API Key</h3>
+        <label for="key-name" class="body-lg">Key Name</label>
+        <input
+          type="text"
+          id="key-name"
+          name="name"
+          required
+          minlength="1"
+          maxlength="100"
+          placeholder="e.g., Production Server"
+        />
+        <p class="error-text" id="create-key-error"></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn-secondary" id="cancel-create-btn">
+            Cancel
+          </button>
+          <button type="submit" class="btn-primary">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="key-created-dialog">
+      <div class="key-created-content">
+        <h3>API Key Created</h3>
+        <p class="body-sm">
+          Copy this key now. You won't be able to see it again.
+        </p>
+        <div class="key-display">
+          <code id="new-key-value"></code>
+          <button type="button" class="btn-secondary" id="copy-key-btn">
+            Copy
+          </button>
+        </div>
+        <p class="body-sm copy-feedback" id="copy-feedback"></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn-primary" id="close-key-created-btn">
+            Done
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="revoke-key-dialog">
+      <div class="revoke-content">
+        <h3>Revoke API Key</h3>
+        <p>
+          Are you sure you want to revoke
+          <strong id="revoke-key-name"></strong>?
+        </p>
+        <p class="body-sm">
+          This action cannot be undone. Any applications using this key will
+          stop working.
+        </p>
+        <p class="error-text" id="revoke-key-error"></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn-secondary" id="cancel-revoke-btn">
+            Cancel
+          </button>
+          <button type="button" class="btn-primary btn-danger" id="confirm-revoke-btn">
+            Revoke
+          </button>
+        </div>
+      </div>
+    </dialog>
+
     <script type="module" src="js/dashboard"></script>
   </body>
 </html>

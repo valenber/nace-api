@@ -53,3 +53,157 @@ form .error-text {
   background-color: var(--color-bg-focus);
   max-width: 520px;
 }
+
+/* API KEYS SECTION */
+#api-keys {
+  width: 100%;
+  max-width: 720px;
+  padding: 2rem;
+}
+
+.api-keys-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.api-keys-header h2 {
+  margin: 0;
+}
+
+#api-keys-list {
+  background-color: var(--color-bg-focus);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--color-border);
+  overflow: hidden;
+}
+
+.api-keys-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-placeholder);
+}
+
+.api-keys-error {
+  padding: 2rem;
+  text-align: center;
+}
+
+/* API KEY ROW */
+.api-key-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.api-key-row:last-child {
+  border-bottom: none;
+}
+
+.api-key-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.api-key-name {
+  font-weight: 500;
+}
+
+.api-key-hint {
+  font-family: monospace;
+  color: var(--color-placeholder);
+}
+
+.api-key-date {
+  color: var(--color-placeholder);
+}
+
+/* REVOKED KEYS SECTION */
+.revoked-keys-section {
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-disabled);
+}
+
+.revoked-keys-section h4 {
+  padding: 0.75rem 1.5rem 0;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-placeholder);
+}
+
+.revoked-keys-section .api-key-row {
+  opacity: 0.6;
+}
+
+/* DIALOGS */
+dialog {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 15%);
+  padding: 2rem;
+  max-width: 480px;
+  width: calc(100% - 2rem);
+}
+
+dialog::backdrop {
+  background-color: rgb(0 0 0 / 50%);
+}
+
+dialog h3 {
+  margin: 0 0 1.5rem;
+}
+
+dialog form {
+  width: 100%;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* KEY DISPLAY */
+.key-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-disabled);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+
+.key-display code {
+  flex: 1;
+  font-family: monospace;
+  font-size: 0.875rem;
+  word-break: break-all;
+  color: var(--color-text);
+}
+
+.copy-feedback {
+  min-height: 1.2rem;
+  color: var(--color-placeholder);
+}
+
+.copy-feedback.success {
+  color: var(--color-success-text);
+}
+
+/* DANGER BUTTON */
+.btn-danger {
+  background-color: var(--color-error);
+}
+
+.btn-danger:hover {
+  background-color: var(--color-error-text);
+}
