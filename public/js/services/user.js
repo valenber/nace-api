@@ -15,6 +15,22 @@ class UserManager {
     return await response.json();
   }
 
+  async register(email) {
+    const response = await fetch('/auth/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Registration failed');
+    }
+
+    return await response.json();
+  }
+
   async logout() {
     try {
       await fetch('/auth/logout', { method: 'POST' });
