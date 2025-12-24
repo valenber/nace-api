@@ -20,7 +20,7 @@ import { config } from './config';
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
       serveStaticOptions: {
-        extensions: ['html'],
+        extensions: ['html', 'js'],
       },
     }),
     DatabaseModule,
