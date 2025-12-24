@@ -1,18 +1,4 @@
-async function register(email) {
-  const response = await fetch('/auth/register', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ email }),
-  });
-
-  if (!response.ok) {
-    throw new Error('Registration failed');
-  }
-
-  return await response.json();
-}
+import { user } from './services/user';
 
 function setError(message) {
   const errorDiv = document.getElementById('error-message');
@@ -38,10 +24,9 @@ function connectRegisterForm() {
     submitButton.disabled = true;
 
     try {
-      await register(email);
+      await user.register(email);
       displaySuccessMessage(email);
     } catch (error) {
-      console.error('Registration error:', error);
       setError('Registration failed. Please try again later.');
     } finally {
       submitButton.disabled = false;

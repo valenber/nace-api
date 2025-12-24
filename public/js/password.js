@@ -1,3 +1,7 @@
+import { user } from './services/user';
+
+/** This validation just cleans up the input,
+ * actual validation is done on the server */
 function validatePassword(password) {
   // trim and remove control characters
   const cleanPassword = password.trim().replace(/[\0\r\n]/g, '');
@@ -7,26 +11,6 @@ function validatePassword(password) {
   }
 
   return cleanPassword;
-}
-
-async function savePassword(password, token) {
-  const validPassword = validatePassword(password);
-  const response = await fetch('/auth/set-password', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ password: validPassword, token }),
-  });
-
-  if (!response.ok) {
-    // NOTE: our endpoint returns meaningful error messages
-    const body = await response.json();
-
-    throw new Error(body?.message || response.statusText);
-  }
-
-  return await response.json();
 }
 
 function setError(message) {
@@ -55,12 +39,12 @@ function connectPasswordForm() {
     const password = form.elements['password'].value;
 
     try {
-      await savePassword(password, token);
+      const clientValidatedPassword = validatePassword(password);
+
+      await user.setPassword(clientValidatedPassword, token);
       window.location.href = '/login.html';
     } catch (error) {
-      setError(
-        error?.message || 'Saving password failed. Try stronger password.',
-      );
+      setError(error?.message || 'Saving password failed. Please try again.');
     }
   });
 

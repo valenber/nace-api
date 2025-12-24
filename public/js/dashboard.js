@@ -1,42 +1,4 @@
-async function refreshSession() {
-  try {
-    const response = await fetch('/auth/refresh', { method: 'POST' });
-    return response.ok;
-  } catch {
-    return false;
-  }
-}
-
-async function logout() {
-  try {
-    await fetch('/auth/logout', { method: 'POST' });
-  } finally {
-    window.location.href = '/login';
-  }
-}
-
-async function fetchCurrentUser(skipRefresh = false) {
-  try {
-    const response = await fetch('/auth/me');
-
-    if (response.ok) {
-      return await response.json();
-    }
-
-    if (response.status === 401 && !skipRefresh) {
-      const refreshed = await refreshSession();
-      if (refreshed) {
-        return fetchCurrentUser(true);
-      }
-    }
-
-    window.location.href = '/login';
-    return null;
-  } catch {
-    window.location.href = '/login';
-    return null;
-  }
-}
+import { user } from './services/user';
 
 function displayUserEmail(email) {
   const element = document.getElementById('user-email');
@@ -46,7 +8,7 @@ function displayUserEmail(email) {
 }
 
 async function refreshUserState() {
-  const response = await fetchCurrentUser();
+  const response = await user.fetchCurrent();
   if (response) {
     const { email } = response;
     displayUserEmail(email);
@@ -54,7 +16,7 @@ async function refreshUserState() {
 }
 
 function initDashboard() {
-  document.getElementById('logout-btn').addEventListener('click', logout);
+  document.getElementById('logout-btn').addEventListener('click', user.logout);
 
   refreshUserState();
 }
