@@ -1,3 +1,5 @@
+import { auth } from './auth';
+
 class UserManager {
   async login(email, password) {
     const response = await fetch('/auth/login', {
@@ -58,36 +60,11 @@ class UserManager {
     }
   }
 
-  async refreshSession() {
+  async fetchCurrent() {
     try {
-      const response = await fetch('/auth/refresh', { method: 'POST' });
-      return response.ok;
+      return await auth.fetch('/auth/me');
     } catch {
-      return false;
-    }
-  }
-
-  // NOTE: the recursive call is to try to refresh expired token once
-  async fetchCurrent(skipRefresh = false) {
-    try {
-      const response = await fetch('/auth/me');
-
-      if (response.ok) {
-        return await response.json();
-      }
-
-      if (response.status === 401 && !skipRefresh) {
-        const refreshed = await this.refreshSession();
-        if (refreshed) {
-          return this.fetchCurrent(true);
-        }
-      }
-
-      window.location.href = '/login';
-      return null;
-    } catch {
-      window.location.href = '/login';
-      return null;
+      return (window.location.href = '/login');
     }
   }
 }
