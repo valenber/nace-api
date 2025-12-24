@@ -31,6 +31,25 @@ class UserManager {
     return await response.json();
   }
 
+  async setPassword(password, token) {
+    const response = await fetch('/auth/set-password', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ password, token }),
+    });
+
+    if (!response.ok) {
+      // NOTE: our endpoint returns password validation messages
+      const body = await response.json();
+
+      throw new Error(body?.message || response.statusText);
+    }
+
+    return await response.json();
+  }
+
   async logout() {
     try {
       await fetch('/auth/logout', { method: 'POST' });
