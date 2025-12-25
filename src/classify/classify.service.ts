@@ -5,7 +5,6 @@ export interface ClassifyResult {
   matches: Array<{
     code: string;
     label: string;
-    level: string;
     confidence: number;
   }>;
 }
@@ -23,8 +22,7 @@ export class ClassifyService {
       matches: results.map((r) => ({
         code: r.code,
         label: r.labels.en || Object.values(r.labels)[0],
-        level: r.level,
-        confidence: r.similarity,
+        confidence: Math.round(r.similarity * 1000) / 1000,
       })),
     };
   }
