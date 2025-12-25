@@ -10,8 +10,8 @@ interface ClassifyResponse {
 }
 
 interface TestResult {
-  confidence: number | null;
-  duration: number | null;
+  rank: number;
+  latency: number;
 }
 
 interface TestCase {
@@ -104,12 +104,12 @@ async function classify(
   return response.json();
 }
 
-function findExpectedCode(
+function findRank(
   matches: ClassifyResponse['matches'],
   expectedCode: string,
-): number | null {
-  const match = matches.find((m) => m.code === expectedCode);
-  return match ? match.confidence : null;
+): number {
+  const index = matches.findIndex((m) => m.code === expectedCode);
+  return index === -1 ? 0 : index + 1;
 }
 
 async function runTests() {
@@ -147,8 +147,8 @@ async function runTests() {
     // ensure run exists in results
     if (!tc.results[runName]) {
       tc.results[runName] = {
-        verbose: { confidence: null, duration: null },
-        concise: { confidence: null, duration: null },
+        verbose: { rank: 0, latency: 0 },
+        concise: { rank: 0, latency: 0 },
       };
     }
 
@@ -156,56 +156,45 @@ async function runTests() {
       // test verbose description
       const verboseStart = performance.now();
       const verboseResult = await classify(tc.verbose, apiUrl, apiKey);
-      const verboseDuration = Math.round(performance.now() - verboseStart);
-      const verboseConfidence = findExpectedCode(
-        verboseResult.matches,
-        tc.expectedCode,
-      );
+      const verboseLatency = Math.round(performance.now() - verboseStart);
+      const verboseRank = findRank(verboseResult.matches, tc.expectedCode);
       tc.results[runName].verbose = {
-        confidence: verboseConfidence,
-        duration: verboseDuration,
+        rank: verboseRank,
+        latency: verboseLatency,
       };
 
       // test concise description
       const conciseStart = performance.now();
       const conciseResult = await classify(tc.concise, apiUrl, apiKey);
-      const conciseDuration = Math.round(performance.now() - conciseStart);
-      const conciseConfidence = findExpectedCode(
-        conciseResult.matches,
-        tc.expectedCode,
-      );
+      const conciseLatency = Math.round(performance.now() - conciseStart);
+      const conciseRank = findRank(conciseResult.matches, tc.expectedCode);
       tc.results[runName].concise = {
-        confidence: conciseConfidence,
-        duration: conciseDuration,
+        rank: conciseRank,
+        latency: conciseLatency,
       };
 
-      const verboseIsTop =
-        verboseResult.matches[0]?.code === tc.expectedCode;
-      const conciseIsTop =
-        conciseResult.matches[0]?.code === tc.expectedCode;
-
       const verboseStatus =
-        verboseConfidence !== null
-          ? `✓ ${verboseConfidence} (${verboseDuration}ms)`
-          : `✗ (${verboseDuration}ms)`;
+        verboseRank === 1
+          ? `✓ #1 (${verboseLatency}ms)`
+          : `✗ #${verboseRank} (${verboseLatency}ms)`;
       const conciseStatus =
-        conciseConfidence !== null
-          ? `✓ ${conciseConfidence} (${conciseDuration}ms)`
-          : `✗ (${conciseDuration}ms)`;
+        conciseRank === 1
+          ? `✓ #1 (${conciseLatency}ms)`
+          : `✗ #${conciseRank} (${conciseLatency}ms)`;
 
-      if (verboseConfidence !== null) verboseHits++;
-      if (conciseConfidence !== null) conciseHits++;
-      verboseTimes.push(verboseDuration);
-      conciseTimes.push(conciseDuration);
+      if (verboseRank === 1) verboseHits++;
+      if (conciseRank === 1) conciseHits++;
+      verboseTimes.push(verboseLatency);
+      conciseTimes.push(conciseLatency);
 
       console.log(
-        `| verbose: ${verboseStatus.padEnd(18)} | concise: ${conciseStatus}`,
+        `| verbose: ${verboseStatus.padEnd(14)} | concise: ${conciseStatus}`,
       );
 
-      if (!verboseIsTop) {
+      if (verboseRank !== 1) {
         console.log(`    verbose returned: [${formatMatches(verboseResult.matches)}]`);
       }
-      if (!conciseIsTop) {
+      if (conciseRank !== 1) {
         console.log(`    concise returned: [${formatMatches(conciseResult.matches)}]`);
       }
     } catch (error) {
@@ -231,10 +220,10 @@ async function runTests() {
 
   console.log('\n--- Summary ---');
   console.log(
-    `Verbose: ${verboseHits}/${total} (${((verboseHits / total) * 100).toFixed(1)}%) avg: ${avgVerbose}ms`,
+    `Verbose: Top-1: ${verboseHits}/${total} (${((verboseHits / total) * 100).toFixed(1)}%) | avg latency: ${avgVerbose}ms`,
   );
   console.log(
-    `Concise: ${conciseHits}/${total} (${((conciseHits / total) * 100).toFixed(1)}%) avg: ${avgConcise}ms`,
+    `Concise: Top-1: ${conciseHits}/${total} (${((conciseHits / total) * 100).toFixed(1)}%) | avg latency: ${avgConcise}ms`,
   );
   console.log(`\nResults saved to ${testFilePath}`);
 }
