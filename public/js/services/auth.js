@@ -1,5 +1,6 @@
 class AuthService {
-  // NOTE: recursive call to try to refresh expired token once
+  refreshPromise = null;
+
   async fetch(url, options, skipRefresh = false) {
     const response = await fetch(url, options);
 
@@ -7,6 +8,7 @@ class AuthService {
       return await response.json();
     }
 
+    // repeat original request once after refreshing
     if (response.status === 401 && !skipRefresh) {
       const refreshed = await this.refreshSession();
       if (refreshed) {
@@ -16,6 +18,17 @@ class AuthService {
   }
 
   async refreshSession() {
+    if (this.refreshPromise) {
+      return this.refreshPromise;
+    }
+
+    this.refreshPromise = this.doRefresh();
+    const result = await this.refreshPromise;
+    this.refreshPromise = null;
+    return result;
+  }
+
+  async doRefresh() {
     try {
       const response = await fetch('/auth/refresh', { method: 'POST' });
       return response.ok;
