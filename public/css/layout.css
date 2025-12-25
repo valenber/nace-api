@@ -1,43 +1,33 @@
 header {
   padding: 20px;
   box-shadow: 0 2px 4px var(--color-border);
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 0.25rem 1rem;
 }
 
-header .user-info {
-  display: contents;
-}
-
 header .user-email {
-  grid-column: 1;
-  grid-row: 2;
+  order: 1;
+  flex-basis: 100%;
   font-size: 0.875rem;
   color: var(--color-primary-text);
 }
 
-header #logout-btn {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
-}
-
 @media (width >= 600px) {
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  header .user-info {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+  header > .header-3 {
+    flex-grow: 1;
   }
 
   header .user-email {
+    order: 0;
+    flex-basis: auto;
     font-size: 1.125rem;
+  }
+
+  header #logout-btn {
+    order: 1;
   }
 }
 
