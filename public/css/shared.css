@@ -1,12 +1,14 @@
 @import url('reset.css');
 
 :root {
-  --color-primary: #14b8a6;
-  --color-primary-hover: #0d9488;
-  --color-primary-text: #0f766e; /* 4.5:1 contrast on white */
+  --color-primary: #0f766e; /* teal-700, 5.5:1 contrast with white */
+  --color-primary-hover: #115e59; /* teal-800 */
+  --color-primary-text: #0f766e; /* same as primary, 5.5:1 on white */
   --color-success: #22c55e;
   --color-warning: #eab308;
   --color-error: #ef4444;
+  --color-error-bg: #b91c1c; /* red-700, 6.5:1 contrast with white, for buttons */
+  --color-error-bg-hover: #991b1b; /* red-800 */
   --color-success-text: #15803d; /* 4.5:1+ on white */
   --color-warning-text: #a16207;
   --color-error-text: #dc2626;
@@ -16,6 +18,7 @@
   --color-heading: #2d3748;
   --color-border: #cbd5e1;
   --color-placeholder: #94a3b8;
+  --color-muted: #475569; /* 7.7:1 on white, 7.0:1 on disabled bg */
   --color-disabled: #f1f5f9;
   --color-focus-ring: color-mix(in srgb, var(--color-primary) 20%, transparent);
 }

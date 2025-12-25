@@ -2,18 +2,33 @@ header {
   padding: 20px;
   box-shadow: 0 2px 4px var(--color-border);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-}
-
-header .user-info {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
 }
 
 header .user-email {
+  order: 1;
+  flex-basis: 100%;
+  font-size: 0.875rem;
   color: var(--color-primary-text);
+}
+
+@media (width >= 600px) {
+  header > .header-3 {
+    flex-grow: 1;
+  }
+
+  header .user-email {
+    order: 0;
+    flex-basis: auto;
+    font-size: 1.125rem;
+  }
+
+  header #logout-btn {
+    order: 1;
+  }
 }
 
 main {
@@ -82,7 +97,7 @@ form .error-text {
 .api-keys-empty {
   padding: 2rem;
   text-align: center;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .api-keys-error {
@@ -115,11 +130,11 @@ form .error-text {
 
 .api-key-hint {
   font-family: monospace;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .api-key-date {
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 /* REVOKED KEYS SECTION */
@@ -133,7 +148,7 @@ form .error-text {
   margin: 0;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .revoked-keys-section .api-key-row {
@@ -191,7 +206,7 @@ dialog form {
 
 .copy-feedback {
   min-height: 1.2rem;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .copy-feedback.success {
@@ -200,9 +215,9 @@ dialog form {
 
 /* DANGER BUTTON */
 .btn-danger {
-  background-color: var(--color-error);
+  background-color: var(--color-error-bg);
 }
 
 .btn-danger:hover {
-  background-color: var(--color-error-text);
+  background-color: var(--color-error-bg-hover);
 }

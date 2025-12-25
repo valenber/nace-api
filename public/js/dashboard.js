@@ -11,10 +11,11 @@ function displayUserEmail(email) {
 
 async function refreshUserState() {
   const response = await user.fetchCurrent();
-  if (response) {
-    const { email } = response;
-    displayUserEmail(email);
+  if (!response) {
+    window.location.href = '/login';
+    return;
   }
+  displayUserEmail(response.email);
 }
 
 function escapeHtml(str) {

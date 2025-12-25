@@ -78,3 +78,6 @@ The application follows NestJS modular architecture:
 - When testing with curl, use temporary files in /tmp/ to avoid cluttering the
   repo
 
+- When styling, always use mobile-first approach (base styles for mobile,
+  min-width media queries for larger screens)
+
