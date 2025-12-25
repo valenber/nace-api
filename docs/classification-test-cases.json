@@ -1,0 +1,690 @@
+{
+  "description": "Test cases for classification endpoint evaluation. Each case has a NACE code with verbose and concise descriptions mimicking how business owners describe their activities.",
+  "createdAt": "2025-12-25",
+  "testCases": [
+    {
+      "id": 1,
+      "expectedCode": "32.12",
+      "expectedLabel": "Manufacture of jewellery and related articles",
+      "verbose": "We are a family-run workshop that creates handcrafted gold and silver jewellery. We design and produce engagement rings, necklaces, bracelets, and earrings using precious metals and gemstones. We also do custom pieces and repairs.",
+      "concise": "Handcrafted gold and silver jewellery production",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.486,
+            "duration": 1190
+          },
+          "concise": {
+            "confidence": 0.604,
+            "duration": 1102
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "expectedCode": "91.42",
+      "expectedLabel": "Nature reserve activities",
+      "verbose": "We manage a protected wetland area where we work to preserve endangered bird species and their habitats. Our team monitors wildlife populations, maintains walking trails for educational visits, and runs conservation programs with local schools.",
+      "concise": "Wildlife sanctuary and wetland conservation",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.473,
+            "duration": 954
+          },
+          "concise": {
+            "confidence": 0.495,
+            "duration": 1143
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "expectedCode": "16.24",
+      "expectedLabel": "Manufacture of wooden containers",
+      "verbose": "We manufacture wooden pallets and crates for the logistics industry. Our factory produces shipping containers, storage boxes, and custom packaging from timber. We supply to warehouses and exporters who need durable wooden packaging.",
+      "concise": "Wooden pallets and shipping crates manufacturing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.541,
+            "duration": 1892
+          },
+          "concise": {
+            "confidence": 0.567,
+            "duration": 2546
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "expectedCode": "17.24",
+      "expectedLabel": "Manufacture of wallpaper",
+      "verbose": "We run a printing facility that produces decorative wall coverings. Our main products are vinyl and paper-based wallpapers with various patterns and textures. We print designs for both residential interiors and commercial spaces.",
+      "concise": "Decorative wallpaper printing and production",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.55,
+            "duration": 1090
+          },
+          "concise": {
+            "confidence": 0.601,
+            "duration": 1023
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "expectedCode": "26.40",
+      "expectedLabel": "Manufacture of consumer electronics",
+      "verbose": "We design and assemble home entertainment systems including smart TVs, sound bars, and streaming devices. Our production line handles everything from circuit board assembly to final product testing and packaging for retail.",
+      "concise": "Smart TV and home entertainment device manufacturing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.442,
+            "duration": 1027
+          },
+          "concise": {
+            "confidence": 0.467,
+            "duration": 1019
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "expectedCode": "28.41",
+      "expectedLabel": "Manufacture of metal forming machinery and machine tools for metal work",
+      "verbose": "Our company builds industrial machinery for metalworking factories. We manufacture CNC lathes, milling machines, and hydraulic presses that other companies use to shape metal parts. We also make custom tooling for specific manufacturing needs.",
+      "concise": "CNC machine tools and metal forming equipment production",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.519,
+            "duration": 1026
+          },
+          "concise": {
+            "confidence": 0.668,
+            "duration": 1121
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "expectedCode": "43.21",
+      "expectedLabel": "Electrical installation",
+      "verbose": "We're electricians working on construction sites and existing buildings. We install wiring, electrical panels, lighting fixtures, and power outlets. We also set up fire alarm systems and low-voltage networks for data and communications.",
+      "concise": "Building electrical wiring and systems installation",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.502,
+            "duration": 1124
+          },
+          "concise": {
+            "confidence": 0.679,
+            "duration": 959
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "expectedCode": "84.30",
+      "expectedLabel": "Compulsory social security activities",
+      "verbose": "We are a government agency that administers the national pension system and unemployment insurance. We collect contributions from employers and employees, process benefit claims, and distribute payments to eligible citizens.",
+      "concise": "Government pension and unemployment insurance administration",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.408,
+            "duration": 1390
+          },
+          "concise": {
+            "confidence": 0.457,
+            "duration": 1029
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "expectedCode": "43.31",
+      "expectedLabel": "Plastering",
+      "verbose": "My crew specializes in interior finishing work on construction projects. We apply plaster and stucco to walls and ceilings, install drywall panels, and do decorative molding work. We work on both new builds and renovation projects.",
+      "concise": "Interior plastering and drywall installation",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.476,
+            "duration": 1060
+          },
+          "concise": {
+            "confidence": 0.579,
+            "duration": 990
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "expectedCode": "08.92",
+      "expectedLabel": "Extraction of peat",
+      "verbose": "We operate peat bogs where we harvest peat moss for horticultural use. Our operations involve draining the bog areas, cutting the peat, and processing it into garden soil products. We supply to nurseries and garden centers.",
+      "concise": "Peat bog harvesting for gardening products",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.554,
+            "duration": 1021
+          },
+          "concise": {
+            "confidence": 0.661,
+            "duration": 955
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "expectedCode": "46.48",
+      "expectedLabel": "Wholesale of watches and jewellery",
+      "verbose": "We're a B2B distributor that supplies watches, rings, and jewellery to retail stores. We import from manufacturers in Switzerland and Italy, maintain inventory in our warehouse, and sell bulk quantities to jewellery shops across the region.",
+      "concise": "Wholesale distribution of watches and jewellery to retailers",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.543,
+            "duration": 979
+          },
+          "concise": {
+            "confidence": 0.739,
+            "duration": 1068
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "expectedCode": "90.20",
+      "expectedLabel": "Activities of performing arts",
+      "verbose": "We're a professional theatre company that produces and performs stage plays and musicals. Our actors and technicians tour different venues throughout the year. We create original productions and also perform classic works.",
+      "concise": "Theatre company producing plays and musicals",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.345,
+            "duration": 985
+          },
+          "concise": {
+            "confidence": 0.385,
+            "duration": 1022
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "expectedCode": "90.31",
+      "expectedLabel": "Operation of arts facilities and sites",
+      "verbose": "We manage a concert hall that hosts musical performances throughout the year. We handle the venue operations including booking shows, ticket sales, stage management, and maintaining the acoustic equipment and seating.",
+      "concise": "Concert hall venue management and operations",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.449,
+            "duration": 1121
+          },
+          "concise": {
+            "confidence": 0.487,
+            "duration": 927
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "expectedCode": "43.60",
+      "expectedLabel": "Intermediation service activities for specialised construction services",
+      "verbose": "We run an online platform that connects homeowners with local tradespeople like plumbers, electricians, and roofers. We match customers with qualified contractors and take a commission from completed jobs. We don't do the construction work ourselves.",
+      "concise": "Online marketplace matching homeowners with construction contractors",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.294,
+            "duration": 1118
+          },
+          "concise": {
+            "confidence": 0.319,
+            "duration": 1024
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "expectedCode": "11.06",
+      "expectedLabel": "Manufacture of malt",
+      "verbose": "We operate a malthouse that produces brewing malt for the beer industry. We take barley from local farmers, steep it, let it germinate, and then kiln-dry it to create malt that breweries use as their base ingredient.",
+      "concise": "Brewing malt production from barley",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.61,
+            "duration": 1124
+          },
+          "concise": {
+            "confidence": 0.672,
+            "duration": 954
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "expectedCode": "29.31",
+      "expectedLabel": "Manufacture of electrical and electronic equipment for motor vehicles",
+      "verbose": "Our factory produces electrical components for cars and trucks. We make wiring harnesses, dashboard instrument clusters, sensors, and control modules. We supply directly to automotive assembly plants for installation in new vehicles.",
+      "concise": "Automotive electrical components and wiring harness manufacturing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.461,
+            "duration": 993
+          },
+          "concise": {
+            "confidence": 0.537,
+            "duration": 1020
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "expectedCode": "85.31",
+      "expectedLabel": "General secondary education",
+      "verbose": "We are a high school that provides education to students aged 12-18. Our curriculum covers mathematics, sciences, languages, and humanities. Students receive diplomas qualifying them for university.",
+      "concise": "Secondary school providing general education for teenagers",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.469,
+            "duration": 1056
+          },
+          "concise": {
+            "confidence": 0.641,
+            "duration": 959
+          }
+        }
+      }
+    },
+    {
+      "id": 18,
+      "expectedCode": "01.47",
+      "expectedLabel": "Raising of poultry",
+      "verbose": "We run a chicken farm that raises broilers for meat production. We have large barn facilities where we raise thousands of birds from chicks to market weight. We also collect and sell eggs from our laying hen operation.",
+      "concise": "Chicken farming for meat and egg production",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.545,
+            "duration": 988
+          },
+          "concise": {
+            "confidence": 0.55,
+            "duration": 987
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "expectedCode": "90.13",
+      "expectedLabel": "Other arts creation activities",
+      "verbose": "I'm a freelance sculptor who creates commissioned artwork for public spaces and private collectors. I work with bronze, steel, and stone to create original pieces. I also restore damaged historical sculptures.",
+      "concise": "Freelance sculptor creating commissioned artwork",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.278,
+            "duration": 957
+          },
+          "concise": {
+            "confidence": 0.326,
+            "duration": 989
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "expectedCode": "52.23",
+      "expectedLabel": "Service activities incidental to air transportation",
+      "verbose": "We provide ground handling services at the airport. Our teams handle passenger check-in, baggage loading and unloading, aircraft refueling, and ramp operations. We work under contract with several airlines that fly into our airport.",
+      "concise": "Airport ground handling and baggage services",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.426,
+            "duration": 1123
+          },
+          "concise": {
+            "confidence": 0.533,
+            "duration": 1159
+          }
+        }
+      }
+    },
+    {
+      "id": 21,
+      "expectedCode": "10.92",
+      "expectedLabel": "Manufacture of prepared pet foods",
+      "verbose": "We manufacture dry and wet food products for dogs and cats. Our factory blends meat, grains, and vitamins into nutritionally balanced formulas. We produce our own brands and also do private label manufacturing for retailers.",
+      "concise": "Dog and cat food manufacturing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.533,
+            "duration": 965
+          },
+          "concise": {
+            "confidence": 0.628,
+            "duration": 1149
+          }
+        }
+      }
+    },
+    {
+      "id": 22,
+      "expectedCode": "47.81",
+      "expectedLabel": "Retail sale of motor vehicles",
+      "verbose": "We operate market stalls and pop-up locations selling used cars and motorcycles directly to consumers. We're not a traditional dealership - we sell at outdoor markets and flea markets, handling all the paperwork for vehicle registration transfers.",
+      "concise": "Used car sales at outdoor markets and stalls",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.376,
+            "duration": 954
+          },
+          "concise": {
+            "confidence": 0.43,
+            "duration": 988
+          }
+        }
+      }
+    },
+    {
+      "id": 23,
+      "expectedCode": "11.04",
+      "expectedLabel": "Manufacture of other non-distilled fermented beverages",
+      "verbose": "We produce artisanal hard cider from locally grown apples. Our cidery ferments fresh-pressed apple juice into alcoholic cider. We also make perry from pears and mead from honey. All our beverages are naturally fermented, not distilled.",
+      "concise": "Craft cider and mead production",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.434,
+            "duration": 1028
+          },
+          "concise": {
+            "confidence": 0.512,
+            "duration": 1051
+          }
+        }
+      }
+    },
+    {
+      "id": 24,
+      "expectedCode": "18.20",
+      "expectedLabel": "Reproduction of recorded media",
+      "verbose": "We run a disc duplication facility that produces copies of CDs, DVDs, and Blu-rays. We handle bulk orders for music labels, software companies, and film distributors. Our service includes printing and packaging.",
+      "concise": "CD and DVD duplication services",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.413,
+            "duration": 1962
+          },
+          "concise": {
+            "confidence": 0.425,
+            "duration": 1933
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "expectedCode": "08.11",
+      "expectedLabel": "Quarrying of ornamental stone, limestone, gypsum, slate and other stone",
+      "verbose": "We operate a marble quarry where we extract large blocks of stone for the construction industry. We cut the raw marble from the mountainside using wire saws, then transport the blocks to processing plants that turn them into tiles and slabs.",
+      "concise": "Marble quarrying and stone block extraction",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.504,
+            "duration": 1025
+          },
+          "concise": {
+            "confidence": 0.57,
+            "duration": 926
+          }
+        }
+      }
+    },
+    {
+      "id": 26,
+      "expectedCode": "23.20",
+      "expectedLabel": "Manufacture of refractory products",
+      "verbose": "We make heat-resistant bricks and linings for industrial furnaces and kilns. Our products are used in steel mills, glass factories, and cement plants where they need materials that can withstand extremely high temperatures without melting.",
+      "concise": "Heat-resistant furnace brick and lining manufacturing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.492,
+            "duration": 1019
+          },
+          "concise": {
+            "confidence": 0.573,
+            "duration": 1121
+          }
+        }
+      }
+    },
+    {
+      "id": 27,
+      "expectedCode": "86.95",
+      "expectedLabel": "Physiotherapy activities",
+      "verbose": "I run a physiotherapy clinic where we treat patients recovering from injuries and surgeries. We provide manual therapy, exercise programs, and rehabilitation services. Most of our patients are referred by doctors for sports injuries or post-operative care.",
+      "concise": "Physical therapy and rehabilitation clinic",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.504,
+            "duration": 1160
+          },
+          "concise": {
+            "confidence": 0.531,
+            "duration": 1091
+          }
+        }
+      }
+    },
+    {
+      "id": 28,
+      "expectedCode": "25.30",
+      "expectedLabel": "Manufacture of weapons and ammunition",
+      "verbose": "Our factory produces sporting firearms and ammunition for civilian and law enforcement markets. We manufacture rifles, shotguns, and handguns along with the corresponding cartridges. All our products are sold through licensed dealers.",
+      "concise": "Firearms and ammunition manufacturing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.491,
+            "duration": 1232
+          },
+          "concise": {
+            "confidence": 0.687,
+            "duration": 1019
+          }
+        }
+      }
+    },
+    {
+      "id": 29,
+      "expectedCode": "59.20",
+      "expectedLabel": "Sound recording and music publishing activities",
+      "verbose": "We run a recording studio where artists come to record their albums. We also handle music publishing rights - when songs get played on radio or used in commercials, we collect the royalties and distribute them to the songwriters we represent.",
+      "concise": "Music recording studio and royalty publishing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.527,
+            "duration": 949
+          },
+          "concise": {
+            "confidence": 0.614,
+            "duration": 1129
+          }
+        }
+      }
+    },
+    {
+      "id": 30,
+      "expectedCode": "28.22",
+      "expectedLabel": "Manufacture of lifting and handling equipment",
+      "verbose": "We build overhead cranes and hoists for factories and warehouses. Our products include bridge cranes, gantry cranes, and electric chain hoists. We also manufacture conveyor systems for moving materials around industrial facilities.",
+      "concise": "Industrial crane and conveyor system manufacturing",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.459,
+            "duration": 1196
+          },
+          "concise": {
+            "confidence": 0.542,
+            "duration": 1011
+          }
+        }
+      }
+    },
+    {
+      "id": 31,
+      "expectedCode": "11.01",
+      "expectedLabel": "Distilling, rectifying and blending of spirits",
+      "verbose": "We're a craft distillery producing whiskey, gin, and vodka. We distill spirits from grain mash in copper pot stills, age our whiskey in oak barrels, and blend different batches to achieve consistent flavour profiles for our bottled products.",
+      "concise": "Craft whiskey and gin distillery",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.528,
+            "duration": 1141
+          },
+          "concise": {
+            "confidence": 0.558,
+            "duration": 1017
+          }
+        }
+      }
+    },
+    {
+      "id": 32,
+      "expectedCode": "58.11",
+      "expectedLabel": "Publishing of books",
+      "verbose": "We're a publishing house that works with authors to produce and distribute books. We handle editing, cover design, printing, and distribution to bookstores. We publish fiction, non-fiction, and children's books in both print and digital formats.",
+      "concise": "Book publishing and distribution",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.471,
+            "duration": 1025
+          },
+          "concise": {
+            "confidence": 0.637,
+            "duration": 1156
+          }
+        }
+      }
+    },
+    {
+      "id": 33,
+      "expectedCode": "43.50",
+      "expectedLabel": "Specialised construction activities in civil engineering",
+      "verbose": "Our company does specialized foundation work for large construction projects. We install deep concrete piles, build retaining walls, and do ground stabilization for buildings and bridges. We work as subcontractors on major civil engineering projects.",
+      "concise": "Foundation piling and ground stabilization for construction",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.496,
+            "duration": 1026
+          },
+          "concise": {
+            "confidence": 0.422,
+            "duration": 985
+          }
+        }
+      }
+    },
+    {
+      "id": 34,
+      "expectedCode": "56.22",
+      "expectedLabel": "Contract catering service activities and other food service activities",
+      "verbose": "We provide catering services for corporate events, weddings, and private parties. Our team prepares food in our central kitchen and delivers it to event venues where we handle setup and service. We also run the staff canteen for a large office complex.",
+      "concise": "Event catering and corporate canteen services",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.472,
+            "duration": 1031
+          },
+          "concise": {
+            "confidence": 0.532,
+            "duration": 1019
+          }
+        }
+      }
+    },
+    {
+      "id": 35,
+      "expectedCode": "43.41",
+      "expectedLabel": "Roofing activities",
+      "verbose": "We're a roofing contractor that installs and repairs roofs on residential and commercial buildings. We work with tiles, metal sheeting, and flat roof membranes. We also install gutters and do waterproofing work to prevent leaks.",
+      "concise": "Roof installation and repair services",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.47,
+            "duration": 935
+          },
+          "concise": {
+            "confidence": 0.566,
+            "duration": 1004
+          }
+        }
+      }
+    },
+    {
+      "id": 36,
+      "expectedCode": "96.23",
+      "expectedLabel": "Day spa, sauna and steam bath activities",
+      "verbose": "We operate a day spa offering massage therapy, facials, and body treatments. Our trained therapists provide relaxation and wellness services. We also have saunas and steam rooms for our clients.",
+      "concise": "Day spa with massage and wellness treatments",
+      "results": {
+        "baseline": {
+          "verbose": {
+            "confidence": 0.61,
+            "duration": 1244
+          },
+          "concise": {
+            "confidence": 0.544,
+            "duration": 1195
+          }
+        }
+      }
+    }
+  ]
+}
