@@ -23,7 +23,7 @@ header #logout-btn {
   align-self: center;
 }
 
-@media (min-width: 600px) {
+@media (width >= 600px) {
   header {
     display: flex;
     justify-content: space-between;
@@ -107,7 +107,7 @@ form .error-text {
 .api-keys-empty {
   padding: 2rem;
   text-align: center;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .api-keys-error {
@@ -140,11 +140,11 @@ form .error-text {
 
 .api-key-hint {
   font-family: monospace;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .api-key-date {
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 /* REVOKED KEYS SECTION */
@@ -158,7 +158,7 @@ form .error-text {
   margin: 0;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .revoked-keys-section .api-key-row {
@@ -216,7 +216,7 @@ dialog form {
 
 .copy-feedback {
   min-height: 1.2rem;
-  color: var(--color-placeholder);
+  color: var(--color-muted);
 }
 
 .copy-feedback.success {
@@ -225,9 +225,9 @@ dialog form {
 
 /* DANGER BUTTON */
 .btn-danger {
-  background-color: var(--color-error);
+  background-color: var(--color-error-bg);
 }
 
 .btn-danger:hover {
-  background-color: var(--color-error-text);
+  background-color: var(--color-error-bg-hover);
 }
