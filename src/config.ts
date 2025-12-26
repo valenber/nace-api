@@ -35,6 +35,9 @@ const schema = z
     THROTTLE_REFRESH_LIMIT: z.coerce.number().int().positive().default(10),
     API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
 
+    // api keys
+    API_KEY_CACHE_TTL: z.coerce.number().int().positive().default(300), // seconds
+
     // email
     EMAIL_TRANSPORT: z.enum(['resend', 'console']).default('console'),
     EMAIL_API_KEY: z.string().optional(),
@@ -80,6 +83,9 @@ export const config = {
     loginLimit: env.THROTTLE_LOGIN_LIMIT,
     refreshLimit: env.THROTTLE_REFRESH_LIMIT,
     apiRateLimit: env.API_RATE_LIMIT_PER_MINUTE,
+  },
+  apiKeys: {
+    cacheTtl: env.API_KEY_CACHE_TTL,
   },
   email: {
     transport: env.EMAIL_TRANSPORT,

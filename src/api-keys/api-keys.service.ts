@@ -2,16 +2,21 @@ import { Inject, Injectable } from '@nestjs/common';
 import { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { eq, and, isNull } from 'drizzle-orm';
 import { randomBytes, createHash } from 'crypto';
+import type Redis from 'ioredis';
 import * as schema from '../database/schema/index';
 import { apiKeys, ApiKey } from '../database/schema/index';
+import { REDIS_CLIENT } from '../redis/redis.module';
+import { config } from '../config';
 
 const SECRET_KEY_PREFIX = 'nace_sk_';
 const PUBLIC_KEY_PREFIX = 'nace_pk_';
+const CACHE_KEY_PREFIX = 'apikey:';
 
 @Injectable()
 export class ApiKeysService {
   constructor(
     @Inject('DB') private readonly db: PostgresJsDatabase<typeof schema>,
+    @Inject(REDIS_CLIENT) private readonly redis: Redis | null,
   ) {}
 
   private generateKey(keyType: 'secret' | 'public'): string {
@@ -72,6 +77,17 @@ export class ApiKeysService {
       .where(and(eq(apiKeys.id, keyId), eq(apiKeys.userId, userId)))
       .returning();
 
+    // Invalidate cache for this key (if Redis is available and key was found)
+    if (apiKey && this.redis) {
+      try {
+        const cacheKey = `${CACHE_KEY_PREFIX}${apiKey.keyHash}`;
+        await this.redis.del(cacheKey);
+      } catch (error) {
+        // Log error but don't fail the revocation
+        console.error('Redis cache invalidation error:', error);
+      }
+    }
+
     return apiKey;
   }
 
@@ -85,7 +101,22 @@ export class ApiKeysService {
     allowedOrigins: string[] | null;
   } | null> {
     const keyHash = this.hashKey(plainKey);
+    const cacheKey = `${CACHE_KEY_PREFIX}${keyHash}`;
 
+    // Try cache first (if Redis is available)
+    if (this.redis) {
+      try {
+        const cached = await this.redis.get(cacheKey);
+        if (cached) {
+          return JSON.parse(cached);
+        }
+      } catch (error) {
+        // Log error but continue to database query
+        console.error('Redis cache read error:', error);
+      }
+    }
+
+    // Cache miss or Redis unavailable - query database
     const [apiKey] = await this.db
       .select()
       .from(apiKeys)
@@ -96,12 +127,28 @@ export class ApiKeysService {
       return null;
     }
 
-    return {
+    const result = {
       id: apiKey.id,
       userId: apiKey.userId,
       name: apiKey.name,
       keyType: apiKey.keyType,
       allowedOrigins: apiKey.allowedOrigins,
     };
+
+    // Store in cache (if Redis is available)
+    if (this.redis) {
+      try {
+        await this.redis.setex(
+          cacheKey,
+          config.apiKeys.cacheTtl,
+          JSON.stringify(result),
+        );
+      } catch (error) {
+        // Log error but don't fail the request
+        console.error('Redis cache write error:', error);
+      }
+    }
+
+    return result;
   }
 }
