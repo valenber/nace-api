@@ -15,6 +15,8 @@ class AuthService {
         return await this.fetch(url, options, true);
       }
     }
+
+    throw new Error(`Request failed: ${response.status}`);
   }
 
   async refreshSession() {

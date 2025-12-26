@@ -1,48 +1,53 @@
 import { z } from 'zod';
 
-const schema = z.object({
-  // server
-  NODE_ENV: z
-    .enum(['development', 'production', 'test'])
-    .default('development'),
-  PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-  ALLOWED_ORIGINS: z
-    .string()
-    .default('')
-    .transform((val) =>
-      val
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
-    ),
+const schema = z
+  .object({
+    // server
+    NODE_ENV: z
+      .enum(['development', 'production', 'test'])
+      .default('development'),
+    PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    ALLOWED_ORIGINS: z
+      .string()
+      .default('')
+      .transform((val) =>
+        val
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
+      ),
 
-  // database
-  DATABASE_URL: z.string().url(),
+    // database
+    DATABASE_URL: z.string().url(),
 
-  // redis (optional)
-  REDIS_URL: z.string().url().optional(),
+    // redis (optional in dev/test, required in production)
+    REDIS_URL: z.string().url().optional(),
 
-  // auth - never default secrets
-  JWT_SECRET: z.string().min(32),
-  JWT_ACCESS_TOKEN_TTL: z.coerce.number().int().positive().default(1800),
-  JWT_REFRESH_TOKEN_TTL: z.coerce.number().int().positive().default(604800),
+    // auth - never default secrets
+    JWT_SECRET: z.string().min(32),
+    JWT_ACCESS_TOKEN_TTL: z.coerce.number().int().positive().default(1800),
+    JWT_REFRESH_TOKEN_TTL: z.coerce.number().int().positive().default(604800),
 
-  // throttling
-  THROTTLE_TTL: z.coerce.number().int().positive().default(60000),
-  THROTTLE_LIMIT: z.coerce.number().int().positive().default(100),
-  THROTTLE_LOGIN_LIMIT: z.coerce.number().int().positive().default(5),
-  THROTTLE_REFRESH_LIMIT: z.coerce.number().int().positive().default(10),
-  API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
+    // throttling
+    THROTTLE_TTL: z.coerce.number().int().positive().default(60000),
+    THROTTLE_LIMIT: z.coerce.number().int().positive().default(100),
+    THROTTLE_LOGIN_LIMIT: z.coerce.number().int().positive().default(5),
+    THROTTLE_REFRESH_LIMIT: z.coerce.number().int().positive().default(10),
+    API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
 
-  // email
-  EMAIL_TRANSPORT: z.enum(['resend', 'console']).default('console'),
-  EMAIL_API_KEY: z.string().optional(),
-  EMAIL_FROM: z.string().email().optional(),
-  EMAIL_FROM_NAME: z.string().optional(),
-  APP_URL: z.string().url().optional(),
+    // email
+    EMAIL_TRANSPORT: z.enum(['resend', 'console']).default('console'),
+    EMAIL_API_KEY: z.string().optional(),
+    EMAIL_FROM: z.string().email().optional(),
+    EMAIL_FROM_NAME: z.string().optional(),
+    APP_URL: z.string().url().optional(),
 
-  OPENAI_API_KEY: z.string().min(1),
-});
+    OPENAI_API_KEY: z.string().min(1),
+  })
+  .refine((data) => data.NODE_ENV !== 'production' || !!data.REDIS_URL, {
+    message: 'REDIS_URL is required in production',
+    path: ['REDIS_URL'],
+  });
 
 export type Env = z.infer<typeof schema>;
 

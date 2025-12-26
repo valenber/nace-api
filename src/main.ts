@@ -20,9 +20,22 @@ async function bootstrap() {
     },
   });
 
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    logger: false, // Disable NestJS default logger
-  });
+  let app: NestExpressApplication;
+  try {
+    app = await NestFactory.create<NestExpressApplication>(AppModule, {
+      logger: ['error', 'warn'],
+    });
+  } catch (error) {
+    logSystem.error({
+      event: 'app_start_failed',
+      context: {
+        phase: 'module_initialization',
+        error: error instanceof Error ? error.message : String(error),
+        stack: error instanceof Error ? error.stack : undefined,
+      },
+    });
+    throw error;
+  }
 
   // Security: Input validation with class-validator
   // Validates all incoming requests against DTOs

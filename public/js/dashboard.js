@@ -1,4 +1,5 @@
 import { user, apiKeys } from './services/index';
+import { classify } from './services/classify.js';
 
 let keyToRevoke = null;
 
@@ -219,6 +220,111 @@ function handleDialogBackdropClick(event) {
   }
 }
 
+function updateCharCount() {
+  const textarea = document.getElementById('classify-input');
+  const counter = document.getElementById('char-count');
+  counter.textContent = textarea.value.length;
+}
+
+function renderClassifyResults(matches, latency) {
+  const resultsSection = document.getElementById('classify-results');
+  const resultsList = document.getElementById('results-list');
+  const latencyBadge = document.getElementById('latency');
+
+  latencyBadge.textContent = `${latency}ms`;
+
+  const maxConfidence = matches[0]?.confidence || 1;
+
+  resultsList.innerHTML = matches
+    .map((match, index) => {
+      const barWidth = Math.round((match.confidence / maxConfidence) * 100);
+      const isTop = index === 0;
+      const labelWithoutCode = match.label.replace(/^\d+\.\d+\s*/, '');
+      const safeLabel = escapeHtml(labelWithoutCode);
+
+      return `
+        <li class="result-item ${isTop ? 'result-top' : ''}">
+          <div class="result-bar" style="width: ${barWidth}%"></div>
+          <div class="result-content">
+            <code class="result-code">${match.code}</code>
+            <span class="result-label">${safeLabel}</span>
+          </div>
+        </li>
+      `;
+    })
+    .join('');
+
+  resultsSection.classList.remove('hidden');
+}
+
+function setClassifyLoading(loading) {
+  const btn = document.getElementById('classify-btn');
+  btn.disabled = loading;
+  btn.textContent = loading ? 'Classifying...' : 'Classify';
+}
+
+async function handleClassify(event) {
+  event.preventDefault();
+
+  const textarea = document.getElementById('classify-input');
+  const errorEl = document.getElementById('classify-error');
+  const text = textarea.value.trim();
+
+  errorEl.textContent = '';
+
+  if (text.length < 10) {
+    errorEl.textContent = 'Please provide at least 10 characters.';
+    return;
+  }
+
+  setClassifyLoading(true);
+
+  try {
+    const result = await classify.classify(text);
+
+    if (!result || !result.matches) {
+      errorEl.textContent = 'Classification failed. Please try again.';
+      return;
+    }
+
+    if (result.matches.length === 0) {
+      errorEl.textContent = 'No matching codes found. Try a different description.';
+      return;
+    }
+
+    renderClassifyResults(result.matches, result.latency);
+  } catch (error) {
+    console.error('Classification error:', error);
+    errorEl.textContent = 'Something went wrong. Please try again.';
+  } finally {
+    setClassifyLoading(false);
+  }
+}
+
+function handleExampleClick(event) {
+  const btn = event.target.closest('.example-btn');
+  if (!btn) return;
+
+  const textarea = document.getElementById('classify-input');
+  textarea.value = btn.textContent.trim();
+  updateCharCount();
+  textarea.focus();
+}
+
+function initClassifyUI() {
+  document
+    .getElementById('classify-form')
+    .addEventListener('submit', handleClassify);
+
+  document
+    .getElementById('classify-input')
+    .addEventListener('input', updateCharCount);
+
+  document
+    .querySelector('.example-prompts')
+    .addEventListener('click', handleExampleClick);
+}
+
 function initApiKeysUI() {
   document
     .getElementById('create-key-btn')
@@ -260,10 +366,60 @@ function initApiKeysUI() {
   renderApiKeysList();
 }
 
+function switchToTab(panelId) {
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('section[role="tabpanel"]');
+
+  tabs.forEach((tab) => {
+    const isActive = tab.getAttribute('aria-controls') === panelId;
+    tab.classList.toggle('active', isActive);
+    tab.setAttribute('aria-selected', isActive);
+  });
+
+  panels.forEach((panel) => {
+    panel.classList.toggle('hidden', panel.id !== panelId);
+  });
+}
+
+function initTabsUI() {
+  const tabContainer = document.querySelector('.tabs');
+
+  tabContainer.addEventListener('click', (event) => {
+    const tab = event.target.closest('.tab');
+    if (!tab || tab.classList.contains('active')) return;
+
+    const panelId = tab.getAttribute('aria-controls');
+    switchToTab(panelId);
+  });
+
+  tabContainer.addEventListener('keydown', (event) => {
+    const tab = event.target.closest('.tab');
+    if (!tab) return;
+
+    const tabs = [...tabContainer.querySelectorAll('.tab')];
+    const currentIndex = tabs.indexOf(tab);
+
+    let nextIndex = currentIndex;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % tabs.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    tabs[nextIndex].focus();
+    switchToTab(tabs[nextIndex].getAttribute('aria-controls'));
+  });
+}
+
 function initDashboard() {
   document.getElementById('logout-btn').addEventListener('click', user.logout);
 
   refreshUserState();
+  initTabsUI();
+  initClassifyUI();
   initApiKeysUI();
 }
 
