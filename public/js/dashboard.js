@@ -279,7 +279,11 @@ async function handleListClick(event) {
       }, 2000);
     } catch (error) {
       console.error('Failed to copy key:', error);
-      alert('Failed to copy to clipboard');
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✗';
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2000);
     }
   }
 }
