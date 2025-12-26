@@ -10,6 +10,7 @@ export const apiKeys = pgTable('api_keys', {
   keyHint: varchar('key_hint', { length: 20 }).notNull(),
   name: varchar('name', { length: 100 }).notNull(),
   keyType: varchar('key_type', { length: 10 }).notNull().default('secret'),
+  publicKey: varchar('public_key', { length: 50 }),
   allowedOrigins: json('allowed_origins').$type<string[]>(),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()

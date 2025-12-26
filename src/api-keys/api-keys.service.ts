@@ -49,6 +49,7 @@ export class ApiKeysService {
         keyHint,
         name,
         keyType,
+        publicKey: keyType === 'public' ? plainKey : null,
         allowedOrigins: options?.allowedOrigins || null,
       })
       .returning();

@@ -385,7 +385,7 @@ describe('ApiKeysController (e2e)', () => {
         .expect(400);
     });
 
-    it('should list public keys with their allowed origins', async () => {
+    it('should list public keys with their allowed origins and full key', async () => {
       const server = app.getHttpServer();
 
       // Create a public key
@@ -400,6 +400,7 @@ describe('ApiKeysController (e2e)', () => {
         .expect(201);
 
       const keyId = createRes.body.id;
+      const fullKey = createRes.body.key;
 
       // List keys
       const listRes = await request(server)
@@ -413,6 +414,7 @@ describe('ApiKeysController (e2e)', () => {
       expect(publicKey).toBeDefined();
       expect(publicKey.keyType).toBe('public');
       expect(publicKey.allowedOrigins).toEqual(['https://example.com']);
+      expect(publicKey.key).toBe(fullKey); // Public keys show full key in list
     });
 
     it('should allow secret keys to work without origin header', async () => {

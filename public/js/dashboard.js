@@ -43,11 +43,35 @@ function renderKeyRow(key, isRevoked = false) {
     ? `Revoked ${formatDate(key.revokedAt)}`
     : `Created ${formatDate(key.createdAt)}`;
 
+  const isPublic = key.keyType === 'public';
+  const hasFullKey = isPublic && key.key;
+
+  let keyDisplay = `<code class="api-key-hint body-sm">${safeHint}</code>`;
+
+  if (hasFullKey) {
+    const safeKey = escapeHtml(key.key);
+    keyDisplay = `
+      <div class="public-key-display">
+        <code class="api-key-full body-sm">${safeKey}</code>
+        <button type="button" class="btn-icon copy-public-key-btn" data-key="${safeKey}" title="Copy key">
+          📋
+        </button>
+      </div>
+    `;
+  }
+
+  let originsDisplay = '';
+  if (isPublic && key.allowedOrigins && key.allowedOrigins.length > 0) {
+    const originsList = key.allowedOrigins.map(o => escapeHtml(o)).join(', ');
+    originsDisplay = `<span class="api-key-origins body-sm">Origins: ${originsList}</span>`;
+  }
+
   return `
-    <div class="api-key-row" data-key-id="${key.id}">
+    <div class="api-key-row ${isPublic ? 'public-key' : ''}" data-key-id="${key.id}">
       <div class="api-key-info">
-        <span class="api-key-name">${safeName}</span>
-        <code class="api-key-hint body-sm">${safeHint}</code>
+        <span class="api-key-name">${safeName}${isPublic ? ' <span class="key-type-badge">Public</span>' : ''}</span>
+        ${keyDisplay}
+        ${originsDisplay}
         <span class="api-key-date body-sm">${dateText}</span>
       </div>
       ${
@@ -121,6 +145,9 @@ function openCreateDialog() {
   const dialog = document.getElementById('create-key-dialog');
   document.getElementById('key-name').value = '';
   document.getElementById('create-key-error').textContent = '';
+  document.getElementById('allowed-origins').value = '';
+  document.querySelector('input[name="keyType"][value="secret"]').checked = true;
+  document.getElementById('allowed-origins-section').classList.add('hidden');
   dialog.showModal();
 }
 
@@ -140,10 +167,36 @@ async function handleCreateKey(event) {
     return;
   }
 
+  const keyType = document.querySelector('input[name="keyType"]:checked').value;
+  let allowedOrigins = [];
+
+  if (keyType === 'public') {
+    const originsText = document.getElementById('allowed-origins').value.trim();
+    if (!originsText) {
+      errorEl.textContent = 'Please enter at least one allowed origin for public keys';
+      return;
+    }
+    allowedOrigins = originsText
+      .split('\n')
+      .map(o => o.trim())
+      .filter(o => o.length > 0);
+
+    if (allowedOrigins.length === 0) {
+      errorEl.textContent = 'Please enter at least one allowed origin for public keys';
+      return;
+    }
+  }
+
   try {
-    const result = await apiKeys.create(name);
+    const result = await apiKeys.create(name, keyType, allowedOrigins);
     closeCreateDialog();
-    showKeyCreatedDialog(result.key);
+
+    // For secret keys, show the "copy once" dialog
+    // For public keys, the key is always visible in the list
+    if (keyType === 'secret') {
+      showKeyCreatedDialog(result.key);
+    }
+
     await renderApiKeysList();
   } catch (error) {
     errorEl.textContent = 'Failed to create API key. Please try again.';
@@ -205,12 +258,29 @@ async function handleRevokeKey() {
   }
 }
 
-function handleListClick(event) {
+async function handleListClick(event) {
   const revokeBtn = event.target.closest('.revoke-btn');
   if (revokeBtn) {
     const keyId = revokeBtn.dataset.keyId;
     const keyName = revokeBtn.dataset.keyName;
     openRevokeDialog(keyId, keyName);
+    return;
+  }
+
+  const copyBtn = event.target.closest('.copy-public-key-btn');
+  if (copyBtn) {
+    const key = copyBtn.dataset.key;
+    try {
+      await navigator.clipboard.writeText(key);
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = '✓';
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2000);
+    } catch (error) {
+      console.error('Failed to copy key:', error);
+      alert('Failed to copy to clipboard');
+    }
   }
 }
 
@@ -323,6 +393,18 @@ function initApiKeysUI() {
   document
     .getElementById('cancel-create-btn')
     .addEventListener('click', closeCreateDialog);
+
+  // Toggle allowed origins section based on key type
+  document.querySelectorAll('input[name="keyType"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      const allowedOriginsSection = document.getElementById('allowed-origins-section');
+      if (e.target.value === 'public') {
+        allowedOriginsSection.classList.remove('hidden');
+      } else {
+        allowedOriginsSection.classList.add('hidden');
+      }
+    });
+  });
 
   document
     .getElementById('copy-key-btn')

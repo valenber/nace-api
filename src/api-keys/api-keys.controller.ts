@@ -79,6 +79,7 @@ export class ApiKeysController {
       name: key.name,
       keyHint: key.keyHint,
       keyType: key.keyType,
+      key: key.keyType === 'public' ? key.publicKey : undefined,
       allowedOrigins: key.allowedOrigins,
       createdAt: key.createdAt,
       revokedAt: key.revokedAt,

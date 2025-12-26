@@ -5,11 +5,17 @@ class ApiKeysService {
     return await auth.fetch('/api-keys');
   }
 
-  async create(name) {
+  async create(name, keyType, allowedOrigins) {
+    const body = { name };
+    if (keyType) body.keyType = keyType;
+    if (allowedOrigins && allowedOrigins.length > 0) {
+      body.allowedOrigins = allowedOrigins;
+    }
+
     return await auth.fetch('/api-keys', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name }),
+      body: JSON.stringify(body),
     });
   }
 

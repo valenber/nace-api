@@ -137,6 +137,38 @@
           maxlength="100"
           placeholder="e.g., Production Server"
         />
+
+        <fieldset class="key-type-selector">
+          <legend class="body-lg">Key Type</legend>
+          <div class="key-type-options">
+            <label>
+              <input type="radio" name="keyType" value="secret" checked />
+              <div>
+                <strong>Secret Key</strong>
+                <span class="body-sm">For backend/server-side use only. Never expose in frontend code.</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="keyType" value="public" />
+              <div>
+                <strong>Public Key</strong>
+                <span class="body-sm">Safe for frontend use with domain restrictions.</span>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="allowed-origins-section" class="hidden">
+          <label for="allowed-origins" class="body-lg">Allowed Origins</label>
+          <p class="body-sm">Enter allowed domains (one per line). Wildcards are supported (e.g., https://*.example.com)</p>
+          <textarea
+            id="allowed-origins"
+            name="allowedOrigins"
+            rows="4"
+            placeholder="https://app.example.com&#10;https://*.example.com"
+          ></textarea>
+        </div>
+
         <p class="error-text" id="create-key-error" aria-live="polite"></p>
         <div class="dialog-actions">
           <button type="button" class="btn-secondary" id="cancel-create-btn">
