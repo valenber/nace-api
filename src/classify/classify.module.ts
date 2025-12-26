@@ -9,5 +9,6 @@ import { NaceModule } from '../nace/nace.module';
   imports: [ApiKeysModule, SubscriptionModule, NaceModule],
   controllers: [ClassifyController],
   providers: [ClassifyService],
+  exports: [ClassifyService],
 })
 export class ClassifyModule {}
