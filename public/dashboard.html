@@ -16,10 +16,32 @@
     <main>
       <h1>Dashboard</h1>
 
-      <section id="classify">
-        <h2>Classification Demo</h2>
+      <div class="tabs" role="tablist" aria-label="Dashboard sections">
+        <button
+          role="tab"
+          id="tab-classify"
+          aria-selected="true"
+          aria-controls="classify"
+          class="tab active"
+        >
+          Classification
+        </button>
+        <button
+          role="tab"
+          id="tab-api-keys"
+          aria-selected="false"
+          aria-controls="api-keys"
+          class="tab"
+        >
+          API Keys
+        </button>
+      </div>
+
+      <section id="classify" role="tabpanel" aria-labelledby="tab-classify">
+        <h2>Classification</h2>
         <p class="body">
-          Describe your business activity and we'll suggest the matching NACE code.
+          Describe your business activity and we'll suggest the matching NACE
+          code.
         </p>
         <form id="classify-form">
           <textarea
@@ -32,16 +54,26 @@
             placeholder="e.g., We manufacture wooden pallets and crates for the logistics industry..."
           ></textarea>
           <div class="classify-form-footer">
-            <span class="body-sm char-count"><span id="char-count">0</span>/256</span>
-            <button type="submit" class="btn-primary" id="classify-btn">Classify</button>
+            <span class="body-sm char-count"
+              ><span id="char-count">0</span>/256</span
+            >
+            <button type="submit" class="btn-primary" id="classify-btn">
+              Classify
+            </button>
           </div>
           <p class="error-text" id="classify-error" aria-live="polite"></p>
         </form>
         <div class="example-prompts">
           <span class="body-sm">Try:</span>
-          <button type="button" class="btn-tertiary example-btn">Wooden furniture manufacturing</button>
-          <button type="button" class="btn-tertiary example-btn">Online retail of clothing</button>
-          <button type="button" class="btn-tertiary example-btn">Restaurant and catering</button>
+          <button type="button" class="btn-tertiary example-btn">
+            Wooden furniture manufacturing
+          </button>
+          <button type="button" class="btn-tertiary example-btn">
+            Online retail of clothing
+          </button>
+          <button type="button" class="btn-tertiary example-btn">
+            Restaurant and catering
+          </button>
         </div>
         <div id="classify-results" class="classify-results hidden">
           <div class="results-header">
@@ -52,10 +84,17 @@
         </div>
       </section>
 
-      <section id="api-keys">
+      <section
+        id="api-keys"
+        role="tabpanel"
+        aria-labelledby="tab-api-keys"
+        class="hidden"
+      >
         <div class="api-keys-header">
           <h2>API Keys</h2>
-          <button class="btn-primary" id="create-key-btn">Create New Key</button>
+          <button class="btn-primary" id="create-key-btn">
+            Create New Key
+          </button>
         </div>
         <div id="api-keys-list"></div>
       </section>
@@ -121,7 +160,11 @@
           <button type="button" class="btn-secondary" id="cancel-revoke-btn">
             Cancel
           </button>
-          <button type="button" class="btn-primary btn-danger" id="confirm-revoke-btn">
+          <button
+            type="button"
+            class="btn-primary btn-danger"
+            id="confirm-revoke-btn"
+          >
             Revoke
           </button>
         </div>

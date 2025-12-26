@@ -287,6 +287,11 @@ async function handleClassify(event) {
       return;
     }
 
+    if (result.matches.length === 0) {
+      errorEl.textContent = 'No matching codes found. Try a different description.';
+      return;
+    }
+
     renderClassifyResults(result.matches, result.latency);
   } catch (error) {
     console.error('Classification error:', error);
@@ -361,10 +366,59 @@ function initApiKeysUI() {
   renderApiKeysList();
 }
 
+function switchToTab(panelId) {
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('section[role="tabpanel"]');
+
+  tabs.forEach((tab) => {
+    const isActive = tab.getAttribute('aria-controls') === panelId;
+    tab.classList.toggle('active', isActive);
+    tab.setAttribute('aria-selected', isActive);
+  });
+
+  panels.forEach((panel) => {
+    panel.classList.toggle('hidden', panel.id !== panelId);
+  });
+}
+
+function initTabsUI() {
+  const tabContainer = document.querySelector('.tabs');
+
+  tabContainer.addEventListener('click', (event) => {
+    const tab = event.target.closest('.tab');
+    if (!tab || tab.classList.contains('active')) return;
+
+    const panelId = tab.getAttribute('aria-controls');
+    switchToTab(panelId);
+  });
+
+  tabContainer.addEventListener('keydown', (event) => {
+    const tab = event.target.closest('.tab');
+    if (!tab) return;
+
+    const tabs = [...tabContainer.querySelectorAll('.tab')];
+    const currentIndex = tabs.indexOf(tab);
+
+    let nextIndex = currentIndex;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % tabs.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    tabs[nextIndex].focus();
+    switchToTab(tabs[nextIndex].getAttribute('aria-controls'));
+  });
+}
+
 function initDashboard() {
   document.getElementById('logout-btn').addEventListener('click', user.logout);
 
   refreshUserState();
+  initTabsUI();
   initClassifyUI();
   initApiKeysUI();
 }
