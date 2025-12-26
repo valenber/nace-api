@@ -7,6 +7,7 @@ import * as schema from '../database/schema/index';
 import { apiKeys, ApiKey } from '../database/schema/index';
 import { REDIS_CLIENT } from '../redis/redis.module';
 import { config } from '../config';
+import { logSystem } from '../logger/logger.config';
 
 const SECRET_KEY_PREFIX = 'nace_sk_';
 const PUBLIC_KEY_PREFIX = 'nace_pk_';
@@ -84,7 +85,10 @@ export class ApiKeysService {
         await this.redis.del(cacheKey);
       } catch (error) {
         // Log error but don't fail the revocation
-        console.error('Redis cache invalidation error:', error);
+        logSystem.error({
+          event: 'cache_invalidation_failed',
+          context: { keyId: apiKey.id, error },
+        });
       }
     }
 
@@ -114,7 +118,10 @@ export class ApiKeysService {
         }
       } catch (error) {
         // Log error but continue to database query
-        console.error('Redis cache read error:', error);
+        logSystem.error({
+          event: 'cache_read_failed',
+          context: { error },
+        });
       }
     }
 
@@ -155,7 +162,10 @@ export class ApiKeysService {
         );
       } catch (error) {
         // Log error but don't fail the request
-        console.error('Redis cache write error:', error);
+        logSystem.error({
+          event: 'cache_write_failed',
+          context: { error },
+        });
       }
     }
 
