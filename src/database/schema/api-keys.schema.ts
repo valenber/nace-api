@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, timestamp } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, timestamp, json } from 'drizzle-orm/pg-core';
 import { users } from './users.schema';
 
 export const apiKeys = pgTable('api_keys', {
@@ -9,6 +9,8 @@ export const apiKeys = pgTable('api_keys', {
   keyHash: varchar('key_hash', { length: 64 }).notNull().unique(),
   keyHint: varchar('key_hint', { length: 20 }).notNull(),
   name: varchar('name', { length: 100 }).notNull(),
+  keyType: varchar('key_type', { length: 10 }).notNull().default('secret'),
+  allowedOrigins: json('allowed_origins').$type<string[]>(),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

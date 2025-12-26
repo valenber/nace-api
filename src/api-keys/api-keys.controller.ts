@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -31,16 +32,31 @@ export class ApiKeysController {
     @Body() createApiKeyDto: CreateApiKeyDto,
     @Req() req: AuthedRequest,
   ) {
+    // Validate that public keys have allowed origins
+    if (
+      createApiKeyDto.keyType === 'public' &&
+      (!createApiKeyDto.allowedOrigins ||
+        createApiKeyDto.allowedOrigins.length === 0)
+    ) {
+      throw new BadRequestException(
+        'Public keys must have at least one allowed origin',
+      );
+    }
+
     const { key, apiKey } = await this.apiKeysService.create(
       req.user.id,
       createApiKeyDto.name,
+      {
+        keyType: createApiKeyDto.keyType,
+        allowedOrigins: createApiKeyDto.allowedOrigins,
+      },
     );
 
     logSecurity.info({
       event: 'api_key_created',
       userId: req.user.id,
       ip: req.ip,
-      context: { keyId: apiKey.id },
+      context: { keyId: apiKey.id, keyType: apiKey.keyType },
     });
 
     return {
@@ -48,6 +64,8 @@ export class ApiKeysController {
       key,
       name: apiKey.name,
       keyHint: apiKey.keyHint,
+      keyType: apiKey.keyType,
+      allowedOrigins: apiKey.allowedOrigins,
       createdAt: apiKey.createdAt,
     };
   }
@@ -60,6 +78,8 @@ export class ApiKeysController {
       id: key.id,
       name: key.name,
       keyHint: key.keyHint,
+      keyType: key.keyType,
+      allowedOrigins: key.allowedOrigins,
       createdAt: key.createdAt,
       revokedAt: key.revokedAt,
     }));

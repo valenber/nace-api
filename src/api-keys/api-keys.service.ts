@@ -5,7 +5,8 @@ import { randomBytes, createHash } from 'crypto';
 import * as schema from '../database/schema/index';
 import { apiKeys, ApiKey } from '../database/schema/index';
 
-const KEY_PREFIX = 'nace_sk_';
+const SECRET_KEY_PREFIX = 'nace_sk_';
+const PUBLIC_KEY_PREFIX = 'nace_pk_';
 
 @Injectable()
 export class ApiKeysService {
@@ -13,8 +14,9 @@ export class ApiKeysService {
     @Inject('DB') private readonly db: PostgresJsDatabase<typeof schema>,
   ) {}
 
-  private generateKey(): string {
-    return KEY_PREFIX + randomBytes(16).toString('hex');
+  private generateKey(keyType: 'secret' | 'public'): string {
+    const prefix = keyType === 'secret' ? SECRET_KEY_PREFIX : PUBLIC_KEY_PREFIX;
+    return prefix + randomBytes(16).toString('hex');
   }
 
   private hashKey(key: string): string {
@@ -23,14 +25,19 @@ export class ApiKeysService {
 
   private extractHint(key: string): string {
     const suffix = key.slice(-4);
-    return KEY_PREFIX + '****' + suffix;
+    const prefix = key.startsWith(PUBLIC_KEY_PREFIX)
+      ? PUBLIC_KEY_PREFIX
+      : SECRET_KEY_PREFIX;
+    return prefix + '****' + suffix;
   }
 
   async create(
     userId: string,
     name: string,
+    options?: { keyType?: 'secret' | 'public'; allowedOrigins?: string[] },
   ): Promise<{ key: string; apiKey: ApiKey }> {
-    const plainKey = this.generateKey();
+    const keyType = options?.keyType || 'secret';
+    const plainKey = this.generateKey(keyType);
     const keyHash = this.hashKey(plainKey);
     const keyHint = this.extractHint(plainKey);
 
@@ -41,6 +48,8 @@ export class ApiKeysService {
         keyHash,
         keyHint,
         name,
+        keyType,
+        allowedOrigins: options?.allowedOrigins || null,
       })
       .returning();
 
@@ -67,7 +76,13 @@ export class ApiKeysService {
 
   async validateKey(
     plainKey: string,
-  ): Promise<{ id: string; userId: string; name: string } | null> {
+  ): Promise<{
+    id: string;
+    userId: string;
+    name: string;
+    keyType: string;
+    allowedOrigins: string[] | null;
+  } | null> {
     const keyHash = this.hashKey(plainKey);
 
     const [apiKey] = await this.db
@@ -84,6 +99,8 @@ export class ApiKeysService {
       id: apiKey.id,
       userId: apiKey.userId,
       name: apiKey.name,
+      keyType: apiKey.keyType,
+      allowedOrigins: apiKey.allowedOrigins,
     };
   }
 }

@@ -212,4 +212,230 @@ describe('ApiKeysController (e2e)', () => {
         .expect(404);
     });
   });
+
+  describe('public keys with origin validation', () => {
+    it('should create a public key with allowed origins', async () => {
+      const server = app.getHttpServer();
+
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Frontend Public Key',
+          keyType: 'public',
+          allowedOrigins: ['https://example.com', 'https://app.example.com'],
+        })
+        .expect(201);
+
+      expect(createRes.body.id).toBeDefined();
+      expect(createRes.body.key).toMatch(/^nace_pk_[0-9a-f]{32}$/);
+      expect(createRes.body.name).toBe('Frontend Public Key');
+      expect(createRes.body.keyType).toBe('public');
+      expect(createRes.body.allowedOrigins).toEqual([
+        'https://example.com',
+        'https://app.example.com',
+      ]);
+    });
+
+    it('should allow public key usage with valid origin', async () => {
+      const server = app.getHttpServer();
+
+      // Create public key
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Frontend Public Key',
+          keyType: 'public',
+          allowedOrigins: ['https://example.com'],
+        })
+        .expect(201);
+
+      const publicKey = createRes.body.key;
+
+      // Use public key with valid origin
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${publicKey}`)
+        .set('Origin', 'https://example.com')
+        .send({ text: 'software development company' })
+        .expect(200);
+    });
+
+    it('should reject public key usage without origin header', async () => {
+      const server = app.getHttpServer();
+
+      // Create public key
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Frontend Public Key',
+          keyType: 'public',
+          allowedOrigins: ['https://example.com'],
+        })
+        .expect(201);
+
+      const publicKey = createRes.body.key;
+
+      // Use public key without origin header
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${publicKey}`)
+        .send({ text: 'software development company' })
+        .expect(401);
+    });
+
+    it('should reject public key usage with invalid origin', async () => {
+      const server = app.getHttpServer();
+
+      // Create public key
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Frontend Public Key',
+          keyType: 'public',
+          allowedOrigins: ['https://example.com'],
+        })
+        .expect(201);
+
+      const publicKey = createRes.body.key;
+
+      // Use public key with invalid origin
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${publicKey}`)
+        .set('Origin', 'https://evil.com')
+        .send({ text: 'software development company' })
+        .expect(401);
+    });
+
+    it('should support wildcard subdomain matching', async () => {
+      const server = app.getHttpServer();
+
+      // Create public key with wildcard
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Frontend Public Key',
+          keyType: 'public',
+          allowedOrigins: ['https://*.example.com'],
+        })
+        .expect(201);
+
+      const publicKey = createRes.body.key;
+
+      // Test various subdomains
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${publicKey}`)
+        .set('Origin', 'https://app.example.com')
+        .send({ text: 'software development company' })
+        .expect(200);
+
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${publicKey}`)
+        .set('Origin', 'https://admin.example.com')
+        .send({ text: 'software development company' })
+        .expect(200);
+
+      // Should reject non-matching origins
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${publicKey}`)
+        .set('Origin', 'https://example.com')
+        .send({ text: 'software development company' })
+        .expect(401);
+
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${publicKey}`)
+        .set('Origin', 'https://evil.com')
+        .send({ text: 'software development company' })
+        .expect(401);
+    });
+
+    it('should reject creating public key without allowed origins', async () => {
+      const server = app.getHttpServer();
+
+      await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Invalid Public Key',
+          keyType: 'public',
+        })
+        .expect(400);
+    });
+
+    it('should reject creating public key with empty allowed origins array', async () => {
+      const server = app.getHttpServer();
+
+      await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Invalid Public Key',
+          keyType: 'public',
+          allowedOrigins: [],
+        })
+        .expect(400);
+    });
+
+    it('should list public keys with their allowed origins', async () => {
+      const server = app.getHttpServer();
+
+      // Create a public key
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Frontend Public Key',
+          keyType: 'public',
+          allowedOrigins: ['https://example.com'],
+        })
+        .expect(201);
+
+      const keyId = createRes.body.id;
+
+      // List keys
+      const listRes = await request(server)
+        .get('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .expect(200);
+
+      const publicKey = listRes.body.find(
+        (k: { id: string }) => k.id === keyId,
+      );
+      expect(publicKey).toBeDefined();
+      expect(publicKey.keyType).toBe('public');
+      expect(publicKey.allowedOrigins).toEqual(['https://example.com']);
+    });
+
+    it('should allow secret keys to work without origin header', async () => {
+      const server = app.getHttpServer();
+
+      // Create secret key (default)
+      const createRes = await request(server)
+        .post('/api-keys')
+        .set('Cookie', accessTokenCookie)
+        .send({
+          name: 'Backend Secret Key',
+        })
+        .expect(201);
+
+      const secretKey = createRes.body.key;
+      expect(createRes.body.keyType).toBe('secret');
+
+      // Use secret key without origin header (should work)
+      await request(server)
+        .post('/classify')
+        .set('Authorization', `Bearer ${secretKey}`)
+        .send({ text: 'software development company' })
+        .expect(200);
+    });
+  });
 });

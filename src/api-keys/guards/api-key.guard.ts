@@ -11,6 +11,8 @@ export interface ApiKeyInfo {
   id: string;
   userId: string;
   name: string;
+  keyType: string;
+  allowedOrigins: string[] | null;
 }
 
 export interface ApiKeyRequest extends Request {
@@ -39,6 +41,39 @@ export class ApiKeyGuard implements CanActivate {
 
     if (!apiKeyInfo) {
       throw new UnauthorizedException('Invalid or revoked API key');
+    }
+
+    // Validate origin for public keys
+    if (apiKeyInfo.keyType === 'public') {
+      const origin = request.headers.origin;
+
+      if (!origin) {
+        throw new UnauthorizedException(
+          'Public keys require Origin header to be set',
+        );
+      }
+
+      if (!apiKeyInfo.allowedOrigins || apiKeyInfo.allowedOrigins.length === 0) {
+        throw new UnauthorizedException(
+          'Public key has no allowed origins configured',
+        );
+      }
+
+      const isOriginAllowed = apiKeyInfo.allowedOrigins.some((allowed) => {
+        // Support wildcard subdomains (e.g., *.example.com)
+        if (allowed.includes('*')) {
+          const pattern = allowed.replace(/\*/g, '.*');
+          const regex = new RegExp(`^${pattern}$`);
+          return regex.test(origin);
+        }
+        return origin === allowed;
+      });
+
+      if (!isOriginAllowed) {
+        throw new UnauthorizedException(
+          'Origin not allowed for this public API key',
+        );
+      }
     }
 
     (request as ApiKeyRequest).apiKey = apiKeyInfo;
