@@ -44,6 +44,42 @@
           code.
         </p>
         <form id="classify-form">
+          <fieldset class="language-selector">
+            <legend class="body-sm">Result language</legend>
+            <div class="language-options">
+              <label><input type="radio" name="language" value="bg" />bg</label>
+              <label><input type="radio" name="language" value="cs" />cs</label>
+              <label><input type="radio" name="language" value="da" />da</label>
+              <label><input type="radio" name="language" value="de" />de</label>
+              <label><input type="radio" name="language" value="el" />el</label>
+              <label
+                ><input
+                  type="radio"
+                  name="language"
+                  value="en"
+                  checked
+                />en</label
+              >
+              <label><input type="radio" name="language" value="es" />es</label>
+              <label><input type="radio" name="language" value="et" />et</label>
+              <label><input type="radio" name="language" value="fi" />fi</label>
+              <label><input type="radio" name="language" value="fr" />fr</label>
+              <label><input type="radio" name="language" value="ga" />ga</label>
+              <label><input type="radio" name="language" value="hr" />hr</label>
+              <label><input type="radio" name="language" value="hu" />hu</label>
+              <label><input type="radio" name="language" value="it" />it</label>
+              <label><input type="radio" name="language" value="lt" />lt</label>
+              <label><input type="radio" name="language" value="lv" />lv</label>
+              <label><input type="radio" name="language" value="mt" />mt</label>
+              <label><input type="radio" name="language" value="nl" />nl</label>
+              <label><input type="radio" name="language" value="pl" />pl</label>
+              <label><input type="radio" name="language" value="pt" />pt</label>
+              <label><input type="radio" name="language" value="ro" />ro</label>
+              <label><input type="radio" name="language" value="sk" />sk</label>
+              <label><input type="radio" name="language" value="sl" />sl</label>
+              <label><input type="radio" name="language" value="sv" />sv</label>
+            </div>
+          </fieldset>
           <textarea
             id="classify-input"
             name="text"
@@ -63,18 +99,6 @@
           </div>
           <p class="error-text" id="classify-error" aria-live="polite"></p>
         </form>
-        <div class="example-prompts">
-          <span class="body-sm">Try:</span>
-          <button type="button" class="btn-tertiary example-btn">
-            Wooden furniture manufacturing
-          </button>
-          <button type="button" class="btn-tertiary example-btn">
-            Online retail of clothing
-          </button>
-          <button type="button" class="btn-tertiary example-btn">
-            Restaurant and catering
-          </button>
-        </div>
         <div id="classify-results" class="classify-results hidden">
           <div class="results-header">
             <span class="body-sm">Results</span>
