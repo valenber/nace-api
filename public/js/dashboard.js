@@ -269,6 +269,7 @@ async function handleClassify(event) {
   const textarea = document.getElementById('classify-input');
   const errorEl = document.getElementById('classify-error');
   const text = textarea.value.trim();
+  const language = document.querySelector('input[name="language"]:checked').value;
 
   errorEl.textContent = '';
 
@@ -280,7 +281,7 @@ async function handleClassify(event) {
   setClassifyLoading(true);
 
   try {
-    const result = await classify.classify(text);
+    const result = await classify.classify(text, language);
 
     if (!result || !result.matches) {
       errorEl.textContent = 'Classification failed. Please try again.';
@@ -301,16 +302,6 @@ async function handleClassify(event) {
   }
 }
 
-function handleExampleClick(event) {
-  const btn = event.target.closest('.example-btn');
-  if (!btn) return;
-
-  const textarea = document.getElementById('classify-input');
-  textarea.value = btn.textContent.trim();
-  updateCharCount();
-  textarea.focus();
-}
-
 function initClassifyUI() {
   document
     .getElementById('classify-form')
@@ -319,10 +310,6 @@ function initClassifyUI() {
   document
     .getElementById('classify-input')
     .addEventListener('input', updateCharCount);
-
-  document
-    .querySelector('.example-prompts')
-    .addEventListener('click', handleExampleClick);
 }
 
 function initApiKeysUI() {

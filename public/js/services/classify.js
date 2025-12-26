@@ -1,13 +1,13 @@
 import { auth } from './auth.js';
 
 class ClassifyService {
-  async classify(text) {
+  async classify(text, language) {
     const start = performance.now();
 
     const result = await auth.fetch('/internal/classify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, language }),
     });
 
     const latency = Math.round(performance.now() - start);

@@ -21,6 +21,6 @@ export class ClassifyController {
     },
   })
   async classify(@Body() dto: ClassifyDto) {
-    return this.classifyService.classify(dto.text);
+    return this.classifyService.classify(dto.text, dto.language);
   }
 }
