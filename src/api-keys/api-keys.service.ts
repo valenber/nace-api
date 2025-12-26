@@ -13,6 +13,13 @@ const SECRET_KEY_PREFIX = 'nace_sk_';
 const PUBLIC_KEY_PREFIX = 'nace_pk_';
 const CACHE_KEY_PREFIX = 'apikey:';
 
+interface CachedApiKeyData {
+  id: string;
+  userId: string;
+  keyType: string;
+  allowedOrigins: string[] | null;
+}
+
 @Injectable()
 export class ApiKeysService {
   constructor(
@@ -95,9 +102,7 @@ export class ApiKeysService {
     return apiKey;
   }
 
-  async validateKey(
-    plainKey: string,
-  ): Promise<{
+  async validateKey(plainKey: string): Promise<{
     id: string;
     userId: string;
     name: string;
@@ -112,7 +117,7 @@ export class ApiKeysService {
       try {
         const cached = await this.redis.get(cacheKey);
         if (cached) {
-          const data = JSON.parse(cached);
+          const data = JSON.parse(cached) as CachedApiKeyData;
           // For backwards compatibility, add name field (not cached for security)
           return { ...data, name: '' };
         }

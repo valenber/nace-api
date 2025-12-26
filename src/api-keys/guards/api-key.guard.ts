@@ -53,7 +53,10 @@ export class ApiKeyGuard implements CanActivate {
         );
       }
 
-      if (!apiKeyInfo.allowedOrigins || apiKeyInfo.allowedOrigins.length === 0) {
+      if (
+        !apiKeyInfo.allowedOrigins ||
+        apiKeyInfo.allowedOrigins.length === 0
+      ) {
         throw new UnauthorizedException(
           'Public key has no allowed origins configured',
         );

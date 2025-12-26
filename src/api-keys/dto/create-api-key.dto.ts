@@ -6,7 +6,6 @@ import {
   IsIn,
   IsArray,
   ArrayMinSize,
-  IsUrl,
 } from 'class-validator';
 
 export class CreateApiKeyDto {

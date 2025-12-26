@@ -272,53 +272,6 @@ dialog form {
   width: 100%;
 }
 
-.key-type-selector {
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 1rem;
-  margin: 1rem 0;
-}
-
-.key-type-selector legend {
-  padding: 0 0.5rem;
-  font-weight: 500;
-}
-
-.key-type-options {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.key-type-options label {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  cursor: pointer;
-  padding: 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  transition: background-color 0.2s;
-}
-
-.key-type-options label:hover {
-  background-color: var(--color-bg-focus);
-}
-
-.key-type-options input[type="radio"] {
-  margin-top: 0.25rem;
-}
-
-.key-type-options label > div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.key-type-options strong {
-  display: block;
-}
-
 #allowed-origins-section {
   margin: 1rem 0;
 }

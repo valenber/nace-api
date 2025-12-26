@@ -81,7 +81,13 @@ describe('ApiKeyGuard', () => {
 
   describe('valid key', () => {
     it('should return true and attach apiKey to request', async () => {
-      const apiKeyInfo = { id: 'key-id', userId: 'user-id', name: 'test-key' };
+      const apiKeyInfo = {
+        id: 'key-id',
+        userId: 'user-id',
+        name: 'test-key',
+        keyType: 'secret',
+        allowedOrigins: null,
+      };
       mockRequest.headers = {
         authorization: 'Bearer nace_sk_valid00000000000000000000000',
       };
