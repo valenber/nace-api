@@ -155,6 +155,39 @@ function closeCreateDialog() {
   document.getElementById('create-key-dialog').close();
 }
 
+function validateOrigin(origin) {
+  // Check for wildcard pattern like https://*.example.com
+  const wildcardPattern = /^https?:\/\/\*\.[a-z0-9]+([\-\.][a-z0-9]+)*\.[a-z]{2,}(:\d+)?$/i;
+  if (wildcardPattern.test(origin)) {
+    return { valid: true };
+  }
+
+  // Check for regular URL origin
+  try {
+    const url = new URL(origin);
+    // Origins should not have path, query, or fragment
+    if (url.pathname !== '/' || url.search || url.hash) {
+      return {
+        valid: false,
+        error: 'Origin should not include path, query, or fragment (e.g., use "https://example.com" not "https://example.com/path")',
+      };
+    }
+    // Only allow http/https protocols
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      return {
+        valid: false,
+        error: 'Origin must use http:// or https:// protocol',
+      };
+    }
+    return { valid: true };
+  } catch (e) {
+    return {
+      valid: false,
+      error: 'Invalid origin format. Use "https://example.com" or "https://*.example.com" for wildcards',
+    };
+  }
+}
+
 async function handleCreateKey(event) {
   event.preventDefault();
 
@@ -184,6 +217,15 @@ async function handleCreateKey(event) {
     if (allowedOrigins.length === 0) {
       errorEl.textContent = 'Please enter at least one allowed origin for public keys';
       return;
+    }
+
+    // Validate each origin format
+    for (let i = 0; i < allowedOrigins.length; i++) {
+      const validation = validateOrigin(allowedOrigins[i]);
+      if (!validation.valid) {
+        errorEl.textContent = `Origin ${i + 1} (${allowedOrigins[i]}): ${validation.error}`;
+        return;
+      }
     }
   }
 
