@@ -53,7 +53,7 @@ function renderKeyRow(key, isRevoked = false) {
     keyDisplay = `
       <div class="public-key-display">
         <code class="api-key-full body-sm">${safeKey}</code>
-        <button type="button" class="btn-icon copy-public-key-btn" data-key="${safeKey}" title="Copy key">
+        <button type="button" class="btn-icon copy-public-key-btn" data-key="${safeKey}" title="Copy key" aria-label="Copy key to clipboard">
           📋
         </button>
       </div>
@@ -273,16 +273,22 @@ async function handleListClick(event) {
     try {
       await navigator.clipboard.writeText(key);
       const originalText = copyBtn.textContent;
+      const originalLabel = copyBtn.getAttribute('aria-label');
       copyBtn.textContent = '✓';
+      copyBtn.setAttribute('aria-label', 'Key copied to clipboard');
       setTimeout(() => {
         copyBtn.textContent = originalText;
+        copyBtn.setAttribute('aria-label', originalLabel);
       }, 2000);
     } catch (error) {
       console.error('Failed to copy key:', error);
       const originalText = copyBtn.textContent;
+      const originalLabel = copyBtn.getAttribute('aria-label');
       copyBtn.textContent = '✗';
+      copyBtn.setAttribute('aria-label', 'Failed to copy key');
       setTimeout(() => {
         copyBtn.textContent = originalText;
+        copyBtn.setAttribute('aria-label', originalLabel);
       }, 2000);
     }
   }
