@@ -108,7 +108,9 @@ export class ApiKeysService {
       try {
         const cached = await this.redis.get(cacheKey);
         if (cached) {
-          return JSON.parse(cached);
+          const data = JSON.parse(cached);
+          // For backwards compatibility, add name field (not cached for security)
+          return { ...data, name: '' };
         }
       } catch (error) {
         // Log error but continue to database query
@@ -135,13 +137,21 @@ export class ApiKeysService {
       allowedOrigins: apiKey.allowedOrigins,
     };
 
+    // Cache only what's needed by guards (exclude name for security)
+    const cacheData = {
+      id: apiKey.id,
+      userId: apiKey.userId,
+      keyType: apiKey.keyType,
+      allowedOrigins: apiKey.allowedOrigins,
+    };
+
     // Store in cache (if Redis is available)
     if (this.redis) {
       try {
         await this.redis.setex(
           cacheKey,
           config.apiKeys.cacheTtl,
-          JSON.stringify(result),
+          JSON.stringify(cacheData),
         );
       } catch (error) {
         // Log error but don't fail the request
