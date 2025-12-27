@@ -29,6 +29,13 @@
       "when": 1766390574536,
       "tag": "0003_blue_nighthawk",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1766871572675,
+      "tag": "0004_curvy_lorna_dane",
+      "breakpoints": true
     }
   ]
 }

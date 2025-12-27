@@ -91,6 +91,7 @@ export const config = {
   subscription: {
     tierLimits: {
       free: 100,
+      author: 9001,
     } as const,
   },
   openai: {
