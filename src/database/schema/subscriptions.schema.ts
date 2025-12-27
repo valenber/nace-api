@@ -1,7 +1,10 @@
 import { pgTable, uuid, timestamp, pgEnum } from 'drizzle-orm/pg-core';
 import { users } from './users.schema';
 
-export const subscriptionTierEnum = pgEnum('subscription_tier', ['free']);
+export const subscriptionTierEnum = pgEnum('subscription_tier', [
+  'free',
+  'author',
+]);
 
 export const subscriptions = pgTable('subscriptions', {
   id: uuid('id').primaryKey().defaultRandom(),

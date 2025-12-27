@@ -12,6 +12,8 @@ interface ClassifyResponse {
 interface TestResult {
   rank: number;
   latency: number;
+  confidence: number;
+  confidenceSpread: number;
 }
 
 interface TestCase {
@@ -28,9 +30,24 @@ interface TestCase {
   };
 }
 
+interface RunSummaryMetrics {
+  top1Accuracy: number;
+  medianLatency: number;
+  medianConfidence: number;
+  medianConfidenceSpread: number;
+}
+
+interface RunSummary {
+  timestamp: string;
+  totalCases: number;
+  verbose: RunSummaryMetrics;
+  concise: RunSummaryMetrics;
+}
+
 interface TestData {
   description: string;
   createdAt: string;
+  summary?: { [run: string]: RunSummary };
   testCases: TestCase[];
 }
 
@@ -44,7 +61,7 @@ interface Args {
 function parseArgs(): Args {
   const args = process.argv.slice(2);
   let apiKey = '';
-  let apiUrl = 'http://localhost:3000';
+  let apiUrl = 'https://nace.codes';
   let runName = 'baseline';
   let filterCode: string | null = null;
 
@@ -62,7 +79,7 @@ function parseArgs(): Args {
 
 Options:
   --api-key <key>   API key for authentication (required)
-  --api-url <url>   API base URL (default: http://localhost:3000)
+  --api-url <url>   API base URL (default: https://nace.codes)
   --run-name <name> Name for this test run (default: baseline)
   --code <code>     Run only test case with this expected code (e.g., 32.12)
   --help            Show this help message
@@ -112,12 +129,82 @@ function findRank(
   return index === -1 ? 0 : index + 1;
 }
 
+function round2(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+function round3(n: number): number {
+  return Math.round(n * 1000) / 1000;
+}
+
+function median(values: number[]): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function findConfidence(
+  matches: ClassifyResponse['matches'],
+  expectedCode: string,
+): number {
+  const match = matches.find((m) => m.code === expectedCode);
+  return match ? round3(match.confidence) : 0;
+}
+
+function calculateConfidenceSpread(
+  matches: ClassifyResponse['matches'],
+  expectedCode: string,
+  rank: number,
+): number {
+  if (matches.length < 2) return 0;
+
+  const spread =
+    rank === 1
+      ? matches[0].confidence - matches[1].confidence
+      : matches[0].confidence -
+        (matches.find((m) => m.code === expectedCode)?.confidence ?? 0);
+
+  return round3(spread);
+}
+
+function calculateRunSummary(
+  testCases: TestCase[],
+  runName: string,
+): RunSummary {
+  const verboseResults = testCases
+    .map((tc) => tc.results[runName]?.verbose)
+    .filter(Boolean);
+  const conciseResults = testCases
+    .map((tc) => tc.results[runName]?.concise)
+    .filter(Boolean);
+
+  const calcMetrics = (results: TestResult[]): RunSummaryMetrics => {
+    const top1Count = results.filter((r) => r.rank === 1).length;
+    return {
+      top1Accuracy: round2((top1Count / results.length) * 100),
+      medianLatency: Math.round(median(results.map((r) => r.latency))),
+      medianConfidence: round3(median(results.map((r) => r.confidence))),
+      medianConfidenceSpread: round3(
+        median(results.map((r) => r.confidenceSpread)),
+      ),
+    };
+  };
+
+  return {
+    timestamp: new Date().toISOString(),
+    totalCases: testCases.length,
+    verbose: calcMetrics(verboseResults),
+    concise: calcMetrics(conciseResults),
+  };
+}
+
 async function runTests() {
   const { apiKey, apiUrl, runName, filterCode } = parseArgs();
 
   const testFilePath = path.join(
     __dirname,
-    '../docs/classification-test-cases.json',
+    '../docs/classification-benchmark.json',
   );
   const data: TestData = JSON.parse(fs.readFileSync(testFilePath, 'utf-8'));
 
@@ -134,11 +221,6 @@ async function runTests() {
   console.log(`Run name: ${runName}`);
   console.log(`API URL: ${apiUrl}\n`);
 
-  let verboseHits = 0;
-  let conciseHits = 0;
-  const verboseTimes: number[] = [];
-  const conciseTimes: number[] = [];
-
   for (const tc of testCases) {
     process.stdout.write(
       `Test ${tc.id.toString().padStart(2)}: ${tc.expectedCode} `,
@@ -147,8 +229,8 @@ async function runTests() {
     // ensure run exists in results
     if (!tc.results[runName]) {
       tc.results[runName] = {
-        verbose: { rank: 0, latency: 0 },
-        concise: { rank: 0, latency: 0 },
+        verbose: { rank: 0, latency: 0, confidence: 0, confidenceSpread: 0 },
+        concise: { rank: 0, latency: 0, confidence: 0, confidenceSpread: 0 },
       };
     }
 
@@ -158,9 +240,20 @@ async function runTests() {
       const verboseResult = await classify(tc.verbose, apiUrl, apiKey);
       const verboseLatency = Math.round(performance.now() - verboseStart);
       const verboseRank = findRank(verboseResult.matches, tc.expectedCode);
+      const verboseConfidence = findConfidence(
+        verboseResult.matches,
+        tc.expectedCode,
+      );
+      const verboseSpread = calculateConfidenceSpread(
+        verboseResult.matches,
+        tc.expectedCode,
+        verboseRank,
+      );
       tc.results[runName].verbose = {
         rank: verboseRank,
         latency: verboseLatency,
+        confidence: verboseConfidence,
+        confidenceSpread: verboseSpread,
       };
 
       // test concise description
@@ -168,34 +261,46 @@ async function runTests() {
       const conciseResult = await classify(tc.concise, apiUrl, apiKey);
       const conciseLatency = Math.round(performance.now() - conciseStart);
       const conciseRank = findRank(conciseResult.matches, tc.expectedCode);
+      const conciseConfidence = findConfidence(
+        conciseResult.matches,
+        tc.expectedCode,
+      );
+      const conciseSpread = calculateConfidenceSpread(
+        conciseResult.matches,
+        tc.expectedCode,
+        conciseRank,
+      );
       tc.results[runName].concise = {
         rank: conciseRank,
         latency: conciseLatency,
+        confidence: conciseConfidence,
+        confidenceSpread: conciseSpread,
       };
 
+      const formatSpread = (spread: number) =>
+        spread >= 0 ? `+${spread}` : `${spread}`;
       const verboseStatus =
         verboseRank === 1
-          ? `✓ #1 (${verboseLatency}ms)`
-          : `✗ #${verboseRank} (${verboseLatency}ms)`;
+          ? `✓ #1 (${verboseLatency}ms, ${formatSpread(verboseSpread)})`
+          : `✗ #${verboseRank} (${verboseLatency}ms, ${formatSpread(verboseSpread)})`;
       const conciseStatus =
         conciseRank === 1
-          ? `✓ #1 (${conciseLatency}ms)`
-          : `✗ #${conciseRank} (${conciseLatency}ms)`;
-
-      if (verboseRank === 1) verboseHits++;
-      if (conciseRank === 1) conciseHits++;
-      verboseTimes.push(verboseLatency);
-      conciseTimes.push(conciseLatency);
+          ? `✓ #1 (${conciseLatency}ms, ${formatSpread(conciseSpread)})`
+          : `✗ #${conciseRank} (${conciseLatency}ms, ${formatSpread(conciseSpread)})`;
 
       console.log(
         `| verbose: ${verboseStatus.padEnd(14)} | concise: ${conciseStatus}`,
       );
 
       if (verboseRank !== 1) {
-        console.log(`    verbose returned: [${formatMatches(verboseResult.matches)}]`);
+        console.log(
+          `    verbose returned: [${formatMatches(verboseResult.matches)}]`,
+        );
       }
       if (conciseRank !== 1) {
-        console.log(`    concise returned: [${formatMatches(conciseResult.matches)}]`);
+        console.log(
+          `    concise returned: [${formatMatches(conciseResult.matches)}]`,
+        );
       }
     } catch (error) {
       console.log(
@@ -207,23 +312,24 @@ async function runTests() {
     fs.writeFileSync(testFilePath, JSON.stringify(data, null, 2));
   }
 
-  // summary
-  const total = testCases.length;
-  const avgVerbose =
-    verboseTimes.length > 0
-      ? Math.round(verboseTimes.reduce((a, b) => a + b, 0) / verboseTimes.length)
-      : 0;
-  const avgConcise =
-    conciseTimes.length > 0
-      ? Math.round(conciseTimes.reduce((a, b) => a + b, 0) / conciseTimes.length)
-      : 0;
+  // calculate and store summary
+  const summary = calculateRunSummary(testCases, runName);
+  if (!data.summary) {
+    data.summary = {};
+  }
+  data.summary[runName] = summary;
+  fs.writeFileSync(testFilePath, JSON.stringify(data, null, 2));
 
+  // print summary
   console.log('\n--- Summary ---');
   console.log(
-    `Verbose: Top-1: ${verboseHits}/${total} (${((verboseHits / total) * 100).toFixed(1)}%) | avg latency: ${avgVerbose}ms`,
+    `Run: ${runName} | ${summary.totalCases} cases | ${summary.timestamp}`,
   );
   console.log(
-    `Concise: Top-1: ${conciseHits}/${total} (${((conciseHits / total) * 100).toFixed(1)}%) | avg latency: ${avgConcise}ms`,
+    `Verbose: Top-1: ${summary.verbose.top1Accuracy}% | latency: ${summary.verbose.medianLatency}ms | confidence: ${summary.verbose.medianConfidence} | spread: ${summary.verbose.medianConfidenceSpread}`,
+  );
+  console.log(
+    `Concise: Top-1: ${summary.concise.top1Accuracy}% | latency: ${summary.concise.medianLatency}ms | confidence: ${summary.concise.medianConfidence} | spread: ${summary.concise.medianConfidenceSpread}`,
   );
   console.log(`\nResults saved to ${testFilePath}`);
 }
