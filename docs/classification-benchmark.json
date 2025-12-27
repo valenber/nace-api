@@ -12,11 +12,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1892
+            "latency": 739,
+            "confidence": 0.486,
+            "confidenceSpread": 0.037
           },
           "concise": {
             "rank": 1,
-            "latency": 1103
+            "latency": 566,
+            "confidence": 0.604,
+            "confidenceSpread": 0.04
           }
         }
       }
@@ -31,11 +35,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1944
+            "latency": 402,
+            "confidence": 0.473,
+            "confidenceSpread": 0.081
           },
           "concise": {
             "rank": 1,
-            "latency": 2357
+            "latency": 306,
+            "confidence": 0.495,
+            "confidenceSpread": 0.066
           }
         }
       }
@@ -50,11 +58,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 954
+            "latency": 408,
+            "confidence": 0.541,
+            "confidenceSpread": 0.117
           },
           "concise": {
             "rank": 1,
-            "latency": 1470
+            "latency": 306,
+            "confidence": 0.567,
+            "confidenceSpread": 0.111
           }
         }
       }
@@ -69,11 +81,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1045
+            "latency": 714,
+            "confidence": 0.55,
+            "confidenceSpread": 0.105
           },
           "concise": {
             "rank": 1,
-            "latency": 1878
+            "latency": 409,
+            "confidence": 0.601,
+            "confidenceSpread": 0.15
           }
         }
       }
@@ -88,11 +104,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 994
+            "latency": 317,
+            "confidence": 0.442,
+            "confidenceSpread": 0.042
           },
           "concise": {
             "rank": 1,
-            "latency": 1127
+            "latency": 398,
+            "confidence": 0.467,
+            "confidenceSpread": 0.089
           }
         }
       }
@@ -107,11 +127,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1990
+            "latency": 353,
+            "confidence": 0.519,
+            "confidenceSpread": 0.046
           },
           "concise": {
             "rank": 1,
-            "latency": 1173
+            "latency": 358,
+            "confidence": 0.668,
+            "confidenceSpread": 0.099
           }
         }
       }
@@ -126,11 +150,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1027
+            "latency": 326,
+            "confidence": 0.502,
+            "confidenceSpread": 0.092
           },
           "concise": {
             "rank": 1,
-            "latency": 1637
+            "latency": 391,
+            "confidence": 0.679,
+            "confidenceSpread": 0.076
           }
         }
       }
@@ -145,11 +173,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 960
+            "latency": 357,
+            "confidence": 0.408,
+            "confidenceSpread": 0.036
           },
           "concise": {
             "rank": 1,
-            "latency": 1494
+            "latency": 360,
+            "confidence": 0.457,
+            "confidenceSpread": 0.036
           }
         }
       }
@@ -164,11 +196,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 961
+            "latency": 341,
+            "confidence": 0.476,
+            "confidenceSpread": 0.034
           },
           "concise": {
             "rank": 1,
-            "latency": 1605
+            "latency": 356,
+            "confidence": 0.579,
+            "confidenceSpread": 0.12
           }
         }
       }
@@ -183,11 +219,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1237
+            "latency": 421,
+            "confidence": 0.554,
+            "confidenceSpread": 0.144
           },
           "concise": {
             "rank": 1,
-            "latency": 1005
+            "latency": 309,
+            "confidence": 0.661,
+            "confidenceSpread": 0.21
           }
         }
       }
@@ -202,11 +242,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1028
+            "latency": 406,
+            "confidence": 0.543,
+            "confidenceSpread": 0.024
           },
           "concise": {
             "rank": 1,
-            "latency": 1732
+            "latency": 513,
+            "confidence": 0.739,
+            "confidenceSpread": 0.057
           }
         }
       }
@@ -221,11 +265,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1033
+            "latency": 407,
+            "confidence": 0.345,
+            "confidenceSpread": 0.044
           },
           "concise": {
             "rank": 1,
-            "latency": 1017
+            "latency": 306,
+            "confidence": 0.385,
+            "confidenceSpread": 0.033
           }
         }
       }
@@ -240,11 +288,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1078
+            "latency": 410,
+            "confidence": 0.449,
+            "confidenceSpread": 0.072
           },
           "concise": {
             "rank": 1,
-            "latency": 1021
+            "latency": 304,
+            "confidence": 0.486,
+            "confidenceSpread": 0.054
           }
         }
       }
@@ -259,11 +311,15 @@
         "baseline": {
           "verbose": {
             "rank": 5,
-            "latency": 1015
+            "latency": 407,
+            "confidence": 0.294,
+            "confidenceSpread": 0.063
           },
           "concise": {
             "rank": 5,
-            "latency": 1001
+            "latency": 409,
+            "confidence": 0.319,
+            "confidenceSpread": 0.038
           }
         }
       }
@@ -278,11 +334,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1034
+            "latency": 405,
+            "confidence": 0.61,
+            "confidenceSpread": 0.135
           },
           "concise": {
             "rank": 1,
-            "latency": 1022
+            "latency": 308,
+            "confidence": 0.672,
+            "confidenceSpread": 0.144
           }
         }
       }
@@ -297,11 +357,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1071
+            "latency": 408,
+            "confidence": 0.461,
+            "confidenceSpread": 0.01
           },
           "concise": {
             "rank": 2,
-            "latency": 1031
+            "latency": 263,
+            "confidence": 0.537,
+            "confidenceSpread": 0
           }
         }
       }
@@ -316,11 +380,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1039
+            "latency": 348,
+            "confidence": 0.469,
+            "confidenceSpread": 0.033
           },
           "concise": {
             "rank": 1,
-            "latency": 1054
+            "latency": 307,
+            "confidence": 0.641,
+            "confidenceSpread": 0.143
           }
         }
       }
@@ -335,11 +403,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1224
+            "latency": 352,
+            "confidence": 0.545,
+            "confidenceSpread": 0.13
           },
           "concise": {
             "rank": 1,
-            "latency": 988
+            "latency": 341,
+            "confidence": 0.55,
+            "confidenceSpread": 0.042
           }
         }
       }
@@ -354,11 +426,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1129
+            "latency": 428,
+            "confidence": 0.278,
+            "confidenceSpread": 0.001
           },
           "concise": {
             "rank": 3,
-            "latency": 862
+            "latency": 410,
+            "confidence": 0.326,
+            "confidenceSpread": 0.008
           }
         }
       }
@@ -373,11 +449,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1082
+            "latency": 273,
+            "confidence": 0.426,
+            "confidenceSpread": 0.006
           },
           "concise": {
             "rank": 1,
-            "latency": 950
+            "latency": 340,
+            "confidence": 0.534,
+            "confidenceSpread": 0.001
           }
         }
       }
@@ -392,11 +472,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1198
+            "latency": 282,
+            "confidence": 0.533,
+            "confidenceSpread": 0.07
           },
           "concise": {
             "rank": 1,
-            "latency": 1221
+            "latency": 432,
+            "confidence": 0.628,
+            "confidenceSpread": 0.11
           }
         }
       }
@@ -411,11 +495,15 @@
         "baseline": {
           "verbose": {
             "rank": 2,
-            "latency": 1029
+            "latency": 406,
+            "confidence": 0.376,
+            "confidenceSpread": 0.033
           },
           "concise": {
             "rank": 2,
-            "latency": 1119
+            "latency": 360,
+            "confidence": 0.43,
+            "confidenceSpread": 0.051
           }
         }
       }
@@ -430,11 +518,15 @@
         "baseline": {
           "verbose": {
             "rank": 2,
-            "latency": 1135
+            "latency": 457,
+            "confidence": 0.434,
+            "confidenceSpread": 0.14
           },
           "concise": {
             "rank": 2,
-            "latency": 1008
+            "latency": 409,
+            "confidence": 0.512,
+            "confidenceSpread": 0.124
           }
         }
       }
@@ -449,11 +541,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1211
+            "latency": 407,
+            "confidence": 0.413,
+            "confidenceSpread": 0.042
           },
           "concise": {
             "rank": 1,
-            "latency": 1040
+            "latency": 409,
+            "confidence": 0.426,
+            "confidenceSpread": 0.023
           }
         }
       }
@@ -468,11 +564,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1031
+            "latency": 408,
+            "confidence": 0.504,
+            "confidenceSpread": 0.033
           },
           "concise": {
             "rank": 1,
-            "latency": 997
+            "latency": 552,
+            "confidence": 0.57,
+            "confidenceSpread": 0.062
           }
         }
       }
@@ -487,11 +587,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1049
+            "latency": 400,
+            "confidence": 0.492,
+            "confidenceSpread": 0.011
           },
           "concise": {
             "rank": 1,
-            "latency": 1123
+            "latency": 300,
+            "confidence": 0.573,
+            "confidenceSpread": 0.026
           }
         }
       }
@@ -506,11 +610,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 956
+            "latency": 382,
+            "confidence": 0.504,
+            "confidenceSpread": 0.18
           },
           "concise": {
             "rank": 1,
-            "latency": 1088
+            "latency": 329,
+            "confidence": 0.531,
+            "confidenceSpread": 0.152
           }
         }
       }
@@ -525,11 +633,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1026
+            "latency": 282,
+            "confidence": 0.491,
+            "confidenceSpread": 0.078
           },
           "concise": {
             "rank": 1,
-            "latency": 948
+            "latency": 308,
+            "confidence": 0.687,
+            "confidenceSpread": 0.16
           }
         }
       }
@@ -544,11 +656,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 996
+            "latency": 304,
+            "confidence": 0.527,
+            "confidenceSpread": 0.165
           },
           "concise": {
             "rank": 1,
-            "latency": 1017
+            "latency": 311,
+            "confidence": 0.614,
+            "confidenceSpread": 0.217
           }
         }
       }
@@ -563,11 +679,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1093
+            "latency": 443,
+            "confidence": 0.459,
+            "confidenceSpread": 0.091
           },
           "concise": {
             "rank": 1,
-            "latency": 1057
+            "latency": 370,
+            "confidence": 0.542,
+            "confidenceSpread": 0.081
           }
         }
       }
@@ -582,11 +702,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1031
+            "latency": 305,
+            "confidence": 0.529,
+            "confidenceSpread": 0.113
           },
           "concise": {
             "rank": 1,
-            "latency": 1013
+            "latency": 316,
+            "confidence": 0.558,
+            "confidenceSpread": 0.137
           }
         }
       }
@@ -601,11 +725,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1029
+            "latency": 399,
+            "confidence": 0.471,
+            "confidenceSpread": 0.088
           },
           "concise": {
             "rank": 1,
-            "latency": 949
+            "latency": 410,
+            "confidence": 0.637,
+            "confidenceSpread": 0.089
           }
         }
       }
@@ -620,11 +748,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 928
+            "latency": 304,
+            "confidence": 0.496,
+            "confidenceSpread": 0.068
           },
           "concise": {
             "rank": 3,
-            "latency": 1016
+            "latency": 305,
+            "confidence": 0.422,
+            "confidenceSpread": 0.087
           }
         }
       }
@@ -639,11 +771,15 @@
         "baseline": {
           "verbose": {
             "rank": 2,
-            "latency": 1101
+            "latency": 306,
+            "confidence": 0.472,
+            "confidenceSpread": 0.082
           },
           "concise": {
             "rank": 2,
-            "latency": 1011
+            "latency": 512,
+            "confidence": 0.532,
+            "confidenceSpread": 0.111
           }
         }
       }
@@ -658,11 +794,15 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1064
+            "latency": 407,
+            "confidence": 0.47,
+            "confidenceSpread": 0.148
           },
           "concise": {
             "rank": 1,
-            "latency": 984
+            "latency": 307,
+            "confidence": 0.566,
+            "confidenceSpread": 0.142
           }
         }
       }
@@ -677,14 +817,36 @@
         "baseline": {
           "verbose": {
             "rank": 1,
-            "latency": 1012
+            "latency": 407,
+            "confidence": 0.61,
+            "confidenceSpread": 0.201
           },
           "concise": {
             "rank": 1,
-            "latency": 1031
+            "latency": 307,
+            "confidence": 0.544,
+            "confidenceSpread": 0.127
           }
         }
       }
     }
-  ]
+  ],
+  "summary": {
+    "baseline": {
+      "timestamp": "2025-12-27T09:08:39.701Z",
+      "totalCases": 36,
+      "verbose": {
+        "top1Accuracy": 88.89,
+        "medianLatency": 404,
+        "medianConfidence": 0.481,
+        "medianConfidenceSpread": 0.071
+      },
+      "concise": {
+        "top1Accuracy": 80.56,
+        "medianLatency": 349,
+        "medianConfidence": 0.554,
+        "medianConfidenceSpread": 0.088
+      }
+    }
+  }
 }

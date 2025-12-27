@@ -30,10 +30,10 @@ const schema = z
 
     // throttling
     THROTTLE_TTL: z.coerce.number().int().positive().default(60000),
-    THROTTLE_LIMIT: z.coerce.number().int().positive().default(100),
+    THROTTLE_LIMIT: z.coerce.number().int().positive().default(200),
     THROTTLE_LOGIN_LIMIT: z.coerce.number().int().positive().default(5),
     THROTTLE_REFRESH_LIMIT: z.coerce.number().int().positive().default(10),
-    API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(60),
+    API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(200),
 
     // email
     EMAIL_TRANSPORT: z.enum(['resend', 'console']).default('console'),
