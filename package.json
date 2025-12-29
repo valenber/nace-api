@@ -81,7 +81,7 @@
     "stylelint": "^16.26.1",
     "stylelint-config-standard": "^39.0.1",
     "supertest": "^7.0.0",
-    "testcontainers": "^11.10.0",
+    "testcontainers": "^11.11.0",
     "ts-jest": "^29.4.6",
     "ts-loader": "^9.5.2",
     "ts-node": "^10.9.2",
