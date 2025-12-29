@@ -8,6 +8,11 @@ header {
   gap: 0.25rem 1rem;
 }
 
+header a.header-3 {
+  text-decoration: none;
+  color: var(--color-heading);
+}
+
 header .user-email {
   order: 1;
   flex-basis: 100%;
@@ -96,7 +101,7 @@ section[role='tabpanel'].hidden {
 form {
   width: calc(100% - 1.5rem);
   max-width: 480px;
-  margin: 0 auto;
+  margin: auto;
 }
 
 form .form-actions {
