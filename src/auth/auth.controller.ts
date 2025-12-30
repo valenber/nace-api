@@ -192,7 +192,7 @@ export class AuthController {
       ttl: config.throttle.ttl,
     },
   })
-  refresh(
+  async refresh(
     @Req() req: ExpressRequest,
     @Res({ passthrough: true }) res: ExpressResponse,
   ) {
@@ -208,6 +208,29 @@ export class AuthController {
     }
 
     const payload = this.authService.validateRefreshToken(refreshToken);
+
+    // Verify user still exists and is active
+    const user = await this.userService.findById(payload.sub);
+
+    if (!user) {
+      logAuth.warn({
+        event: 'token_refresh_failed',
+        userId: payload.sub,
+        ip: req.ip,
+        context: { reason: 'user_not_found' },
+      });
+      throw new UnauthorizedException('Invalid refresh token');
+    }
+
+    if (!user.isActive) {
+      logAuth.warn({
+        event: 'token_refresh_failed',
+        userId: payload.sub,
+        ip: req.ip,
+        context: { reason: 'account_inactive' },
+      });
+      throw new UnauthorizedException('Account is inactive');
+    }
 
     const tokens = this.authService.login({
       id: payload.sub,

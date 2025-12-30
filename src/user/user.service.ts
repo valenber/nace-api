@@ -23,6 +23,16 @@ export class UserService {
     return result[0];
   }
 
+  async findById(userId: string): Promise<User | undefined> {
+    const result = await this.db
+      .select()
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    return result[0];
+  }
+
   async updateLastLoginAt(userId: string): Promise<void> {
     await this.db
       .update(users)

@@ -13,6 +13,7 @@ import { startRedisContainer } from './setup/redis-container';
 import { TEST_USER, INACTIVE_TEST_USER } from './fixtures/test-users';
 import { AuthService } from './../src/auth/auth.service';
 import { JwtService } from '@nestjs/jwt';
+import { UserService } from './../src/user/user.service';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
 
@@ -171,6 +172,76 @@ describe('AuthController (e2e)', () => {
         .post('/auth/refresh')
         .set('Cookie', `${REFRESH_TOKEN}=invalid_token`)
         .expect(401);
+    });
+
+    it('should return 401 when user account is inactive', async () => {
+      // Get the AuthService and UserService from the app
+      const authService = app.get(AuthService);
+      const userService = app.get(UserService);
+
+      // Find the inactive user from the database
+      const inactiveUser = await userService.findOne(INACTIVE_TEST_USER.email);
+
+      if (!inactiveUser) {
+        throw new Error('Inactive test user not found in database');
+      }
+
+      // Create a valid refresh token for the inactive user
+      const inactiveUserToken = authService.generateRefreshToken({
+        email: inactiveUser.email,
+        sub: inactiveUser.id,
+      });
+
+      // Try to refresh with the inactive user's token
+      return request(app.getHttpServer())
+        .post('/auth/refresh')
+        .set('Cookie', `${REFRESH_TOKEN}=${inactiveUserToken}`)
+        .expect(401)
+        .expect((res) => {
+          const body: unknown = res.body;
+          if (
+            typeof body === 'object' &&
+            body !== null &&
+            'message' in body &&
+            typeof (body as { message: unknown }).message === 'string'
+          ) {
+            expect((body as { message: string }).message).toBe(
+              'Account is inactive',
+            );
+          } else {
+            throw new Error('Unexpected response body structure');
+          }
+        });
+    });
+
+    it('should return 401 when user does not exist', async () => {
+      // Create a valid token for a non-existent user
+      const authService = app.get(AuthService);
+      const nonExistentUserToken = authService.generateRefreshToken({
+        email: 'nonexistent@example.com',
+        sub: '00000000-0000-0000-0000-000000000000', // Non-existent UUID
+      });
+
+      // Try to refresh with the non-existent user's token
+      return request(app.getHttpServer())
+        .post('/auth/refresh')
+        .set('Cookie', `${REFRESH_TOKEN}=${nonExistentUserToken}`)
+        .expect(401)
+        .expect((res) => {
+          const body: unknown = res.body;
+          if (
+            typeof body === 'object' &&
+            body !== null &&
+            'message' in body &&
+            typeof (body as { message: unknown }).message === 'string'
+          ) {
+            expect((body as { message: string }).message).toBe(
+              'Invalid refresh token',
+            );
+          } else {
+            throw new Error('Unexpected response body structure');
+          }
+        });
     });
   });
 
