@@ -153,3 +153,161 @@ footer {
     margin-top: 1.5rem;
   }
 }
+
+/* ACCURACY CLAIM */
+.accuracy-claim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--color-text);
+  margin: 1.5rem 0;
+}
+
+.accuracy-claim a {
+  font-size: 0.875rem;
+  text-decoration-thickness: 1px;
+}
+
+@media (width >= 600px) {
+  .accuracy-claim {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 2rem;
+    margin: 0 0 2rem;
+  }
+
+  .accuracy-claim span::after {
+    content: ' ·';
+  }
+
+  .accuracy-claim a {
+    font-size: inherit;
+  }
+}
+
+/* ACCURACY PAGE */
+.metrics-section {
+  margin-bottom: 2.5rem;
+}
+
+.metrics-section h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.metrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.metrics-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-bg-focus);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--color-border);
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.metric-label {
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.content-section {
+  margin-bottom: 2.5rem;
+}
+
+.content-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.content-section p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tips-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+
+.tips-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.example-box {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--color-bg-focus);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--color-border);
+}
+
+.example-box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.example-label {
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+
+.example-bad {
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.example-good {
+  color: var(--color-text);
+}
+
+@media (width >= 600px) {
+  .metrics-list {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .metrics-list li {
+    flex: 1;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+  }
+
+  .metric-value {
+    font-size: 2.5rem;
+  }
+
+  .content-section h2 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Accuracy Metrics - NACE Code Classifier</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="css/shared.css" rel="stylesheet" />
+    <link href="css/layout.css" rel="stylesheet" />
+    <link href="css/index.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main>
+      <div class="landing-container">
+        <section class="hero-section">
+          <h1>How Accurate Is Our Classification?</h1>
+          <p class="subtitle">
+            We tested our system on 128 AI-generated business descriptions to
+            measure how well it finds the right NACE codes.
+          </p>
+        </section>
+
+        <section class="metrics-section">
+          <h2>Key Results</h2>
+          <ul class="metrics-list">
+            <li>
+              <span class="metric-value">97%</span>
+              <span class="metric-label"
+                >of the time, the correct code appears in our top 5
+                suggestions</span
+              >
+            </li>
+            <li>
+              <span class="metric-value">82%</span>
+              <span class="metric-label"
+                >of the time, our first suggestion is exactly right</span
+              >
+            </li>
+            <li>
+              <span class="metric-value">90%</span>
+              <span class="metric-label"
+                >first suggestion accuracy for specific industry codes
+                (excluding catch-all categories)</span
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section class="content-section">
+          <h2>How It Works</h2>
+          <p class="body">
+            When you describe your business, we compare your text against the
+            615 official NACE classes descriptions. Our AI finds the classes
+            that are most similar to what you wrote and ranks them by relevance.
+          </p>
+          <p class="body">
+            We show you the top 5 matches with confidence scores, so you can
+            pick the one that fits best.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <h2>Tips for Better Results</h2>
+          <ul class="tips-list">
+            <li>
+              <strong>Write more, not less.</strong> Longer descriptions (3-4
+              sentences) perform better than short ones. Our tests show 82%
+              accuracy for detailed descriptions vs 77% for brief ones.
+            </li>
+            <li>
+              <strong>Be specific about your main activity.</strong> Instead of
+              "we make things," say "we manufacture wooden furniture for
+              offices."
+            </li>
+            <li>
+              <strong>Include what you produce or who you serve.</strong>
+              Mention your products, services, or target customers.
+            </li>
+            <li>
+              <strong>Use industry terms.</strong> Words like "wholesale,"
+              "retail," "manufacturing," or "consulting" help narrow down the
+              right category.
+            </li>
+            <li>
+              <strong>Describe your primary business.</strong> If you do
+              multiple things, focus on your main revenue source.
+            </li>
+          </ul>
+
+          <div class="example-box">
+            <h3>Example</h3>
+            <p class="example-bad">
+              <span class="example-label">Less effective:</span> "We help
+              businesses"
+            </p>
+            <p class="example-good">
+              <span class="example-label">Better:</span> "We provide IT
+              consulting services, helping companies set up and manage their
+              computer networks and servers"
+            </p>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2>Limitations</h2>
+          <ul class="tips-list">
+            <li>
+              <strong>Catch-all categories are harder.</strong> NACE has "other"
+              and "n.e.c." (not elsewhere classified) codes for unusual
+              activities. These are less precise by design.
+            </li>
+            <li>
+              <strong>Similar activities may overlap.</strong> Some businesses
+              fit multiple codes. Review the top 5 suggestions to find the best
+              match.
+            </li>
+            <li>
+              <strong>Always verify for official use.</strong> This tool
+              provides suggestions. For tax, legal, or regulatory filings,
+              confirm the code with the relevant authority.
+            </li>
+          </ul>
+        </section>
+
+        <section class="content-section">
+          <h2>Testing Methodology</h2>
+          <p class="body">
+            We AI-generated descriptions for 128 business activities covered by
+            NACE codes, spanning 87 different divisions. The test descriptions
+            were generated in English. For each activity, we created two
+            versions: a verbose description (3-4 sentences) and a concise one
+            (5-10 words). We then measured how often the correct code appeared
+            in the results and at what position.
+          </p>
+        </section>
+
+        <section class="cta-section">
+          <a href="/" class="btn btn-secondary">Back to Home</a>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p class="body-sm">
+        © 2025 Valentin Berlin ·
+        <a href="mailto:valentin.berlin@protonmail.com">Contact</a>
+      </p>
+    </footer>
+  </body>
+</html>
