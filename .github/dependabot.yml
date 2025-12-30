@@ -5,29 +5,29 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "09:00"
-    open-pull-requests-limit: 5
+      time: '09:00'
+    open-pull-requests-limit: 10
     labels:
       - dependencies
       - npm
     commit-message:
-      prefix: "chore"
-      prefix-development: "chore"
+      prefix: 'chore'
+      prefix-development: 'chore'
     groups:
       nestjs:
         patterns:
-          - "@nestjs/*"
+          - '@nestjs/*'
       drizzle:
         patterns:
-          - "drizzle-*"
-          - "@knaadh/nestjs-drizzle-postgres"
+          - 'drizzle-*'
+          - '@knaadh/nestjs-drizzle-postgres'
       passport:
         patterns:
-          - "passport"
-          - "passport-*"
+          - 'passport'
+          - 'passport-*'
       types:
         patterns:
-          - "@types/*"
+          - '@types/*'
         update-types:
           - patch
           - minor
@@ -37,10 +37,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "09:00"
-    open-pull-requests-limit: 3
+      time: '09:00'
+    open-pull-requests-limit: 5
     labels:
       - dependencies
       - github-actions
     commit-message:
-      prefix: "chore"
+      prefix: 'chore'
