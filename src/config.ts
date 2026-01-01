@@ -43,6 +43,9 @@ const schema = z
     APP_URL: z.string().url().optional(),
 
     OPENAI_API_KEY: z.string().min(1),
+
+    // embedding
+    EMBEDDING_MODEL: z.string().default('text-embedding-3-small'),
   })
   .refine((data) => data.NODE_ENV !== 'production' || !!data.REDIS_URL, {
     message: 'REDIS_URL is required in production',
@@ -96,5 +99,8 @@ export const config = {
   },
   openai: {
     apiKey: env.OPENAI_API_KEY,
+  },
+  embedding: {
+    model: env.EMBEDDING_MODEL,
   },
 } as const;
