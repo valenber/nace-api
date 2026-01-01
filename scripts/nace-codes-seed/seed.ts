@@ -2,7 +2,6 @@ import { readFileSync } from 'fs';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import { sql, eq } from 'drizzle-orm';
-import OpenAI from 'openai';
 import {
   flattenNaceData,
   type NaceData,
@@ -12,9 +11,8 @@ import {
   naceCodes,
   type NewNaceCode,
 } from '../../src/database/schema/nace-codes.schema';
-
-const EMBEDDING_MODEL = 'text-embedding-3-small';
-const EMBEDDING_DIMENSIONS = 1536;
+import { config } from '../../src/config';
+import { createEmbeddingProvider } from '../../src/embedding/embedding.factory';
 
 function getEmbeddingText(code: FlattenedCode): string {
   const label = code.labels.en || Object.values(code.labels)[0] || '';
@@ -24,43 +22,15 @@ function getEmbeddingText(code: FlattenedCode): string {
   return label;
 }
 
-async function generateEmbedding(
-  openai: OpenAI,
-  text: string,
-): Promise<number[]> {
-  const response = await openai.embeddings.create({
-    model: EMBEDDING_MODEL,
-    input: text,
-  });
-
-  if (!response.data?.[0]?.embedding) {
-    throw new Error('OpenAI returned no embedding data');
-  }
-
-  const embedding = response.data[0].embedding;
-  if (embedding.length !== EMBEDDING_DIMENSIONS) {
-    throw new Error(
-      `Expected ${EMBEDDING_DIMENSIONS} dimensions, got ${embedding.length}`,
-    );
-  }
-
-  return embedding;
-}
-
 async function main() {
-  const databaseUrl = process.env.DATABASE_URL;
-  if (!databaseUrl) {
-    throw new Error('DATABASE_URL environment variable is required');
-  }
-
-  const openaiKey = process.env.OPENAI_API_KEY;
-  if (!openaiKey) {
-    throw new Error('OPENAI_API_KEY environment variable is required');
-  }
-
   const jsonPath = 'docs/NACE-codes.v2.json';
   const overwrite = process.argv.includes('--overwrite');
   const benchmarkOnly = process.argv.includes('--benchmark-only');
+
+  const embeddingProvider = createEmbeddingProvider(config.embedding.model);
+  console.log(
+    `Using embedding model: ${embeddingProvider.model} (${embeddingProvider.dimensions} dimensions)`,
+  );
 
   console.log(`Reading NACE data from ${jsonPath}...`);
   const rawData = readFileSync(jsonPath, 'utf-8');
@@ -87,9 +57,8 @@ async function main() {
     `Found ${allCodes.length} total codes, using ${codes.length} classes only`,
   );
 
-  const client = postgres(databaseUrl);
+  const client = postgres(config.database.url);
   const db = drizzle(client);
-  const openai = new OpenAI({ apiKey: openaiKey });
 
   console.log('\nChecking existing records...');
   const existingRecords = await db
@@ -109,7 +78,7 @@ async function main() {
     if (existingCodes.has(code.code)) {
       if (overwrite) {
         const text = getEmbeddingText(code);
-        const embedding = await generateEmbedding(openai, text);
+        const embedding = await embeddingProvider.generate(text);
         await db
           .update(naceCodes)
           .set({ embedding })
@@ -126,7 +95,7 @@ async function main() {
     }
 
     const text = getEmbeddingText(code);
-    const embedding = await generateEmbedding(openai, text);
+    const embedding = await embeddingProvider.generate(text);
 
     const record: NewNaceCode = {
       code: code.code,
