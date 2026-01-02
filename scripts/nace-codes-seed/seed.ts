@@ -15,6 +15,25 @@ import {
 import { config } from '../../src/config';
 import { createEmbeddingProvider } from '../../src/embedding/embedding.factory';
 
+async function runWithConcurrency<T, R>(
+  items: T[],
+  fn: (item: T) => Promise<R>,
+  concurrency: number,
+): Promise<R[]> {
+  const results: R[] = [];
+  let index = 0;
+
+  async function worker(): Promise<void> {
+    while (index < items.length) {
+      const currentIndex = index++;
+      results[currentIndex] = await fn(items[currentIndex]);
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return results;
+}
+
 async function main() {
   const jsonPath = 'docs/NACE-codes.v2.json';
   const overwrite = process.argv.includes('--overwrite');
@@ -63,14 +82,20 @@ async function main() {
   const existingCodes = new Set(existingRecords.map((r) => r.code));
   console.log(`Found ${existingCodes.size} existing records in database`);
 
-  console.log('\nInserting codes with embeddings...');
+  const CONCURRENCY = 8;
+  console.log(
+    `\nProcessing codes with embeddings (concurrency: ${CONCURRENCY})...`,
+  );
+
   let inserted = 0;
   let updated = 0;
   let skipped = 0;
+  let completed = 0;
+  const errors: Array<{ code: string; error: string }> = [];
 
-  for (let i = 0; i < codes.length; i++) {
-    const code = codes[i];
-
+  async function processCode(
+    code: FlattenedCode,
+  ): Promise<'inserted' | 'updated' | 'skipped'> {
     if (existingCodes.has(code.code)) {
       if (overwrite) {
         const text = getEmbeddingText(code);
@@ -79,15 +104,9 @@ async function main() {
           .update(naceCodes)
           .set({ [embeddingColumn]: embedding })
           .where(eq(naceCodes.code, code.code));
-        updated++;
-        console.log(`[${i + 1}/${codes.length}] Updated ${code.code}`);
-      } else {
-        skipped++;
-        console.log(
-          `[${i + 1}/${codes.length}] Skipped ${code.code} (already exists)`,
-        );
+        return 'updated';
       }
-      continue;
+      return 'skipped';
     }
 
     const text = getEmbeddingText(code);
@@ -101,14 +120,39 @@ async function main() {
     };
 
     await db.insert(naceCodes).values(record);
-    inserted++;
-    console.log(
-      `[${i + 1}/${codes.length}] Inserted ${code.code} (${code.level})`,
-    );
+    return 'inserted';
+  }
+
+  await runWithConcurrency(
+    codes,
+    async (code) => {
+      try {
+        const result = await processCode(code);
+        if (result === 'inserted') inserted++;
+        else if (result === 'updated') updated++;
+        else skipped++;
+      } catch (error) {
+        errors.push({
+          code: code.code,
+          error: error instanceof Error ? error.message : 'Unknown error',
+        });
+      }
+      completed++;
+      process.stdout.write(`\rProgress: ${completed}/${codes.length}`);
+    },
+    CONCURRENCY,
+  );
+
+  console.log('\n');
+
+  if (errors.length > 0) {
+    console.log('Errors:');
+    errors.forEach((e) => console.log(`  ${e.code}: ${e.error}`));
+    console.log('');
   }
 
   console.log(
-    `\nSummary: ${inserted} inserted, ${updated} updated, ${skipped} skipped`,
+    `Summary: ${inserted} inserted, ${updated} updated, ${skipped} skipped`,
   );
 
   console.log('\nCreating HNSW index...');
