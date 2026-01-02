@@ -36,6 +36,13 @@
       "when": 1766871572675,
       "tag": "0004_curvy_lorna_dane",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1767384679157,
+      "tag": "0005_chief_power_man",
+      "breakpoints": true
     }
   ]
 }

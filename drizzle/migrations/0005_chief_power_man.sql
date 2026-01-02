@@ -1,0 +1,1 @@
+ALTER TABLE "nace_codes" ADD COLUMN "embedding_1024" vector(1024);

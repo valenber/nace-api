@@ -11,6 +11,7 @@ export const naceCodes = pgTable('nace_codes', {
   level: varchar('level', { length: 20 }).notNull(),
   labels: jsonb('labels').notNull().$type<Record<string, string>>(),
   embedding: vector('embedding', { dimensions: 1536 }),
+  embedding1024: vector('embedding_1024', { dimensions: 1024 }),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

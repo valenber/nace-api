@@ -46,6 +46,7 @@ const schema = z
 
     // embedding
     EMBEDDING_MODEL: z.string().default('text-embedding-3-small'),
+    OLLAMA_URL: z.string().url().optional(),
   })
   .refine((data) => data.NODE_ENV !== 'production' || !!data.REDIS_URL, {
     message: 'REDIS_URL is required in production',
@@ -99,6 +100,9 @@ export const config = {
   },
   openai: {
     apiKey: env.OPENAI_API_KEY,
+  },
+  ollama: {
+    url: env.OLLAMA_URL,
   },
   embedding: {
     model: env.EMBEDDING_MODEL,

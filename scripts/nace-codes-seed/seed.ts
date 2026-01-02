@@ -21,9 +21,12 @@ async function main() {
   const benchmarkOnly = process.argv.includes('--benchmark-only');
 
   const embeddingProvider = createEmbeddingProvider(config.embedding.model);
+  const embeddingColumn =
+    embeddingProvider.dimensions === 1024 ? 'embedding1024' : 'embedding';
   console.log(
     `Using embedding model: ${embeddingProvider.model} (${embeddingProvider.dimensions} dimensions)`,
   );
+  console.log(`Target column: ${embeddingColumn}`);
 
   console.log(`Reading NACE data from ${jsonPath}...`);
   const rawData = readFileSync(jsonPath, 'utf-8');
@@ -74,7 +77,7 @@ async function main() {
         const embedding = await embeddingProvider.generate(text);
         await db
           .update(naceCodes)
-          .set({ embedding })
+          .set({ [embeddingColumn]: embedding })
           .where(eq(naceCodes.code, code.code));
         updated++;
         console.log(`[${i + 1}/${codes.length}] Updated ${code.code}`);
@@ -94,7 +97,7 @@ async function main() {
       code: code.code,
       level: code.level,
       labels: code.labels,
-      embedding,
+      [embeddingColumn]: embedding,
     };
 
     await db.insert(naceCodes).values(record);
@@ -109,10 +112,17 @@ async function main() {
   );
 
   console.log('\nCreating HNSW index...');
-  await db.execute(sql`
-    CREATE INDEX IF NOT EXISTS idx_nace_embedding_hnsw
-    ON nace_codes USING hnsw (embedding vector_cosine_ops)
-  `);
+  const indexName =
+    embeddingColumn === 'embedding1024'
+      ? 'idx_nace_embedding_1024_hnsw'
+      : 'idx_nace_embedding_hnsw';
+  const dbColumn = embeddingColumn === 'embedding1024' ? 'embedding_1024' : 'embedding';
+  await db.execute(
+    sql.raw(`
+    CREATE INDEX IF NOT EXISTS ${indexName}
+    ON nace_codes USING hnsw (${dbColumn} vector_cosine_ops)
+  `),
+  );
 
   console.log('Running ANALYZE...');
   await db.execute(sql`ANALYZE nace_codes`);

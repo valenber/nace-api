@@ -44,16 +44,22 @@ export class NaceService {
     }
 
     try {
+      const embeddingColumn =
+        this.embeddingProvider.dimensions === 1024
+          ? 'embedding_1024'
+          : 'embedding';
+      const vectorLiteral = `'[${embedding.join(',')}]'::vector`;
+
       const results = await this.db.execute(sql`
       SELECT
         code,
         level,
         labels,
-        1 - (embedding <=> ${sql.raw(`'[${embedding.join(',')}]'`)}::vector) AS similarity
+        1 - (${sql.raw(embeddingColumn)} <=> ${sql.raw(vectorLiteral)}) AS similarity
       FROM nace_codes
-      WHERE embedding IS NOT NULL
+      WHERE ${sql.raw(embeddingColumn)} IS NOT NULL
         AND level = 'class'
-      ORDER BY embedding <=> ${sql.raw(`'[${embedding.join(',')}]'`)}::vector
+      ORDER BY ${sql.raw(embeddingColumn)} <=> ${sql.raw(vectorLiteral)}
       LIMIT ${limit}
     `);
 
