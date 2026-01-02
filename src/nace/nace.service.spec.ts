@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NaceService } from './nace.service';
+import { EMBEDDING_PROVIDER } from '../embedding/embedding.interface';
 
 describe('NaceService', () => {
   let service: NaceService;
@@ -12,10 +13,10 @@ describe('NaceService', () => {
     limit: jest.fn(),
   };
 
-  const mockOpenAI = {
-    embeddings: {
-      create: jest.fn(),
-    },
+  const mockEmbeddingProvider = {
+    model: 'text-embedding-3-small',
+    dimensions: 1536,
+    generate: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -26,15 +27,14 @@ describe('NaceService', () => {
           provide: 'DB',
           useValue: mockDb,
         },
+        {
+          provide: EMBEDDING_PROVIDER,
+          useValue: mockEmbeddingProvider,
+        },
       ],
     }).compile();
 
     service = module.get<NaceService>(NaceService);
-
-    Object.defineProperty(service, 'openai', {
-      value: mockOpenAI,
-      writable: true,
-    });
 
     jest.clearAllMocks();
   });
@@ -47,20 +47,17 @@ describe('NaceService', () => {
     const testEmbedding = [0.1, 0.2, 0.3];
 
     beforeEach(() => {
-      mockOpenAI.embeddings.create.mockResolvedValue({
-        data: [{ embedding: testEmbedding }],
-      });
+      mockEmbeddingProvider.generate.mockResolvedValue(testEmbedding);
     });
 
-    it('should call OpenAI with correct model and input', async () => {
+    it('should call embedding provider with query text', async () => {
       mockDb.execute.mockResolvedValue([]);
 
       await service.searchSimilar('software development', 5);
 
-      expect(mockOpenAI.embeddings.create).toHaveBeenCalledWith({
-        model: 'text-embedding-3-small',
-        input: 'software development',
-      });
+      expect(mockEmbeddingProvider.generate).toHaveBeenCalledWith(
+        'software development',
+      );
     });
 
     it('should map database results to typed objects', async () => {
@@ -92,8 +89,8 @@ describe('NaceService', () => {
       expect(result).toEqual([]);
     });
 
-    it('should throw when OpenAI fails', async () => {
-      mockOpenAI.embeddings.create.mockRejectedValue(new Error('API error'));
+    it('should throw when embedding provider fails', async () => {
+      mockEmbeddingProvider.generate.mockRejectedValue(new Error('API error'));
 
       await expect(service.searchSimilar('test', 5)).rejects.toThrow(
         'Failed to generate text embedding',
