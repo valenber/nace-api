@@ -29,16 +29,34 @@ export type NaceData = Record<string, NaceSection>;
 
 export type NaceLevel = 'section' | 'division' | 'group' | 'class';
 
+export interface AncestryLabels {
+  section?: Record<string, string>;
+  division?: Record<string, string>;
+  group?: Record<string, string>;
+}
+
 export interface FlattenedCode {
   code: string;
   level: NaceLevel;
   parentCode: string | null;
   labels: Record<string, string>;
   descriptions: Record<string, string> | null;
+  ancestry?: AncestryLabels;
 }
 
-function nonEmptyOrNull(obj: Record<string, string>): Record<string, string> | null {
+function nonEmptyOrNull(
+  obj: Record<string, string>,
+): Record<string, string> | null {
   return Object.keys(obj).length > 0 ? obj : null;
+}
+
+export function getEmbeddingText(code: FlattenedCode): string {
+  const text = code.labels.en;
+
+  if (code.descriptions?.includes) {
+    return `${text}\n\nIncludes: ${code.descriptions.includes}`;
+  }
+  return text;
 }
 
 export function flattenNaceData(data: NaceData): FlattenedCode[] {
@@ -78,6 +96,11 @@ export function flattenNaceData(data: NaceData): FlattenedCode[] {
             parentCode: group.code,
             labels: naceClass.labels,
             descriptions: nonEmptyOrNull(naceClass.descriptions),
+            ancestry: {
+              section: section.labels,
+              division: division.labels,
+              group: group.labels,
+            },
           });
         }
       }

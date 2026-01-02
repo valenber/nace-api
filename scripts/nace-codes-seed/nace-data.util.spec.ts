@@ -1,4 +1,9 @@
-import { flattenNaceData, type NaceData } from './nace-data.util';
+import {
+  flattenNaceData,
+  getEmbeddingText,
+  type NaceData,
+  type FlattenedCode,
+} from './nace-data.util';
 
 const mockNaceData: NaceData = {
   A: {
@@ -106,5 +111,69 @@ describe('flattenNaceData', () => {
 
     expect(sectionB).toBeDefined();
     expect(sectionB?.level).toBe('section');
+  });
+
+  it('includes ancestry labels for class level codes', () => {
+    const result = flattenNaceData(mockNaceData);
+    const class0111 = result.find((c) => c.code === '01.11');
+
+    expect(class0111?.ancestry).toEqual({
+      section: { en: 'Agriculture', fr: 'Agriculture' },
+      division: { en: 'Crop production' },
+      group: { en: 'Growing cereals' },
+    });
+  });
+
+  it('does not include ancestry for non-class levels', () => {
+    const result = flattenNaceData(mockNaceData);
+    const section = result.find((c) => c.code === 'A');
+    const division = result.find((c) => c.code === '01');
+    const group = result.find((c) => c.code === '01.1');
+
+    expect(section?.ancestry).toBeUndefined();
+    expect(division?.ancestry).toBeUndefined();
+    expect(group?.ancestry).toBeUndefined();
+  });
+});
+
+describe('getEmbeddingText', () => {
+  const classWithAncestry: FlattenedCode = {
+    code: '47.21',
+    level: 'class',
+    parentCode: '47.2',
+    labels: { en: 'Retail sale of fruit and vegetables' },
+    descriptions: { includes: 'fresh and organic produce' },
+    ancestry: {
+      section: { en: 'Wholesale and retail trade' },
+      division: { en: 'Retail trade' },
+      group: { en: 'Retail sale of food' },
+    },
+  };
+
+  const classWithoutIncludes: FlattenedCode = {
+    code: '47.22',
+    level: 'class',
+    parentCode: '47.2',
+    labels: { en: 'Retail sale of meat' },
+    descriptions: null,
+    ancestry: {
+      section: { en: 'Wholesale and retail trade' },
+      division: { en: 'Retail trade' },
+      group: { en: 'Retail sale of food' },
+    },
+  };
+
+  it('builds text with label and includes', () => {
+    const result = getEmbeddingText(classWithAncestry);
+
+    expect(result).toBe(
+      'Retail sale of fruit and vegetables\n\nIncludes: fresh and organic produce',
+    );
+  });
+
+  it('builds text with label only when no includes', () => {
+    const result = getEmbeddingText(classWithoutIncludes);
+
+    expect(result).toBe('Retail sale of meat');
   });
 });

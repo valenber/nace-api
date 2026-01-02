@@ -4,6 +4,7 @@ import postgres from 'postgres';
 import { sql, eq } from 'drizzle-orm';
 import {
   flattenNaceData,
+  getEmbeddingText,
   type NaceData,
   type FlattenedCode,
 } from './nace-data.util';
@@ -13,14 +14,6 @@ import {
 } from '../../src/database/schema/nace-codes.schema';
 import { config } from '../../src/config';
 import { createEmbeddingProvider } from '../../src/embedding/embedding.factory';
-
-function getEmbeddingText(code: FlattenedCode): string {
-  const label = code.labels.en || Object.values(code.labels)[0] || '';
-  if (code.descriptions?.includes) {
-    return `${label}\n\nIncludes: ${code.descriptions.includes}`;
-  }
-  return label;
-}
 
 async function main() {
   const jsonPath = 'docs/NACE-codes.v2.json';
