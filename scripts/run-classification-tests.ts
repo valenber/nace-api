@@ -32,6 +32,7 @@ interface TestCase {
 
 interface RunSummaryMetrics {
   top1Accuracy: number;
+  top5Accuracy: number;
   medianLatency: number;
   medianConfidence: number;
   medianConfidenceSpread: number;
@@ -168,6 +169,25 @@ function calculateConfidenceSpread(
   return round3(spread);
 }
 
+async function runWithConcurrency<T, R>(
+  items: T[],
+  fn: (item: T) => Promise<R>,
+  concurrency: number,
+): Promise<R[]> {
+  const results: R[] = [];
+  let index = 0;
+
+  async function worker(): Promise<void> {
+    while (index < items.length) {
+      const currentIndex = index++;
+      results[currentIndex] = await fn(items[currentIndex]);
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return results;
+}
+
 function calculateRunSummary(
   testCases: TestCase[],
   runName: string,
@@ -181,8 +201,10 @@ function calculateRunSummary(
 
   const calcMetrics = (results: TestResult[]): RunSummaryMetrics => {
     const top1Count = results.filter((r) => r.rank === 1).length;
+    const top5Count = results.filter((r) => r.rank >= 1 && r.rank <= 5).length;
     return {
       top1Accuracy: round2((top1Count / results.length) * 100),
+      top5Accuracy: round2((top5Count / results.length) * 100),
       medianLatency: Math.round(median(results.map((r) => r.latency))),
       medianConfidence: round3(median(results.map((r) => r.confidence))),
       medianConfidenceSpread: round3(
@@ -217,16 +239,15 @@ async function runTests() {
     process.exit(1);
   }
 
-  console.log(`Running ${testCases.length} test case(s)...`);
+  const CONCURRENCY = 8;
+  console.log(`Running ${testCases.length} test case(s) with concurrency ${CONCURRENCY}...`);
   console.log(`Run name: ${runName}`);
   console.log(`API URL: ${apiUrl}\n`);
 
-  for (const tc of testCases) {
-    process.stdout.write(
-      `Test ${tc.id.toString().padStart(2)}: ${tc.expectedCode} `,
-    );
+  let completed = 0;
+  const errors: Array<{ code: string; error: string }> = [];
 
-    // ensure run exists in results
+  async function processTestCase(tc: TestCase): Promise<void> {
     if (!tc.results[runName]) {
       tc.results[runName] = {
         verbose: { rank: 0, latency: 0, confidence: 0, confidenceSpread: 0 },
@@ -235,82 +256,49 @@ async function runTests() {
     }
 
     try {
-      // test verbose description
       const verboseStart = performance.now();
       const verboseResult = await classify(tc.verbose, apiUrl, apiKey);
       const verboseLatency = Math.round(performance.now() - verboseStart);
       const verboseRank = findRank(verboseResult.matches, tc.expectedCode);
-      const verboseConfidence = findConfidence(
-        verboseResult.matches,
-        tc.expectedCode,
-      );
-      const verboseSpread = calculateConfidenceSpread(
-        verboseResult.matches,
-        tc.expectedCode,
-        verboseRank,
-      );
       tc.results[runName].verbose = {
         rank: verboseRank,
         latency: verboseLatency,
-        confidence: verboseConfidence,
-        confidenceSpread: verboseSpread,
+        confidence: findConfidence(verboseResult.matches, tc.expectedCode),
+        confidenceSpread: calculateConfidenceSpread(verboseResult.matches, tc.expectedCode, verboseRank),
       };
 
-      // test concise description
       const conciseStart = performance.now();
       const conciseResult = await classify(tc.concise, apiUrl, apiKey);
       const conciseLatency = Math.round(performance.now() - conciseStart);
       const conciseRank = findRank(conciseResult.matches, tc.expectedCode);
-      const conciseConfidence = findConfidence(
-        conciseResult.matches,
-        tc.expectedCode,
-      );
-      const conciseSpread = calculateConfidenceSpread(
-        conciseResult.matches,
-        tc.expectedCode,
-        conciseRank,
-      );
       tc.results[runName].concise = {
         rank: conciseRank,
         latency: conciseLatency,
-        confidence: conciseConfidence,
-        confidenceSpread: conciseSpread,
+        confidence: findConfidence(conciseResult.matches, tc.expectedCode),
+        confidenceSpread: calculateConfidenceSpread(conciseResult.matches, tc.expectedCode, conciseRank),
       };
-
-      const formatSpread = (spread: number) =>
-        spread >= 0 ? `+${spread}` : `${spread}`;
-      const verboseStatus =
-        verboseRank === 1
-          ? `✓ #1 (${verboseLatency}ms, ${formatSpread(verboseSpread)})`
-          : `✗ #${verboseRank} (${verboseLatency}ms, ${formatSpread(verboseSpread)})`;
-      const conciseStatus =
-        conciseRank === 1
-          ? `✓ #1 (${conciseLatency}ms, ${formatSpread(conciseSpread)})`
-          : `✗ #${conciseRank} (${conciseLatency}ms, ${formatSpread(conciseSpread)})`;
-
-      console.log(
-        `| verbose: ${verboseStatus.padEnd(14)} | concise: ${conciseStatus}`,
-      );
-
-      if (verboseRank !== 1) {
-        console.log(
-          `    verbose returned: [${formatMatches(verboseResult.matches)}]`,
-        );
-      }
-      if (conciseRank !== 1) {
-        console.log(
-          `    concise returned: [${formatMatches(conciseResult.matches)}]`,
-        );
-      }
     } catch (error) {
-      console.log(
-        `| ERROR: ${error instanceof Error ? error.message : 'Unknown error'}`,
-      );
+      errors.push({
+        code: tc.expectedCode,
+        error: error instanceof Error ? error.message : 'Unknown error',
+      });
     }
 
-    // write results after each test
-    fs.writeFileSync(testFilePath, JSON.stringify(data, null, 2));
+    completed++;
+    process.stdout.write(`\rProgress: ${completed}/${testCases.length}`);
   }
+
+  await runWithConcurrency(testCases, processTestCase, CONCURRENCY);
+  console.log('\n');
+
+  if (errors.length > 0) {
+    console.log('Errors:');
+    errors.forEach((e) => console.log(`  ${e.code}: ${e.error}`));
+    console.log('');
+  }
+
+  // save results
+  fs.writeFileSync(testFilePath, JSON.stringify(data, null, 2));
 
   // calculate and store summary
   const summary = calculateRunSummary(testCases, runName);
@@ -326,10 +314,10 @@ async function runTests() {
     `Run: ${runName} | ${summary.totalCases} cases | ${summary.timestamp}`,
   );
   console.log(
-    `Verbose: Top-1: ${summary.verbose.top1Accuracy}% | latency: ${summary.verbose.medianLatency}ms | confidence: ${summary.verbose.medianConfidence} | spread: ${summary.verbose.medianConfidenceSpread}`,
+    `Verbose: Top-1: ${summary.verbose.top1Accuracy}% | Top-5: ${summary.verbose.top5Accuracy}% | latency: ${summary.verbose.medianLatency}ms | confidence: ${summary.verbose.medianConfidence}`,
   );
   console.log(
-    `Concise: Top-1: ${summary.concise.top1Accuracy}% | latency: ${summary.concise.medianLatency}ms | confidence: ${summary.concise.medianConfidence} | spread: ${summary.concise.medianConfidenceSpread}`,
+    `Concise: Top-1: ${summary.concise.top1Accuracy}% | Top-5: ${summary.concise.top5Accuracy}% | latency: ${summary.concise.medianLatency}ms | confidence: ${summary.concise.medianConfidence}`,
   );
   console.log(`\nResults saved to ${testFilePath}`);
 }
