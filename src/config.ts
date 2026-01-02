@@ -46,7 +46,7 @@ const schema = z
 
     // embedding
     EMBEDDING_MODEL: z.string().default('text-embedding-3-small'),
-    OLLAMA_URL: z.string().url().optional(),
+    OLLAMA_URL: z.string().optional(),
   })
   .refine((data) => data.NODE_ENV !== 'production' || !!data.REDIS_URL, {
     message: 'REDIS_URL is required in production',
