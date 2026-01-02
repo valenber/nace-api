@@ -8,7 +8,10 @@ import { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { sql } from 'drizzle-orm';
 import * as schema from '../database/schema';
 import { logSystem } from '../logger/logger.config';
-import type { EmbeddingProvider } from '../embedding/embedding.interface';
+import {
+  EMBEDDING_PROVIDER,
+  type EmbeddingProvider,
+} from '../embedding/embedding.interface';
 
 interface SimilarityResult {
   code: string;
@@ -21,7 +24,7 @@ interface SimilarityResult {
 export class NaceService {
   constructor(
     @Inject('DB') private readonly db: PostgresJsDatabase<typeof schema>,
-    @Inject('EMBEDDING_PROVIDER')
+    @Inject(EMBEDDING_PROVIDER)
     private readonly embeddingProvider: EmbeddingProvider,
   ) {}
 

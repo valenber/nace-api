@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NaceService } from './nace.service';
+import { EMBEDDING_PROVIDER } from '../embedding/embedding.interface';
 
 describe('NaceService', () => {
   let service: NaceService;
@@ -27,7 +28,7 @@ describe('NaceService', () => {
           useValue: mockDb,
         },
         {
-          provide: 'EMBEDDING_PROVIDER',
+          provide: EMBEDDING_PROVIDER,
           useValue: mockEmbeddingProvider,
         },
       ],
