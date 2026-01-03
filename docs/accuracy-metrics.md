@@ -1,10 +1,10 @@
 # NACE Classification Accuracy Metrics
 
-Last updated: 2025-12-27
+Last updated: 2026-01-03
 
 ## Test Configuration
 
-- **Embedding model**: OpenAI text-embedding-3-small (1536 dimensions)
+- **Embedding model**: mxbai-embed-large via Ollama (1024 dimensions)
 - **Vector search**: pgvector with HNSW index (cosine similarity)
 - **Test cases**: 128 business descriptions across 87 NACE divisions
 - **Embedding content**: Label (code prefix stripped) + descriptions.includes
@@ -13,17 +13,17 @@ Last updated: 2025-12-27
 
 | Metric                   | Verbose | Concise |
 | ------------------------ | ------- | ------- |
-| **Top-1 Accuracy**       | 82.0%   | 76.6%   |
-| **Top-5 Accuracy**       | 97.7%   | 96.1%   |
-| Median Confidence        | 0.571   | 0.639   |
-| Median Confidence Spread | 0.088   | 0.105   |
+| **Top-1 Accuracy**       | 91.4%   | 86.7%   |
+| **Top-5 Accuracy**       | 99.2%   | 99.2%   |
+| Median Confidence        | 0.757   | 0.812   |
+| Median Confidence Spread | 0.110   | 0.143   |
 
 ## Accuracy by Category Type
 
 | Category           | Cases | Verbose Top-1 | Concise Top-1 |
 | ------------------ | ----- | ------------- | ------------- |
-| **Specific codes** | 109   | 89.9%         | 81.7%         |
-| N.E.C./Other codes | 19    | 36.8%         | 47.4%         |
+| **Specific codes** | 108   | 94.4%         | 89.8%         |
+| N.E.C./Other codes | 20    | 75.0%         | 70.0%         |
 
 N.E.C. (not elsewhere classified) codes are catch-all categories that perform poorly due to vague semantic boundaries.
 
@@ -62,26 +62,27 @@ Most failures are rank 2 - the correct code is second, not missing.
 
 ## Embedding Optimization History
 
-| Run          | Cases | Verbose | Concise | Changes                            |
-| ------------ | ----- | ------- | ------- | ---------------------------------- |
-| baseline     | 36    | 88.9%   | 80.6%   | Original embeddings                |
-| +includes    | 36    | 91.7%   | 77.8%   | Added descriptions.includes        |
-| +stripped    | 36    | 97.2%   | 88.9%   | Stripped code prefixes from labels |
-| max-baseline | 128   | 82.0%   | 76.6%   | Expanded test set                  |
+| Run                   | Cases | Verbose | Concise | Changes                            |
+| --------------------- | ----- | ------- | ------- | ---------------------------------- |
+| baseline              | 36    | 88.9%   | 80.6%   | Original embeddings                |
+| +includes             | 36    | 91.7%   | 77.8%   | Added descriptions.includes        |
+| +stripped             | 36    | 97.2%   | 88.9%   | Stripped code prefixes from labels |
+| 128-baseline (OpenAI) | 128   | 82.0%   | 76.6%   | Expanded test set                  |
+| 128-mxbai-embed-large | 128   | 91.4%   | 86.7%   | Switched to Ollama mxbai model     |
 
-The 36-case test set gave optimistically high results. The 128-case set provides more realistic accuracy estimates.
+The switch from OpenAI text-embedding-3-small to mxbai-embed-large improved top-1 accuracy by ~10% on both verbose and concise queries.
 
 ## Statistical Confidence
 
 With 128 test cases:
 
-- Standard error: ~3.5%
-- 95% confidence interval: ±7%
-- True accuracy likely: 75-89% (verbose), 70-84% (concise)
+- Standard error: ~2.5%
+- 95% confidence interval: ±5%
+- True accuracy likely: 86-96% (verbose), 82-92% (concise)
 
 ## Recommendations
 
-1. **Show top 5 suggestions**: Achieves 97% coverage vs 82% for top-1 only
+1. **Show top 5 suggestions**: Achieves 99% coverage vs 91% for top-1 only
 
 2. **Flag low-confidence results**: When confidence < 0.5 or spread < 0.05, prompt user to refine description
 
