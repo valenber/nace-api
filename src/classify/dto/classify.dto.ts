@@ -41,7 +41,7 @@ export class ClassifyDto {
   @IsString()
   @IsNotEmpty()
   @MinLength(10)
-  @MaxLength(256)
+  @MaxLength(512)
   @Transform(({ value }: { value: string }) => value.trim())
   text: string;
 
