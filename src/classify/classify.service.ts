@@ -13,6 +13,17 @@ export interface ClassifyResult {
 const MAX_MATCHES = 5;
 const DEFAULT_LANGUAGE: SupportedLanguage = 'en';
 
+export function normalizeText(input: string): string {
+  return input
+    .normalize('NFC') // Unicode canonical form
+    .toLowerCase() // Case folding
+    .replace(/[“”„‟]/g, '"') // Normalize quotes
+    .replace(/[‘’‚‛]/g, "'")
+    .replace(/[–—−]/g, '-') // Normalize dashes
+    .replace(/\s+/g, ' ') // Collapse whitespace
+    .trim(); // Trim edges
+}
+
 @Injectable()
 export class ClassifyService {
   constructor(private readonly naceService: NaceService) {}
@@ -21,7 +32,11 @@ export class ClassifyService {
     text: string,
     language: SupportedLanguage = DEFAULT_LANGUAGE,
   ): Promise<ClassifyResult> {
-    const results = await this.naceService.searchSimilar(text, MAX_MATCHES);
+    const normalizedText = normalizeText(text);
+    const results = await this.naceService.searchSimilar(
+      normalizedText,
+      MAX_MATCHES,
+    );
 
     return {
       matches: results.map((r) => ({

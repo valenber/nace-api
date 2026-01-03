@@ -16,9 +16,33 @@ import { config } from '../../src/config';
 import { createEmbeddingProvider } from '../../src/embedding/embedding.factory';
 
 const EMBEDDING_COLUMNS = new Map([
-  [768, { name: 'embedding768', field: naceCodes.embedding768, dbColumn: 'embedding_768', index: 'idx_nace_embedding_768_hnsw' }],
-  [1024, { name: 'embedding1024', field: naceCodes.embedding1024, dbColumn: 'embedding_1024', index: 'idx_nace_embedding_1024_hnsw' }],
-  [1536, { name: 'embedding', field: naceCodes.embedding, dbColumn: 'embedding', index: 'idx_nace_embedding_hnsw' }],
+  [
+    768,
+    {
+      name: 'embedding768',
+      field: naceCodes.embedding768,
+      dbColumn: 'embedding_768',
+      index: 'idx_nace_embedding_768_hnsw',
+    },
+  ],
+  [
+    1024,
+    {
+      name: 'embedding1024',
+      field: naceCodes.embedding1024,
+      dbColumn: 'embedding_1024',
+      index: 'idx_nace_embedding_1024_hnsw',
+    },
+  ],
+  [
+    1536,
+    {
+      name: 'embedding',
+      field: naceCodes.embedding,
+      dbColumn: 'embedding',
+      index: 'idx_nace_embedding_hnsw',
+    },
+  ],
 ]);
 
 async function runWithConcurrency<T, R>(
@@ -48,12 +72,20 @@ async function main() {
   const embeddingProvider = createEmbeddingProvider(config.embedding.model);
   const columnConfig = EMBEDDING_COLUMNS.get(embeddingProvider.dimensions);
   if (!columnConfig) {
-    throw new Error(`Unsupported embedding dimensions: ${embeddingProvider.dimensions}`);
+    throw new Error(
+      `Unsupported embedding dimensions: ${embeddingProvider.dimensions}`,
+    );
   }
+  const {
+    name: embeddingColumn,
+    field: embeddingField,
+    index: indexName,
+    dbColumn,
+  } = columnConfig;
   console.log(
     `Using embedding model: ${embeddingProvider.model} (${embeddingProvider.dimensions} dimensions)`,
   );
-  console.log(`Target column: ${columnConfig.name}`);
+  console.log(`Target column: ${embeddingColumn}`);
 
   console.log(`Reading NACE data from ${jsonPath}...`);
   const rawData = readFileSync(jsonPath, 'utf-8');
@@ -87,7 +119,7 @@ async function main() {
   const existingRecords = await db
     .select({
       code: naceCodes.code,
-      hasEmbedding: columnConfig.field,
+      hasEmbedding: embeddingField,
     })
     .from(naceCodes);
   const existingCodes = new Set(existingRecords.map((r) => r.code));
@@ -95,10 +127,10 @@ async function main() {
     existingRecords.filter((r) => r.hasEmbedding !== null).map((r) => r.code),
   );
   console.log(
-    `Found ${existingCodes.size} records, ${codesWithEmbedding.size} with ${columnConfig.name}`,
+    `Found ${existingCodes.size} records, ${codesWithEmbedding.size} with ${embeddingColumn}`,
   );
 
-  const CONCURRENCY = 8;
+  const CONCURRENCY = 16;
   console.log(
     `\nProcessing codes with embeddings (concurrency: ${CONCURRENCY})...`,
   );
@@ -118,20 +150,24 @@ async function main() {
       if (codesWithEmbedding.has(code.code) && !overwrite) {
         return 'skipped';
       }
-      const embedding = await embeddingProvider.generate(text, { taskType: 'document' });
+      const embedding = await embeddingProvider.generate(text, {
+        taskType: 'document',
+      });
       await db
         .update(naceCodes)
-        .set({ [columnConfig.name]: embedding })
+        .set({ [embeddingColumn]: embedding })
         .where(eq(naceCodes.code, code.code));
       return 'updated';
     }
 
-    const embedding = await embeddingProvider.generate(text, { taskType: 'document' });
+    const embedding = await embeddingProvider.generate(text, {
+      taskType: 'document',
+    });
     const record: NewNaceCode = {
       code: code.code,
       level: code.level,
       labels: code.labels,
-      [columnConfig.name]: embedding,
+      [embeddingColumn]: embedding,
     };
 
     await db.insert(naceCodes).values(record);
@@ -173,8 +209,8 @@ async function main() {
   console.log('\nCreating HNSW index...');
   await db.execute(
     sql.raw(`
-    CREATE INDEX IF NOT EXISTS ${columnConfig.index}
-    ON nace_codes USING hnsw (${columnConfig.dbColumn} vector_cosine_ops)
+    CREATE INDEX IF NOT EXISTS ${indexName}
+    ON nace_codes USING hnsw (${dbColumn} vector_cosine_ops)
   `),
   );
 

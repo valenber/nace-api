@@ -49,6 +49,16 @@ function nonEmptyOrNull(
 ): Record<string, string> | null {
   return Object.keys(obj).length > 0 ? obj : null;
 }
+export function normalizeText(input: string): string {
+  return input
+    .normalize('NFC') // Unicode canonical form
+    .toLowerCase() // Case folding
+    .replace(/[“”„‟]/g, '"') // Normalize quotes
+    .replace(/[‘’‚‛]/g, "'")
+    .replace(/[–—−]/g, '-') // Normalize dashes
+    .replace(/\s+/g, ' ') // Collapse whitespace
+    .trim(); // Trim edges
+}
 
 export function getEmbeddingText(code: FlattenedCode): string {
   const text = code.labels.en;
@@ -56,7 +66,9 @@ export function getEmbeddingText(code: FlattenedCode): string {
   if (code.descriptions?.includes) {
     return `${text}\n\nIncludes: ${code.descriptions.includes}`;
   }
-  return text;
+
+  const normalizedText = normalizeText(text);
+  return normalizedText;
 }
 
 export function flattenNaceData(data: NaceData): FlattenedCode[] {
