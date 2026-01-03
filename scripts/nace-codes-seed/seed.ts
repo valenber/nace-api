@@ -77,10 +77,21 @@ async function main() {
 
   console.log('\nChecking existing records...');
   const existingRecords = await db
-    .select({ code: naceCodes.code })
+    .select({
+      code: naceCodes.code,
+      hasEmbedding:
+        embeddingColumn === 'embedding1024'
+          ? naceCodes.embedding1024
+          : naceCodes.embedding,
+    })
     .from(naceCodes);
   const existingCodes = new Set(existingRecords.map((r) => r.code));
-  console.log(`Found ${existingCodes.size} existing records in database`);
+  const codesWithEmbedding = new Set(
+    existingRecords.filter((r) => r.hasEmbedding !== null).map((r) => r.code),
+  );
+  console.log(
+    `Found ${existingCodes.size} records, ${codesWithEmbedding.size} with ${embeddingColumn}`,
+  );
 
   const CONCURRENCY = 8;
   console.log(
@@ -96,22 +107,21 @@ async function main() {
   async function processCode(
     code: FlattenedCode,
   ): Promise<'inserted' | 'updated' | 'skipped'> {
+    const text = getEmbeddingText(code);
+
     if (existingCodes.has(code.code)) {
-      if (overwrite) {
-        const text = getEmbeddingText(code);
-        const embedding = await embeddingProvider.generate(text);
-        await db
-          .update(naceCodes)
-          .set({ [embeddingColumn]: embedding })
-          .where(eq(naceCodes.code, code.code));
-        return 'updated';
+      if (codesWithEmbedding.has(code.code) && !overwrite) {
+        return 'skipped';
       }
-      return 'skipped';
+      const embedding = await embeddingProvider.generate(text);
+      await db
+        .update(naceCodes)
+        .set({ [embeddingColumn]: embedding })
+        .where(eq(naceCodes.code, code.code));
+      return 'updated';
     }
 
-    const text = getEmbeddingText(code);
     const embedding = await embeddingProvider.generate(text);
-
     const record: NewNaceCode = {
       code: code.code,
       level: code.level,
