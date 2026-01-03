@@ -44,10 +44,18 @@ export class NaceService {
     }
 
     try {
+      const dimensionToColumn: Record<number, string> = {
+        768: 'embedding_768',
+        1024: 'embedding_1024',
+        1536: 'embedding',
+      };
       const embeddingColumn =
-        this.embeddingProvider.dimensions === 1024
-          ? 'embedding_1024'
-          : 'embedding';
+        dimensionToColumn[this.embeddingProvider.dimensions];
+      if (!embeddingColumn) {
+        throw new Error(
+          `Unsupported embedding dimensions: ${this.embeddingProvider.dimensions}`,
+        );
+      }
       const vectorLiteral = `'[${embedding.join(',')}]'::vector`;
 
       const results = await this.db.execute(sql`

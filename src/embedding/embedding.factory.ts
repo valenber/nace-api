@@ -3,7 +3,7 @@ import { OllamaEmbeddingProvider } from './providers/ollama.provider';
 import { OpenAIEmbeddingProvider } from './providers/openai.provider';
 
 const OPENAI_MODELS = new Set(['text-embedding-3-small']);
-const OLLAMA_MODELS = new Set(['mxbai-embed-large']);
+const OLLAMA_MODELS = new Set(['mxbai-embed-large', 'nomic-embed-text-v2-moe']);
 
 export function createEmbeddingProvider(model: string): EmbeddingProvider {
   if (OPENAI_MODELS.has(model)) {
