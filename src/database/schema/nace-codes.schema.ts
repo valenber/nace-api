@@ -12,6 +12,7 @@ export const naceCodes = pgTable('nace_codes', {
   labels: jsonb('labels').notNull().$type<Record<string, string>>(),
   embedding: vector('embedding', { dimensions: 1536 }),
   embedding1024: vector('embedding_1024', { dimensions: 1024 }),
+  embedding768: vector('embedding_768', { dimensions: 768 }),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

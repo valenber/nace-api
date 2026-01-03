@@ -43,6 +43,13 @@
       "when": 1767384679157,
       "tag": "0005_chief_power_man",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1767462348511,
+      "tag": "0006_overjoyed_newton_destine",
+      "breakpoints": true
     }
   ]
 }

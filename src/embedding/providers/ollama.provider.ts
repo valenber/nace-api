@@ -1,10 +1,13 @@
 import { Ollama } from 'ollama';
 import { config } from '../../config';
-import { EmbeddingProvider } from '../embedding.interface';
+import { EmbeddingOptions, EmbeddingProvider } from '../embedding.interface';
 
 const MODEL_DIMENSIONS: Record<string, number> = {
   'mxbai-embed-large': 1024,
+  'nomic-embed-text-v2-moe': 768,
 };
+
+const PREFIXED_MODELS = new Set(['nomic-embed-text-v2-moe']);
 
 export class OllamaEmbeddingProvider implements EmbeddingProvider {
   private client: Ollama;
@@ -24,10 +27,19 @@ export class OllamaEmbeddingProvider implements EmbeddingProvider {
     this.client = new Ollama({ host: config.ollama.url });
   }
 
-  async generate(text: string): Promise<number[]> {
+  async generate(text: string, options?: EmbeddingOptions): Promise<number[]> {
+    let input = text;
+    if (PREFIXED_MODELS.has(this.model)) {
+      const prefix =
+        options?.taskType === 'document'
+          ? 'search_document: '
+          : 'search_query: ';
+      input = prefix + text;
+    }
+
     const response = await this.client.embed({
       model: this.model,
-      input: text,
+      input,
     });
 
     const embedding = response.embeddings[0];
