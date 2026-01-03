@@ -14,7 +14,7 @@
         <section class="hero-section">
           <h1>How Accurate Is Our Classification?</h1>
           <p class="subtitle">
-            We tested our system on 128 AI-generated business descriptions to
+            We tested our system on 256 AI-generated business descriptions to
             measure how well it finds the right NACE codes.
           </p>
         </section>
@@ -25,37 +25,124 @@
             <li>
               <span class="metric-value">99%</span>
               <span class="metric-label"
-                >of the time, the correct code appears in our top 5
+                >of the time, the correct code appears in top 5
                 suggestions</span
               >
             </li>
             <li>
               <span class="metric-value">91%</span>
               <span class="metric-label"
-                >of the time, our first suggestion is exactly right</span
+                >of the time, first suggestion is exactly right</span
               >
             </li>
             <li>
               <span class="metric-value">94%</span>
               <span class="metric-label"
                 >of the time we get the first suggestion right for specific
-                industry codes (excluding catch-all categories)</span
+                industry codes</span
               >
             </li>
           </ul>
         </section>
 
         <section class="content-section">
-          <h2>How It Works</h2>
+          <h2>How the System Works</h2>
           <p class="body">
             When you describe your business, we compare your text against the
-            615 official NACE classes descriptions. Our AI finds the classes
+            615 official NACE class descriptions. An AI model finds the classes
             that are most similar to what you wrote and ranks them by relevance.
           </p>
           <p class="body">
             We show you the top 5 matches with confidence scores, so you can
             pick the one that fits best.
           </p>
+        </section>
+
+        <section class="content-section">
+          <h2>Testing Methodology</h2>
+          <p class="body">
+            We generated descriptions for 128 business activities covered by
+            NACE codes, spanning 87 different divisions. For each activity, we
+            created two versions: a verbose description (3-4 sentences) and a
+            concise one (5-10 words). We used English descriptions for our
+            tests.
+          </p>
+          <p class="body">We consider two metrics:</p>
+          <ul class="tips-list mb-md">
+            <li>
+              <strong>Top-1 Accuracy:</strong> How often the correct code is our
+              first suggestion. This is the strictest measure — did we get it
+              exactly right?
+            </li>
+            <li>
+              <strong>Top-5 Accuracy:</strong> How often the correct code
+              appears anywhere in our top 5 suggestions. This reflects
+              real-world usage where users review multiple options.
+            </li>
+          </ul>
+          <p class="body">We also break down results by code type:</p>
+          <ul class="tips-list mb-md">
+            <li>
+              <strong>Specific codes (108 cases):</strong> Industries with clear
+              definitions like "Manufacture of jewellery" or "Freight rail
+              transport." These achieve <strong>94% top-1</strong> and
+              <strong>100% top-5</strong> accuracy with verbose descriptions.
+            </li>
+            <li>
+              <strong>Generic codes (20 cases):</strong> Catch-all categories
+              marked "n.e.c." (not elsewhere classified) or "other" like "Other
+              business support activities n.e.c." These are inherently ambiguous
+              and achieve <strong>75% top-1</strong> and
+              <strong>95% top-5</strong> accuracy with verbose descriptions.
+            </li>
+          </ul>
+          <p class="body mb-md">
+            Across 256 test requests, average response time was
+            <strong>760ms</strong>.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <h2>Results Summary</h2>
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th colspan="2">Verbose</th>
+                <th colspan="2">Concise</th>
+              </tr>
+              <tr>
+                <th></th>
+                <th>Top-1</th>
+                <th>Top-5</th>
+                <th>Top-1</th>
+                <th>Top-5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>All codes (128)</td>
+                <td class="highlight">91%</td>
+                <td class="highlight">99%</td>
+                <td>87%</td>
+                <td class="highlight">99%</td>
+              </tr>
+              <tr>
+                <td>Specific codes (108)</td>
+                <td class="highlight">94%</td>
+                <td>100%</td>
+                <td>90%</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>Generic codes (20)</td>
+                <td>75%</td>
+                <td>95%</td>
+                <td>70%</td>
+                <td>95%</td>
+              </tr>
+            </tbody>
+          </table>
         </section>
 
         <section class="content-section">
@@ -121,18 +208,6 @@
           </ul>
         </section>
 
-        <section class="content-section">
-          <h2>Testing Methodology</h2>
-          <p class="body">
-            We AI-generated descriptions for 128 business activities covered by
-            NACE codes, spanning 87 different divisions. The test descriptions
-            were generated in English. For each activity, we created two
-            versions: a verbose description (3-4 sentences) and a concise one
-            (5-10 words). We then measured how often the correct code appeared
-            in the results and at what position.
-          </p>
-        </section>
-
         <section class="cta-section">
           <a href="/" class="btn btn-secondary">Back to Home</a>
         </section>
@@ -140,7 +215,7 @@
     </main>
     <footer>
       <p class="body-sm">
-        © 2025 Valentin Berlin ·
+        © 2026 Valentin Berlin ·
         <a href="mailto:valentin.berlin@protonmail.com">Contact</a>
       </p>
     </footer>
