@@ -6,8 +6,8 @@ Last updated: 2026-01-03
 
 - **Embedding model**: mxbai-embed-large via Ollama (1024 dimensions)
 - **Vector search**: pgvector with HNSW index (cosine similarity)
-- **Test cases**: 128 business descriptions across 87 NACE divisions
-- **Embedding content**: Label (code prefix stripped) + descriptions.includes
+- **Test cases**: 256 business descriptions across 128 NACE classes covering 87 divisions
+- **Embedding content**: label (in English) + descriptions.includes if available
 
 ## Summary Results
 
@@ -33,11 +33,12 @@ N.E.C. (not elsewhere classified) codes are catch-all categories that perform po
 
 | Rank         | Verbose | Concise |
 | ------------ | ------- | ------- |
-| 1 (correct)  | 105     | 98      |
-| 2            | 14      | 18      |
-| 3            | 3       | 4       |
-| 5            | 3       | 3       |
-| Not in top 5 | 3       | 5       |
+| 1 (correct)  | 117     | 111     |
+| 2            | 6       | 11      |
+| 3            | 3       | 2       |
+| 4            | 1       | 1       |
+| 5            | 0       | 2       |
+| Not in top 5 | 1       | 1       |
 
 Most failures are rank 2 - the correct code is second, not missing.
 
@@ -56,21 +57,20 @@ Most failures are rank 2 - the correct code is second, not missing.
    - 43.60 "Intermediation for construction services"
    - 95.40 "Intermediation for repair services"
 
-4. **Completely missing (3-5 codes)**:
-   - 02.20 "Logging"
+4. **Completely missing (1 code)**:
    - 74.99 "All other professional activities n.e.c."
 
-## Embedding Optimization History
+## Embedding Optimization History - Top 1 Accuracy
 
 | Run                   | Cases | Verbose | Concise | Changes                            |
 | --------------------- | ----- | ------- | ------- | ---------------------------------- |
 | baseline              | 36    | 88.9%   | 80.6%   | Original embeddings                |
 | +includes             | 36    | 91.7%   | 77.8%   | Added descriptions.includes        |
-| +stripped             | 36    | 97.2%   | 88.9%   | Stripped code prefixes from labels |
+| -codes                | 36    | 97.2%   | 88.9%   | Stripped code prefixes from labels |
 | 128-baseline (OpenAI) | 128   | 82.0%   | 76.6%   | Expanded test set                  |
 | 128-mxbai-embed-large | 128   | 91.4%   | 86.7%   | Switched to Ollama mxbai model     |
 
-The switch from OpenAI text-embedding-3-small to mxbai-embed-large improved top-1 accuracy by ~10% on both verbose and concise queries.
+The switch from OpenAI `text-embedding-3-small` to `mxbai-embed-large` improved top-1 accuracy by ~10% on both verbose and concise queries.
 
 ## Statistical Confidence
 

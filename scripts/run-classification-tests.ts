@@ -57,6 +57,7 @@ interface Args {
   apiUrl: string;
   runName: string;
   filterCode: string | null;
+  language: string;
 }
 
 function parseArgs(): Args {
@@ -65,6 +66,7 @@ function parseArgs(): Args {
   let apiUrl = 'https://nace.codes';
   let runName = 'baseline';
   let filterCode: string | null = null;
+  let language = 'en';
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--api-key' && args[i + 1]) {
@@ -75,6 +77,8 @@ function parseArgs(): Args {
       runName = args[++i];
     } else if (args[i] === '--code' && args[i + 1]) {
       filterCode = args[++i];
+    } else if (args[i] === '--language' && args[i + 1]) {
+      language = args[++i];
     } else if (args[i] === '--help') {
       console.log(`Usage: npx ts-node scripts/run-classification-tests.ts [options]
 
@@ -83,6 +87,7 @@ Options:
   --api-url <url>   API base URL (default: https://nace.codes)
   --run-name <name> Name for this test run (default: baseline)
   --code <code>     Run only test case with this expected code (e.g., 32.12)
+  --language <code> Language of test data: en, es (default: en)
   --help            Show this help message
 `);
       process.exit(0);
@@ -94,11 +99,7 @@ Options:
     process.exit(1);
   }
 
-  return { apiKey, apiUrl, runName, filterCode };
-}
-
-function formatMatches(matches: ClassifyResponse['matches']): string {
-  return matches.map((m) => `${m.code}:${m.confidence}`).join(', ');
+  return { apiKey, apiUrl, runName, filterCode, language };
 }
 
 async function classify(
@@ -222,12 +223,13 @@ function calculateRunSummary(
 }
 
 async function runTests() {
-  const { apiKey, apiUrl, runName, filterCode } = parseArgs();
+  const { apiKey, apiUrl, runName, filterCode, language } = parseArgs();
 
-  const testFilePath = path.join(
-    __dirname,
-    '../docs/classification-benchmark.json',
-  );
+  const benchmarkFile =
+    language === 'en'
+      ? 'classification-benchmark.json'
+      : `classification-benchmark-${language}.json`;
+  const testFilePath = path.join(__dirname, '../docs', benchmarkFile);
   const data: TestData = JSON.parse(fs.readFileSync(testFilePath, 'utf-8'));
 
   const testCases = filterCode
@@ -240,8 +242,11 @@ async function runTests() {
   }
 
   const CONCURRENCY = 8;
-  console.log(`Running ${testCases.length} test case(s) with concurrency ${CONCURRENCY}...`);
+  console.log(
+    `Running ${testCases.length} test case(s) with concurrency ${CONCURRENCY}...`,
+  );
   console.log(`Run name: ${runName}`);
+  console.log(`Language: ${language}`);
   console.log(`API URL: ${apiUrl}\n`);
 
   let completed = 0;
@@ -264,7 +269,11 @@ async function runTests() {
         rank: verboseRank,
         latency: verboseLatency,
         confidence: findConfidence(verboseResult.matches, tc.expectedCode),
-        confidenceSpread: calculateConfidenceSpread(verboseResult.matches, tc.expectedCode, verboseRank),
+        confidenceSpread: calculateConfidenceSpread(
+          verboseResult.matches,
+          tc.expectedCode,
+          verboseRank,
+        ),
       };
 
       const conciseStart = performance.now();
@@ -275,7 +284,11 @@ async function runTests() {
         rank: conciseRank,
         latency: conciseLatency,
         confidence: findConfidence(conciseResult.matches, tc.expectedCode),
-        confidenceSpread: calculateConfidenceSpread(conciseResult.matches, tc.expectedCode, conciseRank),
+        confidenceSpread: calculateConfidenceSpread(
+          conciseResult.matches,
+          tc.expectedCode,
+          conciseRank,
+        ),
       };
     } catch (error) {
       errors.push({

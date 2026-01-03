@@ -1,0 +1,2971 @@
+{
+  "description": "Test cases for classification endpoint evaluation (Spanish). Each case has a NACE code with verbose and concise descriptions mimicking how business owners describe their activities.",
+  "language": "es",
+  "createdAt": "2026-01-03",
+  "testCases": [
+    {
+      "id": 1,
+      "expectedCode": "32.12",
+      "expectedLabel": "Manufacture of jewellery and related articles",
+      "verbose": "Somos un taller familiar que crea joyería artesanal de oro y plata. Diseñamos y producimos anillos de compromiso, collares, pulseras y pendientes usando metales preciosos y piedras preciosas. También hacemos piezas personalizadas y reparaciones.",
+      "concise": "Producción artesanal de joyería de oro y plata",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 913,
+            "confidence": 0.688,
+            "confidenceSpread": 0.024
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 1976,
+            "confidence": 0.665,
+            "confidenceSpread": 0.015
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "expectedCode": "91.42",
+      "expectedLabel": "Nature reserve activities",
+      "verbose": "Gestionamos un humedal protegido donde trabajamos para preservar especies de aves en peligro de extinción y sus hábitats. Nuestro equipo monitorea las poblaciones de vida silvestre, mantiene senderos para visitas educativas y desarrolla programas de conservación con escuelas locales.",
+      "concise": "Santuario de vida silvestre y conservación de humedales",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1117,
+            "confidence": 0,
+            "confidenceSpread": 0.628
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 473,
+            "confidence": 0,
+            "confidenceSpread": 0.551
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "expectedCode": "16.24",
+      "expectedLabel": "Manufacture of wooden containers",
+      "verbose": "Fabricamos palés y cajas de madera para la industria logística. Nuestra fábrica produce contenedores de envío, cajas de almacenamiento y embalajes personalizados de madera. Suministramos a almacenes y exportadores que necesitan embalajes de madera duraderos.",
+      "concise": "Fabricación de palés y cajas de envío de madera",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1540,
+            "confidence": 0,
+            "confidenceSpread": 0.698
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 843,
+            "confidence": 0,
+            "confidenceSpread": 0.649
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "expectedCode": "17.24",
+      "expectedLabel": "Manufacture of wallpaper",
+      "verbose": "Operamos una imprenta que produce revestimientos decorativos para paredes. Nuestros principales productos son papeles pintados de vinilo y papel con diversos patrones y texturas. Imprimimos diseños tanto para interiores residenciales como para espacios comerciales.",
+      "concise": "Impresión y producción de papel tapiz decorativo",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1355,
+            "confidence": 0,
+            "confidenceSpread": 0.679
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 733,
+            "confidence": 0.634,
+            "confidenceSpread": 0.008
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "expectedCode": "26.40",
+      "expectedLabel": "Manufacture of consumer electronics",
+      "verbose": "Diseñamos y ensamblamos sistemas de entretenimiento para el hogar, incluyendo televisores inteligentes, barras de sonido y dispositivos de streaming. Nuestra línea de producción maneja todo, desde el ensamblaje de placas de circuitos hasta las pruebas finales del producto y el empaquetado para venta al por menor.",
+      "concise": "Fabricación de televisores inteligentes y dispositivos de entretenimiento para el hogar",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1825,
+            "confidence": 0.6,
+            "confidenceSpread": 0.057
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1118,
+            "confidence": 0,
+            "confidenceSpread": 0.71
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "expectedCode": "28.41",
+      "expectedLabel": "Manufacture of metal forming machinery and machine tools for metal work",
+      "verbose": "Nuestra empresa construye maquinaria industrial para fábricas de metalurgia. Fabricamos tornos CNC, fresadoras y prensas hidráulicas que otras empresas utilizan para dar forma a piezas metálicas. También fabricamos herramientas personalizadas para necesidades específicas de fabricación.",
+      "concise": "Producción de máquinas herramienta CNC y equipos de conformado de metales",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 2072,
+            "confidence": 0.705,
+            "confidenceSpread": 0.009
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 949,
+            "confidence": 0.727,
+            "confidenceSpread": 0.01
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "expectedCode": "43.21",
+      "expectedLabel": "Electrical installation",
+      "verbose": "Somos electricistas que trabajamos en obras de construcción y edificios existentes. Instalamos cableado, paneles eléctricos, luminarias y tomas de corriente. También instalamos sistemas de alarma contra incendios y redes de baja tensión para datos y comunicaciones.",
+      "concise": "Instalación de cableado eléctrico y sistemas en edificios",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 2583,
+            "confidence": 0.645,
+            "confidenceSpread": 0.018
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1053,
+            "confidence": 0,
+            "confidenceSpread": 0.678
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "expectedCode": "84.30",
+      "expectedLabel": "Compulsory social security activities",
+      "verbose": "Somos una agencia gubernamental que administra el sistema nacional de pensiones y el seguro de desempleo. Recaudamos contribuciones de empleadores y empleados, procesamos solicitudes de prestaciones y distribuimos pagos a ciudadanos elegibles.",
+      "concise": "Administración gubernamental de pensiones y seguro de desempleo",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 2379,
+            "confidence": 0,
+            "confidenceSpread": 0.658
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 968,
+            "confidence": 0.599,
+            "confidenceSpread": 0.075
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "expectedCode": "43.31",
+      "expectedLabel": "Plastering",
+      "verbose": "Mi equipo se especializa en trabajos de acabado interior en proyectos de construcción. Aplicamos yeso y estuco a paredes y techos, instalamos paneles de cartón yeso y hacemos trabajos de molduras decorativas. Trabajamos tanto en obras nuevas como en proyectos de renovación.",
+      "concise": "Enlucido interior e instalación de cartón yeso",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1200,
+            "confidence": 0,
+            "confidenceSpread": 0.684
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 899,
+            "confidence": 0,
+            "confidenceSpread": 0.627
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "expectedCode": "08.92",
+      "expectedLabel": "Extraction of peat",
+      "verbose": "Operamos turberas donde cosechamos musgo de turba para uso hortícola. Nuestras operaciones incluyen el drenaje de las áreas de turbera, el corte de la turba y su procesamiento en productos para suelo de jardín. Suministramos a viveros y centros de jardinería.",
+      "concise": "Cosecha de turberas para productos de jardinería",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1213,
+            "confidence": 0,
+            "confidenceSpread": 0.598
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1059,
+            "confidence": 0,
+            "confidenceSpread": 0.674
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "expectedCode": "46.48",
+      "expectedLabel": "Wholesale of watches and jewellery",
+      "verbose": "Somos un distribuidor B2B que suministra relojes, anillos y joyería a tiendas minoristas. Importamos de fabricantes en Suiza e Italia, mantenemos inventario en nuestro almacén y vendemos cantidades al por mayor a joyerías de toda la región.",
+      "concise": "Distribución mayorista de relojes y joyería a minoristas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 5,
+            "latency": 1225,
+            "confidence": 0.61,
+            "confidenceSpread": 0.016
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1065,
+            "confidence": 0,
+            "confidenceSpread": 0.548
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "expectedCode": "90.20",
+      "expectedLabel": "Activities of performing arts",
+      "verbose": "Somos una compañía de teatro profesional que produce y representa obras de teatro y musicales. Nuestros actores y técnicos hacen giras por diferentes lugares durante todo el año. Creamos producciones originales y también interpretamos obras clásicas.",
+      "concise": "Compañía de teatro que produce obras y musicales",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1079,
+            "confidence": 0.635,
+            "confidenceSpread": 0.05
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1415,
+            "confidence": 0.711,
+            "confidenceSpread": 0.046
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "expectedCode": "90.31",
+      "expectedLabel": "Operation of arts facilities and sites",
+      "verbose": "Gestionamos una sala de conciertos que alberga actuaciones musicales durante todo el año. Nos encargamos de las operaciones del recinto, incluyendo la programación de espectáculos, venta de entradas, gestión del escenario y mantenimiento del equipo acústico y los asientos.",
+      "concise": "Gestión y operaciones de sala de conciertos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1177,
+            "confidence": 0.603,
+            "confidenceSpread": 0.012
+          },
+          "concise": {
+            "rank": 5,
+            "latency": 1319,
+            "confidence": 0.628,
+            "confidenceSpread": 0.036
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "expectedCode": "43.60",
+      "expectedLabel": "Intermediation service activities for specialised construction services",
+      "verbose": "Operamos una plataforma online que conecta propietarios con profesionales locales como fontaneros, electricistas y techadores. Emparejamos clientes con contratistas cualificados y cobramos una comisión por los trabajos completados. No realizamos el trabajo de construcción nosotros mismos.",
+      "concise": "Marketplace online que conecta propietarios con contratistas de construcción",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1303,
+            "confidence": 0,
+            "confidenceSpread": 0.588
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1180,
+            "confidence": 0,
+            "confidenceSpread": 0.625
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "expectedCode": "11.06",
+      "expectedLabel": "Manufacture of malt",
+      "verbose": "Operamos una maltería que produce malta cervecera para la industria de la cerveza. Tomamos cebada de agricultores locales, la remojamos, dejamos que germine y luego la secamos en horno para crear malta que las cervecerías usan como ingrediente base.",
+      "concise": "Producción de malta cervecera a partir de cebada",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1283,
+            "confidence": 0,
+            "confidenceSpread": 0.638
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1232,
+            "confidence": 0,
+            "confidenceSpread": 0.507
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "expectedCode": "29.31",
+      "expectedLabel": "Manufacture of electrical and electronic equipment for motor vehicles",
+      "verbose": "Nuestra fábrica produce componentes eléctricos para coches y camiones. Fabricamos arneses de cableado, cuadros de instrumentos del tablero, sensores y módulos de control. Suministramos directamente a plantas de ensamblaje automotriz para su instalación en vehículos nuevos.",
+      "concise": "Fabricación de componentes eléctricos automotrices y arneses de cableado",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1403,
+            "confidence": 0,
+            "confidenceSpread": 0.741
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1153,
+            "confidence": 0.703,
+            "confidenceSpread": 0.013
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "expectedCode": "85.31",
+      "expectedLabel": "General secondary education",
+      "verbose": "Somos un instituto de educación secundaria que proporciona educación a estudiantes de 12 a 18 años. Nuestro currículo cubre matemáticas, ciencias, idiomas y humanidades. Los estudiantes reciben diplomas que los cualifican para la universidad.",
+      "concise": "Instituto de secundaria que proporciona educación general para adolescentes",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1575,
+            "confidence": 0.566,
+            "confidenceSpread": 0.002
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1053,
+            "confidence": 0.658,
+            "confidenceSpread": 0.072
+          }
+        }
+      }
+    },
+    {
+      "id": 18,
+      "expectedCode": "01.47",
+      "expectedLabel": "Raising of poultry",
+      "verbose": "Tenemos una granja avícola que cría pollos de engorde para producción de carne. Tenemos grandes instalaciones donde criamos miles de aves desde polluelos hasta peso de mercado. También recolectamos y vendemos huevos de nuestra operación de gallinas ponedoras.",
+      "concise": "Granja avícola para producción de carne y huevos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1500,
+            "confidence": 0.579,
+            "confidenceSpread": 0.006
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1449,
+            "confidence": 0,
+            "confidenceSpread": 0.625
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "expectedCode": "90.13",
+      "expectedLabel": "Other arts creation activities",
+      "verbose": "Soy un escultor independiente que crea obras de arte por encargo para espacios públicos y coleccionistas privados. Trabajo con bronce, acero y piedra para crear piezas originales. También restauro esculturas históricas dañadas.",
+      "concise": "Escultor independiente que crea obras de arte por encargo",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1495,
+            "confidence": 0.627,
+            "confidenceSpread": 0.007
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1597,
+            "confidence": 0.655,
+            "confidenceSpread": 0.023
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "expectedCode": "52.23",
+      "expectedLabel": "Service activities incidental to air transportation",
+      "verbose": "Proporcionamos servicios de handling en el aeropuerto. Nuestros equipos se encargan del check-in de pasajeros, carga y descarga de equipaje, repostaje de aeronaves y operaciones en pista. Trabajamos bajo contrato con varias aerolíneas que operan en nuestro aeropuerto.",
+      "concise": "Servicios de handling aeroportuario y equipajes",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1308,
+            "confidence": 0.666,
+            "confidenceSpread": 0.009
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1828,
+            "confidence": 0.722,
+            "confidenceSpread": 0.001
+          }
+        }
+      }
+    },
+    {
+      "id": 21,
+      "expectedCode": "10.92",
+      "expectedLabel": "Manufacture of prepared pet foods",
+      "verbose": "Fabricamos productos de comida seca y húmeda para perros y gatos. Nuestra fábrica mezcla carne, cereales y vitaminas en fórmulas nutricionalmente equilibradas. Producimos nuestras propias marcas y también fabricamos marca blanca para minoristas.",
+      "concise": "Fabricación de comida para perros y gatos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1548,
+            "confidence": 0,
+            "confidenceSpread": 0.649
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1581,
+            "confidence": 0,
+            "confidenceSpread": 0.578
+          }
+        }
+      }
+    },
+    {
+      "id": 22,
+      "expectedCode": "47.81",
+      "expectedLabel": "Retail sale of motor vehicles",
+      "verbose": "Operamos puestos de mercado y ubicaciones temporales vendiendo coches y motos usados directamente a consumidores. No somos un concesionario tradicional - vendemos en mercados al aire libre y mercadillos, gestionando todo el papeleo para las transferencias de registro de vehículos.",
+      "concise": "Venta de coches usados en mercados y puestos al aire libre",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1790,
+            "confidence": 0,
+            "confidenceSpread": 0.621
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1535,
+            "confidence": 0,
+            "confidenceSpread": 0.606
+          }
+        }
+      }
+    },
+    {
+      "id": 23,
+      "expectedCode": "11.04",
+      "expectedLabel": "Manufacture of other non-distilled fermented beverages",
+      "verbose": "Producimos sidra artesanal a partir de manzanas cultivadas localmente. Nuestra sidrería fermenta zumo de manzana recién prensado en sidra alcohólica. También hacemos perada de peras e hidromiel de miel. Todas nuestras bebidas se fermentan naturalmente, no se destilan.",
+      "concise": "Producción de sidra artesanal e hidromiel",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1840,
+            "confidence": 0.631,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1368,
+            "confidence": 0,
+            "confidenceSpread": 0.592
+          }
+        }
+      }
+    },
+    {
+      "id": 24,
+      "expectedCode": "18.20",
+      "expectedLabel": "Reproduction of recorded media",
+      "verbose": "Operamos una instalación de duplicación de discos que produce copias de CDs, DVDs y Blu-rays. Manejamos pedidos a granel para sellos discográficos, empresas de software y distribuidores de películas. Nuestro servicio incluye impresión y empaquetado.",
+      "concise": "Servicios de duplicación de CD y DVD",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1919,
+            "confidence": 0,
+            "confidenceSpread": 0.617
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1437,
+            "confidence": 0.635,
+            "confidenceSpread": 0.017
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "expectedCode": "08.11",
+      "expectedLabel": "Quarrying of ornamental stone, limestone, gypsum, slate and other stone",
+      "verbose": "Operamos una cantera de mármol donde extraemos grandes bloques de piedra para la industria de la construcción. Cortamos el mármol en bruto de la montaña usando sierras de hilo, luego transportamos los bloques a plantas de procesamiento que los convierten en baldosas y losas.",
+      "concise": "Extracción de mármol y bloques de piedra",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 2004,
+            "confidence": 0,
+            "confidenceSpread": 0.585
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1310,
+            "confidence": 0,
+            "confidenceSpread": 0.567
+          }
+        }
+      }
+    },
+    {
+      "id": 26,
+      "expectedCode": "23.20",
+      "expectedLabel": "Manufacture of refractory products",
+      "verbose": "Fabricamos ladrillos y revestimientos resistentes al calor para hornos industriales. Nuestros productos se utilizan en acerías, fábricas de vidrio y plantas de cemento donde necesitan materiales que puedan soportar temperaturas extremadamente altas sin fundirse.",
+      "concise": "Fabricación de ladrillos y revestimientos refractarios para hornos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1725,
+            "confidence": 0,
+            "confidenceSpread": 0.691
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1393,
+            "confidence": 0,
+            "confidenceSpread": 0.662
+          }
+        }
+      }
+    },
+    {
+      "id": 27,
+      "expectedCode": "86.95",
+      "expectedLabel": "Physiotherapy activities",
+      "verbose": "Dirijo una clínica de fisioterapia donde tratamos a pacientes que se recuperan de lesiones y cirugías. Proporcionamos terapia manual, programas de ejercicios y servicios de rehabilitación. La mayoría de nuestros pacientes son derivados por médicos por lesiones deportivas o cuidados postoperatorios.",
+      "concise": "Clínica de fisioterapia y rehabilitación",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1783,
+            "confidence": 0.725,
+            "confidenceSpread": 0.097
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1455,
+            "confidence": 0.746,
+            "confidenceSpread": 0.105
+          }
+        }
+      }
+    },
+    {
+      "id": 28,
+      "expectedCode": "25.30",
+      "expectedLabel": "Manufacture of weapons and ammunition",
+      "verbose": "Nuestra fábrica produce armas de fuego deportivas y munición para mercados civiles y fuerzas del orden. Fabricamos rifles, escopetas y pistolas junto con los cartuchos correspondientes. Todos nuestros productos se venden a través de distribuidores autorizados.",
+      "concise": "Fabricación de armas de fuego y munición",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1492,
+            "confidence": 0.697,
+            "confidenceSpread": 0.058
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1333,
+            "confidence": 0.654,
+            "confidenceSpread": 0.085
+          }
+        }
+      }
+    },
+    {
+      "id": 29,
+      "expectedCode": "59.20",
+      "expectedLabel": "Sound recording and music publishing activities",
+      "verbose": "Operamos un estudio de grabación donde los artistas vienen a grabar sus álbumes. También gestionamos derechos de publicación musical - cuando las canciones se reproducen en la radio o se usan en anuncios, recaudamos las regalías y las distribuimos a los compositores que representamos.",
+      "concise": "Estudio de grabación musical y publicación de regalías",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1593,
+            "confidence": 0.657,
+            "confidenceSpread": 0.041
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1202,
+            "confidence": 0.674,
+            "confidenceSpread": 0.048
+          }
+        }
+      }
+    },
+    {
+      "id": 30,
+      "expectedCode": "28.22",
+      "expectedLabel": "Manufacture of lifting and handling equipment",
+      "verbose": "Construimos grúas puente y polipastos para fábricas y almacenes. Nuestros productos incluyen grúas puente, grúas pórtico y polipastos eléctricos de cadena. También fabricamos sistemas de transporte para mover materiales en instalaciones industriales.",
+      "concise": "Fabricación de grúas industriales y sistemas de transporte",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1537,
+            "confidence": 0,
+            "confidenceSpread": 0.641
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1080,
+            "confidence": 0,
+            "confidenceSpread": 0.71
+          }
+        }
+      }
+    },
+    {
+      "id": 31,
+      "expectedCode": "11.01",
+      "expectedLabel": "Distilling, rectifying and blending of spirits",
+      "verbose": "Somos una destilería artesanal que produce whisky, ginebra y vodka. Destilamos licores de malta de cereales en alambiques de cobre, envejecemos nuestro whisky en barricas de roble y mezclamos diferentes lotes para lograr perfiles de sabor consistentes para nuestros productos embotellados.",
+      "concise": "Destilería artesanal de whisky y ginebra",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1705,
+            "confidence": 0.668,
+            "confidenceSpread": 0.022
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1024,
+            "confidence": 0.678,
+            "confidenceSpread": 0.045
+          }
+        }
+      }
+    },
+    {
+      "id": 32,
+      "expectedCode": "58.11",
+      "expectedLabel": "Publishing of books",
+      "verbose": "Somos una editorial que trabaja con autores para producir y distribuir libros. Nos encargamos de la edición, diseño de portadas, impresión y distribución a librerías. Publicamos ficción, no ficción y libros infantiles tanto en formato impreso como digital.",
+      "concise": "Editorial y distribución de libros",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1431,
+            "confidence": 0.669,
+            "confidenceSpread": 0.066
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 877,
+            "confidence": 0.711,
+            "confidenceSpread": 0.007
+          }
+        }
+      }
+    },
+    {
+      "id": 33,
+      "expectedCode": "43.50",
+      "expectedLabel": "Specialised construction activities in civil engineering",
+      "verbose": "Nuestra empresa realiza trabajos especializados de cimentación para grandes proyectos de construcción. Instalamos pilotes de hormigón profundos, construimos muros de contención y hacemos estabilización de suelos para edificios y puentes. Trabajamos como subcontratistas en grandes proyectos de ingeniería civil.",
+      "concise": "Pilotaje de cimentaciones y estabilización de suelos para construcción",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1659,
+            "confidence": 0.644,
+            "confidenceSpread": 0.017
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 900,
+            "confidence": 0,
+            "confidenceSpread": 0.662
+          }
+        }
+      }
+    },
+    {
+      "id": 34,
+      "expectedCode": "56.22",
+      "expectedLabel": "Contract catering service activities and other food service activities",
+      "verbose": "Proporcionamos servicios de catering para eventos corporativos, bodas y fiestas privadas. Nuestro equipo prepara la comida en nuestra cocina central y la entrega a los lugares de eventos donde nos encargamos del montaje y servicio. También gestionamos el comedor de empleados de un gran complejo de oficinas.",
+      "concise": "Catering para eventos y servicios de comedor corporativo",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1287,
+            "confidence": 0.707,
+            "confidenceSpread": 0.022
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1233,
+            "confidence": 0.766,
+            "confidenceSpread": 0.057
+          }
+        }
+      }
+    },
+    {
+      "id": 35,
+      "expectedCode": "43.41",
+      "expectedLabel": "Roofing activities",
+      "verbose": "Somos una empresa de tejados que instala y repara tejados en edificios residenciales y comerciales. Trabajamos con tejas, chapas metálicas y membranas para tejados planos. También instalamos canalones y hacemos trabajos de impermeabilización para prevenir filtraciones.",
+      "concise": "Servicios de instalación y reparación de tejados",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1104,
+            "confidence": 0,
+            "confidenceSpread": 0.616
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1370,
+            "confidence": 0,
+            "confidenceSpread": 0.643
+          }
+        }
+      }
+    },
+    {
+      "id": 36,
+      "expectedCode": "96.23",
+      "expectedLabel": "Day spa, sauna and steam bath activities",
+      "verbose": "Operamos un spa de día que ofrece masajes terapéuticos, tratamientos faciales y corporales. Nuestros terapeutas capacitados proporcionan servicios de relajación y bienestar. También tenemos saunas y baños de vapor para nuestros clientes.",
+      "concise": "Spa de día con masajes y tratamientos de bienestar",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1636,
+            "confidence": 0.718,
+            "confidenceSpread": 0.086
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 953,
+            "confidence": 0.735,
+            "confidenceSpread": 0.049
+          }
+        }
+      }
+    },
+    {
+      "id": 37,
+      "expectedCode": "01.46",
+      "expectedLabel": "Raising of swine and pigs",
+      "verbose": "Tenemos una granja porcina donde criamos y reproducimos cerdos para producción de carne. Nuestra operación incluye instalaciones de parto, naves de destete y edificios de engorde. Nos enfocamos en el bienestar animal y prácticas agrícolas sostenibles.",
+      "concise": "Granja porcina y cría de cerdos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1051,
+            "confidence": 0,
+            "confidenceSpread": 0.636
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1334,
+            "confidence": 0,
+            "confidenceSpread": 0.607
+          }
+        }
+      }
+    },
+    {
+      "id": 38,
+      "expectedCode": "02.20",
+      "expectedLabel": "Logging",
+      "verbose": "Nuestra empresa forestal se especializa en operaciones de aprovechamiento de madera. Talamos árboles, cortamos y transportamos troncos a aserraderos. Trabajamos con propietarios de tierras para gestionar programas de tala forestal sostenible.",
+      "concise": "Aprovechamiento de madera y transporte de troncos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1275,
+            "confidence": 0,
+            "confidenceSpread": 0.725
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1066,
+            "confidence": 0,
+            "confidenceSpread": 0.709
+          }
+        }
+      }
+    },
+    {
+      "id": 39,
+      "expectedCode": "03.22",
+      "expectedLabel": "Freshwater aquaculture",
+      "verbose": "Operamos granjas piscícolas en estanques y tanques de agua dulce. Criamos y cultivamos truchas, tilapias y carpas para vender a restaurantes y distribuidores. Nuestras instalaciones incluyen criaderos y sistemas de engorde.",
+      "concise": "Piscicultura y cría de peces de agua dulce",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1366,
+            "confidence": 0.613,
+            "confidenceSpread": 0.038
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1027,
+            "confidence": 0.672,
+            "confidenceSpread": 0.016
+          }
+        }
+      }
+    },
+    {
+      "id": 40,
+      "expectedCode": "05.20",
+      "expectedLabel": "Mining of lignite",
+      "verbose": "Nuestra empresa minera extrae lignito de minas a cielo abierto. Operamos equipos de excavación pesada para retirar el recubrimiento y extraer los depósitos de carbón pardo. El lignito se vende a centrales eléctricas para generación de electricidad.",
+      "concise": "Extracción y minería de lignito",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1581,
+            "confidence": 0.747,
+            "confidenceSpread": 0.077
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 814,
+            "confidence": 0.682,
+            "confidenceSpread": 0.042
+          }
+        }
+      }
+    },
+    {
+      "id": 41,
+      "expectedCode": "06.20",
+      "expectedLabel": "Extraction of natural gas",
+      "verbose": "Operamos pozos de extracción de gas natural y sistemas de recolección. Nuestras operaciones incluyen perforación, terminación de pozos y procesamiento de gas para eliminar impurezas antes del transporte por gasoducto.",
+      "concise": "Operaciones de pozos de gas natural",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1558,
+            "confidence": 0.729,
+            "confidenceSpread": 0.024
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 823,
+            "confidence": 0.752,
+            "confidenceSpread": 0.001
+          }
+        }
+      }
+    },
+    {
+      "id": 42,
+      "expectedCode": "07.10",
+      "expectedLabel": "Mining of iron ores",
+      "verbose": "Nuestra empresa opera minas de mineral de hierro donde extraemos depósitos de magnetita y hematita. Procesamos el mineral bruto mediante trituración y separación magnética para producir concentrado de hierro para acerías.",
+      "concise": "Minería y procesamiento de mineral de hierro",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1208,
+            "confidence": 0.722,
+            "confidenceSpread": 0.019
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1043,
+            "confidence": 0,
+            "confidenceSpread": 0.727
+          }
+        }
+      }
+    },
+    {
+      "id": 43,
+      "expectedCode": "09.90",
+      "expectedLabel": "Support activities for other mining and quarrying",
+      "verbose": "Proporcionamos servicios por contrato a operaciones mineras incluyendo perforación, preparación de voladuras y desagüe de minas. Nuestro equipo especializado da soporte a canteras y sitios de extracción de minerales.",
+      "concise": "Servicios de apoyo minero y perforación",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1088,
+            "confidence": 0.682,
+            "confidenceSpread": 0.015
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1052,
+            "confidence": 0.696,
+            "confidenceSpread": 0.03
+          }
+        }
+      }
+    },
+    {
+      "id": 44,
+      "expectedCode": "10.39",
+      "expectedLabel": "Other processing and preserving of fruit and vegetables",
+      "verbose": "Nuestra planta de procesamiento de alimentos se especializa en congelar, secar y enlatar verduras y frutas. Obtenemos productos de granjas locales y los empaquetamos para clientes minoristas y de servicios alimentarios.",
+      "concise": "Planta de procesamiento de frutas y verduras",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1009,
+            "confidence": 0,
+            "confidenceSpread": 0.702
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1186,
+            "confidence": 0,
+            "confidenceSpread": 0.742
+          }
+        }
+      }
+    },
+    {
+      "id": 45,
+      "expectedCode": "12.00",
+      "expectedLabel": "Manufacture of tobacco products",
+      "verbose": "Fabricamos cigarrillos y otros productos de tabaco en nuestra instalación de producción. Nuestras operaciones incluyen mezcla de tabaco, liado, empaquetado y control de calidad.",
+      "concise": "Fabricación de cigarrillos y tabaco",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1290,
+            "confidence": 0.735,
+            "confidenceSpread": 0.052
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 949,
+            "confidence": 0.659,
+            "confidenceSpread": 0.009
+          }
+        }
+      }
+    },
+    {
+      "id": 46,
+      "expectedCode": "13.20",
+      "expectedLabel": "Weaving of textiles",
+      "verbose": "Nuestra fábrica textil opera telares industriales para tejer telas de algodón, lana e hilos sintéticos. Producimos tela para fabricantes de ropa y empresas de textiles para el hogar.",
+      "concise": "Tejido textil y producción de telas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1255,
+            "confidence": 0,
+            "confidenceSpread": 0.741
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 974,
+            "confidence": 0,
+            "confidenceSpread": 0.656
+          }
+        }
+      }
+    },
+    {
+      "id": 47,
+      "expectedCode": "13.30",
+      "expectedLabel": "Finishing of textiles",
+      "verbose": "Proporcionamos servicios de acabado textil incluyendo blanqueado, teñido, estampado y aplicación de recubrimientos especiales a telas. Nuestra planta procesa textiles para fabricantes de ropa y mobiliario para el hogar.",
+      "concise": "Teñido de telas y acabado textil",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1292,
+            "confidence": 0,
+            "confidenceSpread": 0.724
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 835,
+            "confidence": 0,
+            "confidenceSpread": 0.618
+          }
+        }
+      }
+    },
+    {
+      "id": 48,
+      "expectedCode": "14.22",
+      "expectedLabel": "Manufacture of underwear",
+      "verbose": "Nuestra fábrica de confección produce ropa interior e íntima. Fabricamos sujetadores, bragas, calzoncillos y pijamas usando operaciones de corte, costura y acabado.",
+      "concise": "Fabricación de ropa interior e íntima",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1305,
+            "confidence": 0,
+            "confidenceSpread": 0.671
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 816,
+            "confidence": 0,
+            "confidenceSpread": 0.677
+          }
+        }
+      }
+    },
+    {
+      "id": 49,
+      "expectedCode": "15.11",
+      "expectedLabel": "Tanning, dressing, dyeing of leather and fur",
+      "verbose": "Operamos una curtiduría que procesa pieles de animales crudas en cuero acabado. Nuestras operaciones incluyen remojo, curtido, teñido y acabado de cuero para uso en calzado y accesorios.",
+      "concise": "Curtido de cuero y procesamiento de pieles",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1328,
+            "confidence": 0,
+            "confidenceSpread": 0.692
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 735,
+            "confidence": 0,
+            "confidenceSpread": 0.734
+          }
+        }
+      }
+    },
+    {
+      "id": 50,
+      "expectedCode": "16.26",
+      "expectedLabel": "Manufacture of solid fuels from vegetable biomass",
+      "verbose": "Producimos pellets de madera y briquetas a partir de serrín, astillas de madera y residuos agrícolas. Nuestra planta de pellets comprime biomasa en combustible para sistemas de calefacción y centrales eléctricas.",
+      "concise": "Producción de pellets de madera y combustible de biomasa",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1106,
+            "confidence": 0.709,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 852,
+            "confidence": 0.705,
+            "confidenceSpread": 0.046
+          }
+        }
+      }
+    },
+    {
+      "id": 51,
+      "expectedCode": "17.12",
+      "expectedLabel": "Manufacture of paper and paperboard",
+      "verbose": "Nuestra fábrica de papel produce papel y cartón a partir de pulpa de madera. Operamos equipos de pulpado, prensado y secado para fabricar materiales de embalaje y papel de impresión.",
+      "concise": "Fábrica de papel y fabricación de cartón",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 996,
+            "confidence": 0.69,
+            "confidenceSpread": 0
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 908,
+            "confidence": 0,
+            "confidenceSpread": 0.614
+          }
+        }
+      }
+    },
+    {
+      "id": 52,
+      "expectedCode": "19.10",
+      "expectedLabel": "Manufacture of coke oven products",
+      "verbose": "Operamos hornos de coque que convierten carbón en coque metalúrgico para producción de acero. Nuestra instalación calienta carbón en ausencia de aire para producir coque y capturar gases subproducto.",
+      "concise": "Producción de coque para fabricación de acero",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 874,
+            "confidence": 0,
+            "confidenceSpread": 0.688
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 946,
+            "confidence": 0,
+            "confidenceSpread": 0.562
+          }
+        }
+      }
+    },
+    {
+      "id": 53,
+      "expectedCode": "20.59",
+      "expectedLabel": "Manufacture of other chemical products n.e.c.",
+      "verbose": "Nuestra planta química produce productos químicos especializados incluyendo adhesivos, selladores y compuestos industriales. Formulamos y mezclamos productos químicos para diversas aplicaciones industriales.",
+      "concise": "Fabricación de productos químicos especializados",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 915,
+            "confidence": 0,
+            "confidenceSpread": 0.698
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 875,
+            "confidence": 0,
+            "confidenceSpread": 0.67
+          }
+        }
+      }
+    },
+    {
+      "id": 54,
+      "expectedCode": "20.60",
+      "expectedLabel": "Manufacture of man-made fibres",
+      "verbose": "Fabricamos fibras sintéticas incluyendo poliéster, nailon y acrílico. Nuestro proceso de producción implica extruir soluciones de polímeros en filamentos continuos para uso textil.",
+      "concise": "Producción de fibras sintéticas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1017,
+            "confidence": 0,
+            "confidenceSpread": 0.724
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 743,
+            "confidence": 0,
+            "confidenceSpread": 0.595
+          }
+        }
+      }
+    },
+    {
+      "id": 55,
+      "expectedCode": "21.10",
+      "expectedLabel": "Manufacture of basic pharmaceutical products",
+      "verbose": "Producimos ingredientes farmacéuticos activos y compuestos básicos de medicamentos. Nuestras instalaciones de síntesis química fabrican materias primas utilizadas por empresas farmacéuticas en medicamentos terminados.",
+      "concise": "Fabricación de ingredientes farmacéuticos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1008,
+            "confidence": 0.729,
+            "confidenceSpread": 0.002
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 822,
+            "confidence": 0,
+            "confidenceSpread": 0.7
+          }
+        }
+      }
+    },
+    {
+      "id": 56,
+      "expectedCode": "22.12",
+      "expectedLabel": "Manufacture of other rubber products",
+      "verbose": "Nuestra fábrica produce productos de caucho industrial incluyendo juntas, sellos, mangueras y cintas transportadoras. Usamos procesos de moldeo y extrusión para dar forma a compuestos de caucho.",
+      "concise": "Fabricación de productos de caucho industrial",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1138,
+            "confidence": 0,
+            "confidenceSpread": 0.709
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 648,
+            "confidence": 0,
+            "confidenceSpread": 0.706
+          }
+        }
+      }
+    },
+    {
+      "id": 57,
+      "expectedCode": "22.24",
+      "expectedLabel": "Manufacture of builders' ware of plastic",
+      "verbose": "Fabricamos productos de construcción de plástico incluyendo tuberías de PVC, perfiles de ventanas y accesorios plásticos. Nuestras operaciones de extrusión y moldeo producen materiales de construcción para contratistas.",
+      "concise": "Tuberías de plástico y materiales de construcción",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1065,
+            "confidence": 0.732,
+            "confidenceSpread": 0.001
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 699,
+            "confidence": 0,
+            "confidenceSpread": 0.689
+          }
+        }
+      }
+    },
+    {
+      "id": 58,
+      "expectedCode": "23.91",
+      "expectedLabel": "Manufacture of abrasive products",
+      "verbose": "Producimos muelas abrasivas, papel de lija y discos abrasivos para uso industrial. Nuestros productos se fabrican uniendo granos abrasivos a materiales de soporte para aplicaciones de corte y pulido.",
+      "concise": "Producción de muelas abrasivas y papel de lija",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 993,
+            "confidence": 0.698,
+            "confidenceSpread": 0.005
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1084,
+            "confidence": 0,
+            "confidenceSpread": 0.608
+          }
+        }
+      }
+    },
+    {
+      "id": 59,
+      "expectedCode": "24.10",
+      "expectedLabel": "Manufacture of basic iron and steel and of ferro-alloys",
+      "verbose": "Nuestra acería produce productos básicos de hierro y acero a partir de materias primas. Operamos altos hornos, convertidores de oxígeno y trenes de laminación para fabricar planchas, palanquillas y bobinas de acero.",
+      "concise": "Acería y producción de hierro",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 833,
+            "confidence": 0,
+            "confidenceSpread": 0.69
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 931,
+            "confidence": 0,
+            "confidenceSpread": 0.557
+          }
+        }
+      }
+    },
+    {
+      "id": 60,
+      "expectedCode": "24.42",
+      "expectedLabel": "Aluminium production",
+      "verbose": "Producimos aluminio primario mediante fundición electrolítica de alúmina. Nuestra fundición opera celdas de reducción para convertir óxido de aluminio en lingotes y palanquillas de metal.",
+      "concise": "Fundición de aluminio y producción de lingotes",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 768,
+            "confidence": 0.705,
+            "confidenceSpread": 0.031
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 996,
+            "confidence": 0.668,
+            "confidenceSpread": 0
+          }
+        }
+      }
+    },
+    {
+      "id": 61,
+      "expectedCode": "25.53",
+      "expectedLabel": "Machining of metals",
+      "verbose": "Nuestro taller mecánico proporciona servicios de mecanizado de precisión de metales. Usamos tornos CNC, fresadoras y equipos de rectificado para producir piezas metálicas personalizadas para clientes industriales.",
+      "concise": "Mecanizado CNC y piezas metálicas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 947,
+            "confidence": 0,
+            "confidenceSpread": 0.714
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 829,
+            "confidence": 0,
+            "confidenceSpread": 0.739
+          }
+        }
+      }
+    },
+    {
+      "id": 62,
+      "expectedCode": "26.30",
+      "expectedLabel": "Manufacture of communication equipment",
+      "verbose": "Diseñamos y fabricamos equipos de telecomunicaciones incluyendo routers, switches y puntos de acceso inalámbrico. Nuestros productos permiten redes de datos para empresas y proveedores de servicios.",
+      "concise": "Equipos de red y hardware de telecomunicaciones",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 965,
+            "confidence": 0.689,
+            "confidenceSpread": 0.022
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 860,
+            "confidence": 0.686,
+            "confidenceSpread": 0.011
+          }
+        }
+      }
+    },
+    {
+      "id": 63,
+      "expectedCode": "27.12",
+      "expectedLabel": "Manufacture of electricity distribution and control apparatus",
+      "verbose": "Fabricamos aparamenta eléctrica, disyuntores y paneles de distribución. Nuestros productos controlan y protegen sistemas eléctricos en edificios e instalaciones industriales.",
+      "concise": "Fabricación de aparamenta y paneles eléctricos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 918,
+            "confidence": 0,
+            "confidenceSpread": 0.726
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 702,
+            "confidence": 0,
+            "confidenceSpread": 0.635
+          }
+        }
+      }
+    },
+    {
+      "id": 64,
+      "expectedCode": "27.20",
+      "expectedLabel": "Manufacture of batteries and accumulators",
+      "verbose": "Nuestra fábrica produce baterías y sistemas de almacenamiento de energía incluyendo baterías de plomo-ácido, iones de litio y níquel. Fabricamos baterías para aplicaciones automotrices, industriales y de consumo.",
+      "concise": "Fabricación de baterías y almacenamiento de energía",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1010,
+            "confidence": 0,
+            "confidenceSpread": 0.726
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 718,
+            "confidence": 0,
+            "confidenceSpread": 0.591
+          }
+        }
+      }
+    },
+    {
+      "id": 65,
+      "expectedCode": "28.42",
+      "expectedLabel": "Manufacture of other machine tools",
+      "verbose": "Construimos máquinas herramienta industriales para metalurgia y fabricación. Nuestros productos incluyen prensas, cizallas y máquinas de conformado usadas en fábricas para dar forma a piezas metálicas.",
+      "concise": "Fabricación de máquinas herramienta y prensas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1085,
+            "confidence": 0,
+            "confidenceSpread": 0.687
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1133,
+            "confidence": 0,
+            "confidenceSpread": 0.65
+          }
+        }
+      }
+    },
+    {
+      "id": 66,
+      "expectedCode": "30.92",
+      "expectedLabel": "Manufacture of bicycles and invalid carriages",
+      "verbose": "Fabricamos bicicletas, e-bikes y ayudas de movilidad incluyendo sillas de ruedas. Nuestra producción incluye soldadura de cuadros, ensamblaje de componentes y pruebas finales de calidad.",
+      "concise": "Fabricación de bicicletas y sillas de ruedas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 964,
+            "confidence": 0.645,
+            "confidenceSpread": 0.01
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1550,
+            "confidence": 0.605,
+            "confidenceSpread": 0.01
+          }
+        }
+      }
+    },
+    {
+      "id": 67,
+      "expectedCode": "30.99",
+      "expectedLabel": "Manufacture of other transport equipment n.e.c.",
+      "verbose": "Producimos equipos de transporte especializados incluyendo carritos de compra, carros de equipaje y vehículos de apoyo en tierra para aeropuertos. Nuestros productos sirven a las industrias minorista y de transporte.",
+      "concise": "Fabricación de carritos de compra y carros",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1322,
+            "confidence": 0.684,
+            "confidenceSpread": 0.031
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1220,
+            "confidence": 0,
+            "confidenceSpread": 0.677
+          }
+        }
+      }
+    },
+    {
+      "id": 68,
+      "expectedCode": "31.00",
+      "expectedLabel": "Manufacture of furniture",
+      "verbose": "Nuestra fábrica de muebles produce sillas, mesas, armarios y mobiliario de oficina. Trabajamos con madera, metal y tapicería para fabricar muebles para hogares y empresas.",
+      "concise": "Fabricación de muebles y carpintería",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1285,
+            "confidence": 0,
+            "confidenceSpread": 0.682
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1334,
+            "confidence": 0,
+            "confidenceSpread": 0.558
+          }
+        }
+      }
+    },
+    {
+      "id": 69,
+      "expectedCode": "32.91",
+      "expectedLabel": "Manufacture of brooms and brushes",
+      "verbose": "Fabricamos cepillos de limpieza, escobas y brochas para pintar. Nuestra producción implica insertar cerdas en cabezales de cepillo y ensamblar mangos para productos de limpieza domésticos e industriales.",
+      "concise": "Fabricación de cepillos y escobas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1526,
+            "confidence": 0,
+            "confidenceSpread": 0.694
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1066,
+            "confidence": 0,
+            "confidenceSpread": 0.545
+          }
+        }
+      }
+    },
+    {
+      "id": 70,
+      "expectedCode": "33.14",
+      "expectedLabel": "Repair and maintenance of electrical equipment",
+      "verbose": "Reparamos y damos servicio a equipos eléctricos industriales incluyendo motores, transformadores y generadores. Nuestros técnicos diagnostican averías, rebobinan bobinas y restauran equipos a condiciones de funcionamiento.",
+      "concise": "Reparación de motores eléctricos y transformadores",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1631,
+            "confidence": 0,
+            "confidenceSpread": 0.713
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 926,
+            "confidence": 0,
+            "confidenceSpread": 0.743
+          }
+        }
+      }
+    },
+    {
+      "id": 71,
+      "expectedCode": "33.20",
+      "expectedLabel": "Installation of industrial machinery and equipment",
+      "verbose": "Instalamos y ponemos en marcha maquinaria industrial en fábricas y plantas. Nuestros equipos se encargan de las maniobras, alineación, conexiones de tuberías y pruebas de arranque para equipos de producción.",
+      "concise": "Servicios de instalación de maquinaria industrial",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1756,
+            "confidence": 0.643,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 822,
+            "confidence": 0.685,
+            "confidenceSpread": 0.024
+          }
+        }
+      }
+    },
+    {
+      "id": 72,
+      "expectedCode": "35.12",
+      "expectedLabel": "Production of electricity from renewable sources",
+      "verbose": "Operamos parques eólicos y plantas solares que generan electricidad renovable. Nuestras instalaciones incluyen turbinas y paneles fotovoltaicos conectados a la red eléctrica.",
+      "concise": "Generación de energía eólica y solar",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1846,
+            "confidence": 0.687,
+            "confidenceSpread": 0.047
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 680,
+            "confidence": 0.721,
+            "confidenceSpread": 0.072
+          }
+        }
+      }
+    },
+    {
+      "id": 73,
+      "expectedCode": "35.13",
+      "expectedLabel": "Transmission of electricity",
+      "verbose": "Operamos líneas de transmisión de alta tensión que transportan electricidad a través de regiones. Nuestra infraestructura conecta centrales eléctricas con redes de distribución locales.",
+      "concise": "Operaciones de líneas eléctricas de alta tensión",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1530,
+            "confidence": 0.647,
+            "confidenceSpread": 0.069
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 666,
+            "confidence": 0,
+            "confidenceSpread": 0.609
+          }
+        }
+      }
+    },
+    {
+      "id": 74,
+      "expectedCode": "36.00",
+      "expectedLabel": "Water collection, treatment and supply",
+      "verbose": "Operamos plantas de tratamiento de agua que purifican y distribuyen agua potable. Nuestras instalaciones recogen agua bruta, la filtran y desinfectan, y luego la bombean a través del sistema de agua municipal.",
+      "concise": "Tratamiento de agua y suministro municipal",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 908,
+            "confidence": 0.735,
+            "confidenceSpread": 0.054
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1251,
+            "confidence": 0.72,
+            "confidenceSpread": 0.03
+          }
+        }
+      }
+    },
+    {
+      "id": 75,
+      "expectedCode": "37.00",
+      "expectedLabel": "Sewerage",
+      "verbose": "Operamos instalaciones de tratamiento de aguas residuales que procesan aguas residuales de hogares y empresas. Nuestra planta elimina contaminantes mediante tratamiento biológico y químico antes del vertido.",
+      "concise": "Tratamiento de aguas residuales y depuración",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 934,
+            "confidence": 0.648,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1216,
+            "confidence": 0.686,
+            "confidenceSpread": 0.029
+          }
+        }
+      }
+    },
+    {
+      "id": 76,
+      "expectedCode": "38.11",
+      "expectedLabel": "Collection of non-hazardous waste",
+      "verbose": "Proporcionamos servicios de recogida de basura para clientes residenciales y comerciales. Nuestros camiones siguen rutas programadas para recoger residuos domésticos y entregarlos a vertederos o instalaciones de reciclaje.",
+      "concise": "Recogida de basura y transporte de residuos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 919,
+            "confidence": 0,
+            "confidenceSpread": 0.653
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1157,
+            "confidence": 0,
+            "confidenceSpread": 0.722
+          }
+        }
+      }
+    },
+    {
+      "id": 77,
+      "expectedCode": "38.32",
+      "expectedLabel": "Landfilling or permanent storage",
+      "verbose": "Operamos un vertedero sanitario que recibe y almacena permanentemente residuos sólidos municipales. Nuestro sitio incluye celdas diseñadas, sistemas de recogida de lixiviados e infraestructura de recuperación de gas.",
+      "concise": "Operaciones de vertedero y eliminación de residuos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1187,
+            "confidence": 0,
+            "confidenceSpread": 0.623
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 898,
+            "confidence": 0,
+            "confidenceSpread": 0.697
+          }
+        }
+      }
+    },
+    {
+      "id": 78,
+      "expectedCode": "39.00",
+      "expectedLabel": "Remediation activities and other waste management service activities",
+      "verbose": "Limpiamos sitios industriales contaminados y terrenos abandonados. Nuestro trabajo de remediación ambiental incluye excavación de suelos, tratamiento de aguas subterráneas y eliminación de materiales peligrosos.",
+      "concise": "Limpieza ambiental y remediación de sitios",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1192,
+            "confidence": 0.656,
+            "confidenceSpread": 0.022
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 874,
+            "confidence": 0.656,
+            "confidenceSpread": 0.026
+          }
+        }
+      }
+    },
+    {
+      "id": 79,
+      "expectedCode": "41.00",
+      "expectedLabel": "Construction of residential and non-residential buildings",
+      "verbose": "Nuestra constructora construye casas, edificios de apartamentos y propiedades comerciales. Nos encargamos de la contratación general desde los trabajos de cimentación hasta el acabado, coordinando todos los oficios en obra.",
+      "concise": "Construcción de edificios y contratación general",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1335,
+            "confidence": 0.694,
+            "confidenceSpread": 0.049
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 701,
+            "confidence": 0.735,
+            "confidenceSpread": 0.026
+          }
+        }
+      }
+    },
+    {
+      "id": 80,
+      "expectedCode": "42.22",
+      "expectedLabel": "Construction of utility projects for electricity and telecommunications",
+      "verbose": "Construimos infraestructura de transmisión eléctrica incluyendo líneas de alta tensión, subestaciones y torres de telecomunicaciones. Nuestros equipos instalan postes, tienden cables y conectan equipos.",
+      "concise": "Construcción de líneas eléctricas y torres de telecomunicaciones",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1470,
+            "confidence": 0.65,
+            "confidenceSpread": 0.01
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 571,
+            "confidence": 0,
+            "confidenceSpread": 0.717
+          }
+        }
+      }
+    },
+    {
+      "id": 81,
+      "expectedCode": "43.32",
+      "expectedLabel": "Joinery installation",
+      "verbose": "Instalamos carpintería interior incluyendo puertas, ventanas, escaleras y armarios empotrados. Nuestros carpinteros colocan productos de carpintería prefabricados en edificios residenciales y comerciales.",
+      "concise": "Servicios de instalación de puertas y ventanas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1382,
+            "confidence": 0,
+            "confidenceSpread": 0.652
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 700,
+            "confidence": 0,
+            "confidenceSpread": 0.64
+          }
+        }
+      }
+    },
+    {
+      "id": 82,
+      "expectedCode": "46.42",
+      "expectedLabel": "Wholesale of clothing and footwear",
+      "verbose": "Distribuimos ropa y calzado a tiendas minoristas. Nuestro almacén tiene prendas de fabricantes y entregamos pedidos al por mayor a minoristas de moda y grandes almacenes.",
+      "concise": "Distribución mayorista de ropa y calzado",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 797,
+            "confidence": 0.629,
+            "confidenceSpread": 0.011
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1215,
+            "confidence": 0,
+            "confidenceSpread": 0.547
+          }
+        }
+      }
+    },
+    {
+      "id": 83,
+      "expectedCode": "47.30",
+      "expectedLabel": "Retail sale of automotive fuel",
+      "verbose": "Operamos gasolineras que venden combustible a automovilistas. Nuestras estaciones tienen surtidores de gasolina y diésel, además de una tienda que vende aperitivos, bebidas y accesorios para coches.",
+      "concise": "Gasolinera y venta minorista de combustible",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 838,
+            "confidence": 0.594,
+            "confidenceSpread": 0.016
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 1168,
+            "confidence": 0.634,
+            "confidenceSpread": 0.031
+          }
+        }
+      }
+    },
+    {
+      "id": 84,
+      "expectedCode": "49.20",
+      "expectedLabel": "Freight rail transport",
+      "verbose": "Operamos trenes de mercancías que transportan carga a través de la red ferroviaria. Nuestras locomotoras transportan contenedores, materias primas a granel y productos manufacturados entre terminales.",
+      "concise": "Transporte ferroviario de mercancías y carga",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 889,
+            "confidence": 0.692,
+            "confidenceSpread": 0.009
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 1156,
+            "confidence": 0.663,
+            "confidenceSpread": 0.028
+          }
+        }
+      }
+    },
+    {
+      "id": 85,
+      "expectedCode": "49.50",
+      "expectedLabel": "Transport via pipeline",
+      "verbose": "Operamos oleoductos y gasoductos que transportan petróleo, gas natural y productos refinados. Nuestra red incluye estaciones de bombeo, terminales de almacenamiento y sistemas de monitoreo.",
+      "concise": "Operaciones de oleoductos y gasoductos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1049,
+            "confidence": 0,
+            "confidenceSpread": 0.676
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1020,
+            "confidence": 0,
+            "confidenceSpread": 0.761
+          }
+        }
+      }
+    },
+    {
+      "id": 86,
+      "expectedCode": "50.30",
+      "expectedLabel": "Inland passenger water transport",
+      "verbose": "Operamos servicios de ferry de pasajeros en ríos y lagos. Nuestros barcos transportan viajeros y turistas a lo largo de rutas fluviales programadas en la región.",
+      "concise": "Servicios de ferry fluvial y barcos de pasajeros",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1115,
+            "confidence": 0.684,
+            "confidenceSpread": 0.028
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 980,
+            "confidence": 0.706,
+            "confidenceSpread": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 87,
+      "expectedCode": "51.10",
+      "expectedLabel": "Passenger air transport",
+      "verbose": "Operamos vuelos de aerolíneas programados que transportan pasajeros entre ciudades. Nuestra flota de aeronaves proporciona servicios de viaje aéreo nacionales e internacionales.",
+      "concise": "Vuelos comerciales de pasajeros de aerolínea",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1341,
+            "confidence": 0.695,
+            "confidenceSpread": 0.001
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 759,
+            "confidence": 0,
+            "confidenceSpread": 0.612
+          }
+        }
+      }
+    },
+    {
+      "id": 88,
+      "expectedCode": "52.31",
+      "expectedLabel": "Intermediation service activities for freight transportation",
+      "verbose": "Conectamos cargadores con empresas de transporte a través de nuestra plataforma de corretaje de carga. Emparejamos cargas de mercancías con transportistas disponibles y gestionamos la coordinación logística por una comisión.",
+      "concise": "Corretaje de carga y emparejamiento de cargas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 5,
+            "latency": 1398,
+            "confidence": 0.616,
+            "confidenceSpread": 0.033
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 720,
+            "confidence": 0,
+            "confidenceSpread": 0.662
+          }
+        }
+      }
+    },
+    {
+      "id": 89,
+      "expectedCode": "53.30",
+      "expectedLabel": "Intermediation service activities for postal and courier activities",
+      "verbose": "Operamos una plataforma que conecta remitentes con servicios de mensajería. Los clientes reservan entregas a través de nuestra app y los emparejamos con repartidores disponibles por una tarifa.",
+      "concise": "Plataforma de reserva de mensajería y emparejamiento de entregas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1347,
+            "confidence": 0.598,
+            "confidenceSpread": 0.01
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 818,
+            "confidence": 0,
+            "confidenceSpread": 0.684
+          }
+        }
+      }
+    },
+    {
+      "id": 90,
+      "expectedCode": "55.30",
+      "expectedLabel": "Camping grounds and recreational vehicle parks",
+      "verbose": "Operamos un camping con parcelas para tiendas y conexiones para autocaravanas. Nuestras instalaciones incluyen bloques de duchas, lavandería y una pequeña tienda para campistas que pasan la noche.",
+      "concise": "Operaciones de camping y área de autocaravanas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 936,
+            "confidence": 0.636,
+            "confidenceSpread": 0.034
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1210,
+            "confidence": 0.752,
+            "confidenceSpread": 0.086
+          }
+        }
+      }
+    },
+    {
+      "id": 91,
+      "expectedCode": "60.10",
+      "expectedLabel": "Radio broadcasting and audio distribution activities",
+      "verbose": "Operamos una emisora de radio que emite música, noticias y programas de entrevistas. Nuestro estudio produce programas en directo y transmitimos por frecuencias FM y streaming por internet.",
+      "concise": "Emisión de estación de radio",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 989,
+            "confidence": 0.728,
+            "confidenceSpread": 0.105
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1134,
+            "confidence": 0.749,
+            "confidenceSpread": 0.154
+          }
+        }
+      }
+    },
+    {
+      "id": 92,
+      "expectedCode": "61.90",
+      "expectedLabel": "Other telecommunication activities",
+      "verbose": "Proporcionamos servicios de comunicación por satélite para ubicaciones marítimas y remotas. Nuestra red permite conectividad de voz y datos donde la infraestructura tradicional de telecomunicaciones no está disponible.",
+      "concise": "Servicios de comunicaciones por satélite",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 997,
+            "confidence": 0.65,
+            "confidenceSpread": 0.022
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1130,
+            "confidence": 0.648,
+            "confidenceSpread": 0.015
+          }
+        }
+      }
+    },
+    {
+      "id": 93,
+      "expectedCode": "62.20",
+      "expectedLabel": "Computer consultancy and computer facilities management activities",
+      "verbose": "Proporcionamos consultoría de TI y gestionamos sistemas informáticos para empresas. Nuestro equipo se encarga de la administración de servidores, gestión de redes y soporte técnico bajo contratos de externalización.",
+      "concise": "Consultoría de TI y gestión de sistemas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1130,
+            "confidence": 0.575,
+            "confidenceSpread": 0.014
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1029,
+            "confidence": 0,
+            "confidenceSpread": 0.603
+          }
+        }
+      }
+    },
+    {
+      "id": 94,
+      "expectedCode": "63.10",
+      "expectedLabel": "Computing infrastructure, data processing, hosting and related activities",
+      "verbose": "Operamos centros de datos que alojan servidores e infraestructura cloud para clientes. Nuestras instalaciones proporcionan colocación, hosting gestionado y recursos informáticos bajo demanda.",
+      "concise": "Servicios de centro de datos y hosting en la nube",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1168,
+            "confidence": 0.691,
+            "confidenceSpread": 0.098
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 976,
+            "confidence": 0.675,
+            "confidenceSpread": 0.076
+          }
+        }
+      }
+    },
+    {
+      "id": 95,
+      "expectedCode": "64.11",
+      "expectedLabel": "Central banking",
+      "verbose": "Somos el banco central nacional responsable de la política monetaria y emisión de moneda. Regulamos bancos comerciales, gestionamos reservas de divisas y mantenemos la estabilidad del sistema financiero.",
+      "concise": "Banco central y autoridad monetaria",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1391,
+            "confidence": 0.662,
+            "confidenceSpread": 0.031
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 736,
+            "confidence": 0.761,
+            "confidenceSpread": 0.119
+          }
+        }
+      }
+    },
+    {
+      "id": 96,
+      "expectedCode": "64.91",
+      "expectedLabel": "Financial leasing",
+      "verbose": "Proporcionamos servicios de arrendamiento de equipos donde las empresas financian maquinaria y vehículos mediante contratos de leasing. Al final del plazo del arrendamiento, los clientes pueden comprar el activo.",
+      "concise": "Leasing y financiación de equipos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1420,
+            "confidence": 0.631,
+            "confidenceSpread": 0.028
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 664,
+            "confidence": 0.758,
+            "confidenceSpread": 0.008
+          }
+        }
+      }
+    },
+    {
+      "id": 97,
+      "expectedCode": "65.30",
+      "expectedLabel": "Pension funding",
+      "verbose": "Gestionamos fondos de pensiones que recaudan contribuciones de empleadores y empleados. Invertimos los activos y pagamos prestaciones de jubilación a los miembros cuando alcanzan la edad de jubilación.",
+      "concise": "Gestión de fondos de pensiones",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1333,
+            "confidence": 0.659,
+            "confidenceSpread": 0.064
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 623,
+            "confidence": 0.745,
+            "confidenceSpread": 0.121
+          }
+        }
+      }
+    },
+    {
+      "id": 98,
+      "expectedCode": "66.21",
+      "expectedLabel": "Risk and damage evaluation",
+      "verbose": "Evaluamos reclamaciones de seguros inspeccionando propiedades dañadas y estimando costes de reparación. Nuestros peritos investigan incidentes y preparan informes para compañías de seguros.",
+      "concise": "Ajuste y evaluación de reclamaciones de seguros",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 745,
+            "confidence": 0.629,
+            "confidenceSpread": 0.077
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1352,
+            "confidence": 0.627,
+            "confidenceSpread": 0.017
+          }
+        }
+      }
+    },
+    {
+      "id": 99,
+      "expectedCode": "68.11",
+      "expectedLabel": "Buying and selling of own real estate",
+      "verbose": "Compramos propiedades para renovar y revender con beneficio. Nuestra empresa compra casas infravaloradas, las mejora y las vende a compradores en el mercado local.",
+      "concise": "Inversión inmobiliaria y compraventa de propiedades",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 896,
+            "confidence": 0.633,
+            "confidenceSpread": 0.016
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1240,
+            "confidence": 0.673,
+            "confidenceSpread": 0.008
+          }
+        }
+      }
+    },
+    {
+      "id": 100,
+      "expectedCode": "69.20",
+      "expectedLabel": "Accounting, bookkeeping and auditing activities; tax consultancy",
+      "verbose": "Nuestra firma de contabilidad proporciona servicios de contabilidad, preparación de impuestos y auditoría. Ayudamos a empresas a mantener registros financieros, presentar declaraciones de impuestos y cumplir con las regulaciones.",
+      "concise": "Firma de contabilidad y servicios fiscales",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 917,
+            "confidence": 0.576,
+            "confidenceSpread": 0.04
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1232,
+            "confidence": 0.638,
+            "confidenceSpread": 0.063
+          }
+        }
+      }
+    },
+    {
+      "id": 101,
+      "expectedCode": "70.10",
+      "expectedLabel": "Activities of head offices",
+      "verbose": "Somos la sede corporativa que supervisa nuestro grupo de empresas subsidiarias. Nuestra oficina central gestiona la planificación estratégica, control financiero y dirección de las unidades de negocio.",
+      "concise": "Sede corporativa y gestión de grupo",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 906,
+            "confidence": 0,
+            "confidenceSpread": 0.6
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1172,
+            "confidence": 0,
+            "confidenceSpread": 0.664
+          }
+        }
+      }
+    },
+    {
+      "id": 102,
+      "expectedCode": "71.12",
+      "expectedLabel": "Engineering activities and related technical consultancy",
+      "verbose": "Nuestra consultora de ingeniería diseña edificios, puentes y proyectos de infraestructura. Proporcionamos cálculos estructurales, planos técnicos y gestión de proyectos para clientes de construcción.",
+      "concise": "Diseño de ingeniería y consultoría técnica",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1063,
+            "confidence": 0,
+            "confidenceSpread": 0.679
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1228,
+            "confidence": 0,
+            "confidenceSpread": 0.54
+          }
+        }
+      }
+    },
+    {
+      "id": 103,
+      "expectedCode": "72.10",
+      "expectedLabel": "Research and experimental development on natural sciences and engineering",
+      "verbose": "Nuestro laboratorio de investigación realiza experimentos científicos en biotecnología y ciencia de materiales. Desarrollamos nuevas tecnologías y publicamos hallazgos en revistas académicas.",
+      "concise": "Investigación científica y desarrollo de laboratorio",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1123,
+            "confidence": 0.715,
+            "confidenceSpread": 0.023
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1114,
+            "confidence": 0.713,
+            "confidenceSpread": 0.011
+          }
+        }
+      }
+    },
+    {
+      "id": 104,
+      "expectedCode": "73.30",
+      "expectedLabel": "Public relations and communication activities",
+      "verbose": "Somos una agencia de relaciones públicas que gestiona comunicaciones y reputación para clientes corporativos. Redactamos comunicados de prensa, organizamos eventos mediáticos y gestionamos comunicaciones de crisis.",
+      "concise": "Relaciones públicas y gestión de medios",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1370,
+            "confidence": 0.618,
+            "confidenceSpread": 0.026
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 871,
+            "confidence": 0.57,
+            "confidenceSpread": 0.028
+          }
+        }
+      }
+    },
+    {
+      "id": 105,
+      "expectedCode": "74.20",
+      "expectedLabel": "Photographic activities",
+      "verbose": "Operamos un estudio de fotografía que ofrece servicios de retrato, eventos y fotografía comercial. También hacemos edición de fotos, impresión y vendemos impresiones enmarcadas a clientes.",
+      "concise": "Estudio de fotografía y servicios fotográficos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1528,
+            "confidence": 0.619,
+            "confidenceSpread": 0.02
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 821,
+            "confidence": 0,
+            "confidenceSpread": 0.669
+          }
+        }
+      }
+    },
+    {
+      "id": 106,
+      "expectedCode": "74.99",
+      "expectedLabel": "All other professional, scientific and technical activities n.e.c.",
+      "verbose": "Proporcionamos servicios de consultoría especializados incluyendo evaluaciones de impacto ambiental y estudios de viabilidad. Nuestros expertos asesoran a clientes en asuntos técnicos en diversas industrias.",
+      "concise": "Servicios de consultoría técnica especializada",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 949,
+            "confidence": 0,
+            "confidenceSpread": 0.649
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1257,
+            "confidence": 0,
+            "confidenceSpread": 0.639
+          }
+        }
+      }
+    },
+    {
+      "id": 107,
+      "expectedCode": "75.00",
+      "expectedLabel": "Veterinary activities",
+      "verbose": "Dirigimos una clínica veterinaria que trata gatos, perros y otras mascotas. Nuestros veterinarios proporcionan exámenes, vacunas, cirugías y atención de emergencia para animales.",
+      "concise": "Clínica veterinaria y atención sanitaria animal",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1116,
+            "confidence": 0.686,
+            "confidenceSpread": 0.047
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1259,
+            "confidence": 0.733,
+            "confidenceSpread": 0.076
+          }
+        }
+      }
+    },
+    {
+      "id": 108,
+      "expectedCode": "77.35",
+      "expectedLabel": "Rental and leasing of air transport equipment",
+      "verbose": "Arrendamos aeronaves comerciales a aerolíneas bajo acuerdos a largo plazo. Nuestra cartera incluye aviones de pasajeros y de carga que las aerolíneas operan bajo contratos de arrendamiento.",
+      "concise": "Arrendamiento de aeronaves a aerolíneas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1638,
+            "confidence": 0.632,
+            "confidenceSpread": 0.035
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 687,
+            "confidence": 0.645,
+            "confidenceSpread": 0.001
+          }
+        }
+      }
+    },
+    {
+      "id": 109,
+      "expectedCode": "77.51",
+      "expectedLabel": "Intermediation service activities for rental and leasing of cars, motorhomes and trailers",
+      "verbose": "Operamos una plataforma que conecta personas que quieren alquilar coches con propietarios de vehículos. Los usuarios reservan a través de nuestra app y cobramos una comisión por cada transacción de alquiler.",
+      "concise": "Plataforma de alquiler de coches entre particulares",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1091,
+            "confidence": 0,
+            "confidenceSpread": 0.583
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1026,
+            "confidence": 0,
+            "confidenceSpread": 0.618
+          }
+        }
+      }
+    },
+    {
+      "id": 110,
+      "expectedCode": "78.20",
+      "expectedLabel": "Temporary employment agency activities and other human resource provisions",
+      "verbose": "Somos una agencia de empleo que coloca trabajadores temporales en empresas clientes. Reclutamos, empleamos y asignamos trabajadores a empresas que necesitan personal a corto plazo.",
+      "concise": "Agencia de trabajo temporal y servicios de personal",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 4,
+            "latency": 938,
+            "confidence": 0.601,
+            "confidenceSpread": 0.036
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 962,
+            "confidence": 0,
+            "confidenceSpread": 0.707
+          }
+        }
+      }
+    },
+    {
+      "id": 111,
+      "expectedCode": "79.90",
+      "expectedLabel": "Other reservation service and related activities",
+      "verbose": "Vendemos entradas y hacemos reservas para conciertos, eventos deportivos y atracciones. Nuestro servicio de reservas ayuda a clientes a asegurar asientos en lugares de entretenimiento.",
+      "concise": "Venta de entradas para eventos y reservas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1456,
+            "confidence": 0.622,
+            "confidenceSpread": 0.006
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 646,
+            "confidence": 0.634,
+            "confidenceSpread": 0.027
+          }
+        }
+      }
+    },
+    {
+      "id": 112,
+      "expectedCode": "80.09",
+      "expectedLabel": "Security activities n.e.c.",
+      "verbose": "Proporcionamos consultoría de seguridad y servicios de evaluación de riesgos para empresas. Nuestros expertos analizan vulnerabilidades y recomiendan medidas de protección sin proporcionar servicios de vigilancia.",
+      "concise": "Consultoría de seguridad y evaluación de riesgos",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1060,
+            "confidence": 0.576,
+            "confidenceSpread": 0.01
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 861,
+            "confidence": 0.596,
+            "confidenceSpread": 0.045
+          }
+        }
+      }
+    },
+    {
+      "id": 113,
+      "expectedCode": "81.22",
+      "expectedLabel": "Other building and industrial cleaning activities",
+      "verbose": "Nos especializamos en servicios de limpieza industrial incluyendo limpieza de suelos de fábrica, desengrase de maquinaria y limpieza post-construcción. Nuestros equipos manejan trabajos de limpieza difíciles en instalaciones comerciales.",
+      "concise": "Servicios de limpieza industrial y de fábricas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1227,
+            "confidence": 0,
+            "confidenceSpread": 0.637
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 662,
+            "confidence": 0,
+            "confidenceSpread": 0.681
+          }
+        }
+      }
+    },
+    {
+      "id": 114,
+      "expectedCode": "82.99",
+      "expectedLabel": "Other business support service activities n.e.c.",
+      "verbose": "Proporcionamos servicios de back-office incluyendo entrada de datos, escaneo de documentos y gestión de correo para clientes corporativos. Nuestro equipo procesa documentación y gestiona tareas administrativas.",
+      "concise": "Soporte de back-office y administrativo",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 820,
+            "confidence": 0,
+            "confidenceSpread": 0.688
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1350,
+            "confidence": 0,
+            "confidenceSpread": 0.749
+          }
+        }
+      }
+    },
+    {
+      "id": 115,
+      "expectedCode": "84.25",
+      "expectedLabel": "Fire service activities",
+      "verbose": "Somos el cuerpo de bomberos municipal que responde a incendios y emergencias. Nuestros bomberos operan camiones, extinguen incendios, realizan rescates y proporcionan educación sobre seguridad pública.",
+      "concise": "Cuerpo de bomberos y respuesta a emergencias",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 2,
+            "latency": 891,
+            "confidence": 0.62,
+            "confidenceSpread": 0.019
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1344,
+            "confidence": 0,
+            "confidenceSpread": 0.619
+          }
+        }
+      }
+    },
+    {
+      "id": 116,
+      "expectedCode": "85.20",
+      "expectedLabel": "Primary education",
+      "verbose": "Operamos una escuela primaria que enseña a niños de 6 a 11 años. Nuestros profesores imparten el currículo nacional que cubre lectura, escritura, matemáticas y ciencias básicas.",
+      "concise": "Escuela primaria y educación elemental",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 949,
+            "confidence": 0.642,
+            "confidenceSpread": 0.067
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1299,
+            "confidence": 0.69,
+            "confidenceSpread": 0.066
+          }
+        }
+      }
+    },
+    {
+      "id": 117,
+      "expectedCode": "86.22",
+      "expectedLabel": "Medical specialists activities",
+      "verbose": "Somos una consulta médica especializada con cardiólogos y neurólogos. Los pacientes son derivados a nosotros por sus médicos de cabecera para diagnóstico y tratamiento de condiciones específicas.",
+      "concise": "Consulta de médicos especialistas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1070,
+            "confidence": 0.584,
+            "confidenceSpread": 0.006
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1214,
+            "confidence": 0.59,
+            "confidenceSpread": 0.054
+          }
+        }
+      }
+    },
+    {
+      "id": 118,
+      "expectedCode": "87.20",
+      "expectedLabel": "Residential care activities for persons living with or having a diagnosis of a mental illness or substance abuse",
+      "verbose": "Operamos un centro de tratamiento residencial para personas que se recuperan de adicciones y condiciones de salud mental. Los residentes viven en el centro mientras reciben terapia y apoyo de rehabilitación.",
+      "concise": "Residencia de tratamiento de adicciones y salud mental",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1202,
+            "confidence": 0.706,
+            "confidenceSpread": 0.053
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1093,
+            "confidence": 0.734,
+            "confidenceSpread": 0.087
+          }
+        }
+      }
+    },
+    {
+      "id": 119,
+      "expectedCode": "88.99",
+      "expectedLabel": "Other social work activities without accommodation n.e.c.",
+      "verbose": "Dirigimos un centro comunitario que proporciona servicios sociales incluyendo asesoramiento, asistencia para encontrar empleo y programas de apoyo familiar. Las personas vienen durante el día para ayuda con diversas necesidades.",
+      "concise": "Centro de servicios sociales comunitarios",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1359,
+            "confidence": 0,
+            "confidenceSpread": 0.603
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 965,
+            "confidence": 0,
+            "confidenceSpread": 0.632
+          }
+        }
+      }
+    },
+    {
+      "id": 120,
+      "expectedCode": "92.00",
+      "expectedLabel": "Gambling and betting activities",
+      "verbose": "Operamos un casino con máquinas tragaperras, juegos de mesa y un mostrador de apuestas deportivas. Los clientes vienen a jugar y organizamos promociones para atraer jugadores.",
+      "concise": "Casino de juegos y apuestas deportivas",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1582,
+            "confidence": 0.656,
+            "confidenceSpread": 0.097
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 819,
+            "confidence": 0.693,
+            "confidenceSpread": 0.099
+          }
+        }
+      }
+    },
+    {
+      "id": 121,
+      "expectedCode": "93.21",
+      "expectedLabel": "Activities of amusement parks and theme parks",
+      "verbose": "Operamos un parque temático con montañas rusas, atracciones acuáticas y atracciones familiares. Los visitantes compran entradas para disfrutar de nuestras atracciones, espectáculos y áreas de entretenimiento temáticas.",
+      "concise": "Parque temático y atracciones",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1591,
+            "confidence": 0.584,
+            "confidenceSpread": 0.002
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 1228,
+            "confidence": 0.601,
+            "confidenceSpread": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 122,
+      "expectedCode": "94.91",
+      "expectedLabel": "Activities of religious organisations",
+      "verbose": "Somos una comunidad religiosa que celebra servicios de culto, dirige programas de educación religiosa y proporciona atención pastoral. Nuestras actividades incluyen ceremonias, grupos juveniles y labor caritativa.",
+      "concise": "Iglesia y comunidad religiosa",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1123,
+            "confidence": 0.741,
+            "confidenceSpread": 0.168
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1717,
+            "confidence": 0.731,
+            "confidenceSpread": 0.201
+          }
+        }
+      }
+    },
+    {
+      "id": 123,
+      "expectedCode": "95.23",
+      "expectedLabel": "Repair and maintenance of footwear and leather goods",
+      "verbose": "Dirigimos un taller de reparación de calzado que arregla zapatos y artículos de cuero desgastados. Nuestros servicios incluyen cambio de suelas, sustitución de tacones, reparación de bolsos y restauración de artículos de cuero.",
+      "concise": "Reparación de calzado y restauración de cuero",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1008,
+            "confidence": 0,
+            "confidenceSpread": 0.539
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1576,
+            "confidence": 0,
+            "confidenceSpread": 0.516
+          }
+        }
+      }
+    },
+    {
+      "id": 124,
+      "expectedCode": "95.40",
+      "expectedLabel": "Intermediation service activities for repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles",
+      "verbose": "Operamos una plataforma online que conecta personas que necesitan reparaciones con técnicos locales. Los clientes publican trabajos de reparación y los emparejamos con proveedores de servicios por una tarifa.",
+      "concise": "Plataforma de emparejamiento de servicios de reparación",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1538,
+            "confidence": 0,
+            "confidenceSpread": 0.618
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1039,
+            "confidence": 0,
+            "confidenceSpread": 0.666
+          }
+        }
+      }
+    },
+    {
+      "id": 125,
+      "expectedCode": "96.91",
+      "expectedLabel": "Provision of domestic personal service activities",
+      "verbose": "Proporcionamos servicios de asistente personal ayudando a clientes ocupados con recados, citas y tareas diarias. Nuestro personal se encarga de compras, programación y organización personal.",
+      "concise": "Servicios de asistente personal y recados",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1756,
+            "confidence": 0.675,
+            "confidenceSpread": 0.025
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 798,
+            "confidence": 0.746,
+            "confidenceSpread": 0.073
+          }
+        }
+      }
+    },
+    {
+      "id": 126,
+      "expectedCode": "97.00",
+      "expectedLabel": "Activities of households as employers of domestic personnel",
+      "verbose": "Empleo una ama de llaves y un jardinero que trabajan en mi residencia privada. Ayudan con la limpieza, cocina y mantenimiento de la propiedad como personal doméstico.",
+      "concise": "Hogar privado que emplea personal doméstico",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1877,
+            "confidence": 0.57,
+            "confidenceSpread": 0.019
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 638,
+            "confidence": 0.601,
+            "confidenceSpread": 0.02
+          }
+        }
+      }
+    },
+    {
+      "id": 127,
+      "expectedCode": "98.10",
+      "expectedLabel": "Undifferentiated goods-producing activities of private households for own use",
+      "verbose": "Nuestra familia cultiva verduras y cría gallinas para nuestro propio consumo. Producimos alimentos en casa incluyendo conservas y productos horneados puramente para uso doméstico, no para la venta.",
+      "concise": "Producción de alimentos del hogar para uso propio",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 2005,
+            "confidence": 0.607,
+            "confidenceSpread": 0.001
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 505,
+            "confidence": 0,
+            "confidenceSpread": 0.666
+          }
+        }
+      }
+    },
+    {
+      "id": 128,
+      "expectedCode": "99.00",
+      "expectedLabel": "Activities of extraterritorial organisations and bodies",
+      "verbose": "Somos una agencia de las Naciones Unidas con oficinas que tienen estatus diplomático. Nuestro personal trabaja en programas internacionales y nuestras instalaciones se consideran extraterritoriales.",
+      "concise": "Organización internacional con estatus diplomático",
+      "results": {
+        "128-mxbai-embed-large": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1969,
+            "confidence": 0.621,
+            "confidenceSpread": 0.045
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 414,
+            "confidence": 0.532,
+            "confidenceSpread": 0.012
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "128-mxbai-embed-large": {
+      "timestamp": "2026-01-03T11:47:45.945Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 40.63,
+        "top5Accuracy": 62.5,
+        "medianLatency": 1265,
+        "medianConfidence": 0.615,
+        "medianConfidenceSpread": 0.053
+      },
+      "concise": {
+        "top1Accuracy": 28.91,
+        "top5Accuracy": 47.66,
+        "medianLatency": 1028,
+        "medianConfidence": 0,
+        "medianConfidenceSpread": 0.543
+      }
+    }
+  }
+}
