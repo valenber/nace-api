@@ -228,3 +228,7 @@ form textarea + label,
 form select + label {
   margin-top: 1.5rem;
 }
+
+.mb-md {
+  margin-bottom: 1.5rem;
+}

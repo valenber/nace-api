@@ -298,6 +298,7 @@ dialog form {
 
 #classify form {
   max-width: 100%;
+  width: 100%;
 }
 
 #classify textarea {
