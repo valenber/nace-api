@@ -1,25 +1,22 @@
 import { readFileSync } from 'fs';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
-import { sql, eq } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import {
   flattenNaceData,
-  getEmbeddingText,
+  getEmbeddingTextForLanguage,
   type NaceData,
   type FlattenedCode,
 } from './nace-data.util';
 import {
   naceCodes,
+  languageSpecificEmbeddings,
   type NewNaceCode,
-} from '../../src/database/schema/nace-codes.schema';
+} from '../../src/vector-storage/schema/nace-codes.schema';
 import { config } from '../../src/config';
 import { createEmbeddingProvider } from '../../src/embedding/embedding.factory';
 
-const EMBEDDING_COLUMNS = new Map([
-  [768, { name: 'embedding768', field: naceCodes.embedding768 }],
-  [1024, { name: 'embedding1024', field: naceCodes.embedding1024 }],
-  [1536, { name: 'embedding', field: naceCodes.embedding }],
-]);
+const SUPPORTED_LANGUAGES = Array.from(languageSpecificEmbeddings);
 
 async function runWithConcurrency<T, R>(
   items: T[],
@@ -42,23 +39,19 @@ async function runWithConcurrency<T, R>(
 
 async function main() {
   const jsonPath = 'docs/NACE-codes.v2.json';
-  const overwrite = process.argv.includes('--overwrite');
   const benchmarkOnly = process.argv.includes('--benchmark-only');
+  const overwrite = process.argv.includes('--overwrite');
 
   const embeddingProvider = createEmbeddingProvider(config.embedding.model);
-  const columnConfig = EMBEDDING_COLUMNS.get(embeddingProvider.dimensions);
-  if (!columnConfig) {
+  if (embeddingProvider.dimensions !== 768) {
     throw new Error(
-      `Unsupported embedding dimensions: ${embeddingProvider.dimensions}`,
+      `Vector storage requires 768-dimension embeddings, got ${embeddingProvider.dimensions} from ${embeddingProvider.model}`,
     );
   }
-  const { name: embeddingColumn, field: embeddingField } = columnConfig;
-  console.log(
-    `Using embedding model: ${embeddingProvider.model} (${embeddingProvider.dimensions} dimensions)`,
-  );
-  console.log(`Target column: ${embeddingColumn}`);
+  console.log(`Using embedding model: ${embeddingProvider.model}`);
+  console.log(`Languages: ${SUPPORTED_LANGUAGES.join(', ')}`);
 
-  console.log(`Reading NACE data from ${jsonPath}...`);
+  console.log(`\nReading NACE data from ${jsonPath}...`);
   const rawData = readFileSync(jsonPath, 'utf-8');
   const data: NaceData = JSON.parse(rawData);
 
@@ -80,79 +73,88 @@ async function main() {
   }
 
   console.log(
-    `Found ${allCodes.length} total codes, using ${codes.length} classes only`,
+    `Found ${allCodes.length} total codes, using ${codes.length} classes`,
   );
 
-  const client = postgres(config.database.url);
+  const client = postgres(config.vectorStorage.url);
   const db = drizzle(client);
 
   console.log('\nChecking existing records...');
   const existingRecords = await db
-    .select({
-      code: naceCodes.code,
-      hasEmbedding: embeddingField,
-    })
+    .select({ code: naceCodes.code })
     .from(naceCodes);
   const existingCodes = new Set(existingRecords.map((r) => r.code));
-  const codesWithEmbedding = new Set(
-    existingRecords.filter((r) => r.hasEmbedding !== null).map((r) => r.code),
-  );
-  console.log(
-    `Found ${existingCodes.size} records, ${codesWithEmbedding.size} with ${embeddingColumn}`,
-  );
+  console.log(`Found ${existingCodes.size} existing records`);
+
+  if (!overwrite) {
+    const before = codes.length;
+    codes = codes.filter((c) => !existingCodes.has(c.code));
+    console.log(`Skipping ${before - codes.length} codes (use --overwrite to regenerate)`);
+  }
+
+  if (codes.length === 0) {
+    console.log('\nNo codes to process. Done!');
+    await client.end();
+    return;
+  }
 
   const CONCURRENCY = 16;
   console.log(
-    `\nProcessing codes with embeddings (concurrency: ${CONCURRENCY})...`,
+    `\nGenerating embeddings for ${codes.length} codes × ${SUPPORTED_LANGUAGES.length} languages (concurrency: ${CONCURRENCY})...`,
   );
 
   let inserted = 0;
-  let updated = 0;
-  let skipped = 0;
   let completed = 0;
   const errors: Array<{ code: string; error: string }> = [];
 
-  async function processCode(
+  async function generateEmbeddingsForCode(
     code: FlattenedCode,
-  ): Promise<'inserted' | 'updated' | 'skipped'> {
-    const text = getEmbeddingText(code);
+  ): Promise<Record<string, number[]>> {
+    const embeddings: Record<string, number[]> = {};
 
-    if (existingCodes.has(code.code)) {
-      if (codesWithEmbedding.has(code.code) && !overwrite) {
-        return 'skipped';
-      }
-      const embedding = await embeddingProvider.generate(text, {
+    for (const lang of SUPPORTED_LANGUAGES) {
+      const text = getEmbeddingTextForLanguage(code, lang);
+      embeddings[lang] = await embeddingProvider.generate(text, {
         taskType: 'document',
       });
-      await db
-        .update(naceCodes)
-        .set({ [embeddingColumn]: embedding })
-        .where(eq(naceCodes.code, code.code));
-      return 'updated';
     }
 
-    const embedding = await embeddingProvider.generate(text, {
-      taskType: 'document',
-    });
+    return embeddings;
+  }
+
+  async function processCode(code: FlattenedCode): Promise<void> {
+    const embeddings = await generateEmbeddingsForCode(code);
+
     const record: NewNaceCode = {
       code: code.code,
-      level: code.level,
       labels: code.labels,
-      [embeddingColumn]: embedding,
+      embeddingsEn: embeddings.en,
+      embeddingsEs: embeddings.es,
+      embeddingsFr: embeddings.fr,
+      embeddingsDe: embeddings.de,
     };
 
-    await db.insert(naceCodes).values(record);
-    return 'inserted';
+    await db
+      .insert(naceCodes)
+      .values(record)
+      .onConflictDoUpdate({
+        target: naceCodes.code,
+        set: {
+          labels: record.labels,
+          embeddingsEn: record.embeddingsEn,
+          embeddingsEs: record.embeddingsEs,
+          embeddingsFr: record.embeddingsFr,
+          embeddingsDe: record.embeddingsDe,
+        },
+      });
+    inserted++;
   }
 
   await runWithConcurrency(
     codes,
     async (code) => {
       try {
-        const result = await processCode(code);
-        if (result === 'inserted') inserted++;
-        else if (result === 'updated') updated++;
-        else skipped++;
+        await processCode(code);
       } catch (error) {
         errors.push({
           code: code.code,
@@ -173,18 +175,9 @@ async function main() {
     console.log('');
   }
 
-  console.log(
-    `Summary: ${inserted} inserted, ${updated} updated, ${skipped} skipped`,
-  );
+  console.log(`Summary: ${inserted} inserted/updated, ${errors.length} errors`);
 
-  // drop HNSW indexes - for small datasets (~1000 records), exact search is faster
-  // and more accurate than approximate nearest neighbor search
-  console.log('\nDropping HNSW indexes (exact search preferred for small datasets)...');
-  await db.execute(sql.raw(`DROP INDEX IF EXISTS idx_nace_embedding_hnsw`));
-  await db.execute(sql.raw(`DROP INDEX IF EXISTS idx_nace_embedding_1024_hnsw`));
-  await db.execute(sql.raw(`DROP INDEX IF EXISTS idx_nace_embedding_768_hnsw`));
-
-  console.log('Running ANALYZE...');
+  console.log('\nRunning ANALYZE...');
   await db.execute(sql`ANALYZE nace_codes`);
 
   console.log('\nDone!');
