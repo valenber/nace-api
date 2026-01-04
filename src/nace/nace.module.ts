@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from '../database/database.module';
+import { VectorStorageModule } from '../vector-storage/vector-storage.module';
 import { EmbeddingModule } from '../embedding/embedding.module';
 import { NaceService } from './nace.service';
 
 @Module({
-  imports: [DatabaseModule, EmbeddingModule],
+  imports: [VectorStorageModule, EmbeddingModule],
   providers: [NaceService],
   exports: [NaceService],
 })

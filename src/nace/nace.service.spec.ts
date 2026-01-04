@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NaceService } from './nace.service';
 import { EMBEDDING_PROVIDER } from '../embedding/embedding.interface';
+import { VECTOR_STORAGE } from '../vector-storage/vector-storage.module';
 
 describe('NaceService', () => {
   let service: NaceService;
@@ -14,8 +15,8 @@ describe('NaceService', () => {
   };
 
   const mockEmbeddingProvider = {
-    model: 'text-embedding-3-small',
-    dimensions: 1536,
+    model: 'nomic-embed-text-v2-moe',
+    dimensions: 768,
     generate: jest.fn(),
   };
 
@@ -24,7 +25,7 @@ describe('NaceService', () => {
       providers: [
         NaceService,
         {
-          provide: 'DB',
+          provide: VECTOR_STORAGE,
           useValue: mockDb,
         },
         {
@@ -50,13 +51,14 @@ describe('NaceService', () => {
       mockEmbeddingProvider.generate.mockResolvedValue(testEmbedding);
     });
 
-    it('should call embedding provider with query text', async () => {
+    it('should call embedding provider with query text and taskType', async () => {
       mockDb.execute.mockResolvedValue([]);
 
-      await service.searchSimilar('software development', 5);
+      await service.searchSimilar('software development', 5, 'en');
 
       expect(mockEmbeddingProvider.generate).toHaveBeenCalledWith(
         'software development',
+        { taskType: 'query' },
       );
     });
 
@@ -64,18 +66,16 @@ describe('NaceService', () => {
       mockDb.execute.mockResolvedValue([
         {
           code: '62.01',
-          level: 'class',
           labels: { en: 'Programming' },
           similarity: 0.92,
         },
       ]);
 
-      const result = await service.searchSimilar('coding', 5);
+      const result = await service.searchSimilar('coding', 5, 'en');
 
       expect(result).toHaveLength(1);
       expect(result[0]).toEqual({
         code: '62.01',
-        level: 'class',
         labels: { en: 'Programming' },
         similarity: 0.92,
       });
@@ -84,7 +84,7 @@ describe('NaceService', () => {
     it('should return empty array when no results', async () => {
       mockDb.execute.mockResolvedValue([]);
 
-      const result = await service.searchSimilar('xyz123', 5);
+      const result = await service.searchSimilar('xyz123', 5, 'en');
 
       expect(result).toEqual([]);
     });
@@ -92,7 +92,7 @@ describe('NaceService', () => {
     it('should throw when embedding provider fails', async () => {
       mockEmbeddingProvider.generate.mockRejectedValue(new Error('API error'));
 
-      await expect(service.searchSimilar('test', 5)).rejects.toThrow(
+      await expect(service.searchSimilar('test', 5, 'en')).rejects.toThrow(
         'Failed to generate text embedding',
       );
     });
@@ -100,9 +100,48 @@ describe('NaceService', () => {
     it('should throw when DB request fails', async () => {
       mockDb.execute.mockRejectedValue(new Error('invalid request'));
 
-      await expect(service.searchSimilar('test', 5)).rejects.toThrow(
+      await expect(service.searchSimilar('test', 5, 'en')).rejects.toThrow(
         'Database operation failed',
       );
+    });
+
+    describe('language-specific column selection', () => {
+      function getExecutedSqlString(): string {
+        const calls = mockDb.execute.mock.calls as unknown[][];
+        return JSON.stringify(calls[0][0]);
+      }
+
+      it('should query embeddings_es column for Spanish', async () => {
+        mockDb.execute.mockResolvedValue([]);
+
+        await service.searchSimilar('desarrollo de software', 5, 'es');
+
+        expect(getExecutedSqlString()).toContain('embeddings_es');
+      });
+
+      it('should query embeddings_fr column for French', async () => {
+        mockDb.execute.mockResolvedValue([]);
+
+        await service.searchSimilar('développement logiciel', 5, 'fr');
+
+        expect(getExecutedSqlString()).toContain('embeddings_fr');
+      });
+
+      it('should query embeddings_de column for German', async () => {
+        mockDb.execute.mockResolvedValue([]);
+
+        await service.searchSimilar('softwareentwicklung', 5, 'de');
+
+        expect(getExecutedSqlString()).toContain('embeddings_de');
+      });
+
+      it('should fallback to embeddings_en for unsupported languages', async () => {
+        mockDb.execute.mockResolvedValue([]);
+
+        await service.searchSimilar('sviluppo software', 5, 'it');
+
+        expect(getExecutedSqlString()).toContain('embeddings_en');
+      });
     });
   });
 });
