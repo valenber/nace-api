@@ -95,3 +95,39 @@ With 128 test cases:
 - 128 test cases covering 87 of 88 NACE divisions (99%)
 - Mix of verbose (3-4 sentence) and concise (5-10 word) descriptions
 - Covers manufacturing, services, construction, transport, IT, finance, healthcare, etc.
+
+## Non-English Language Results
+
+Tested with `nomic-embed-text-v2-moe` model using text normalization. The same 128 test cases were translated to French and Spanish.
+
+| Language | Verbose Top-1 | Verbose Top-5 | Concise Top-1 | Concise Top-5 |
+| -------- | ------------- | ------------- | ------------- | ------------- |
+| English  | 78.1%         | 94.5%         | 78.1%         | 93.8%         |
+| Spanish  | 67.2%         | 86.7%         | 60.9%         | 80.5%         |
+| French   | 65.6%         | 85.2%         | 64.1%         | 84.4%         |
+
+### Accuracy by Category Type
+
+**Specific codes (108 cases):**
+
+| Language | Verbose Top-1 | Verbose Top-5 | Concise Top-1 | Concise Top-5 |
+| -------- | ------------- | ------------- | ------------- | ------------- |
+| English  | 82.4%         | 95.4%         | 82.4%         | 95.4%         |
+| Spanish  | 70.4%         | 88.9%         | 63.9%         | 83.3%         |
+| French   | 69.4%         | 84.3%         | 68.5%         | 85.2%         |
+
+**N.E.C./Other codes (20 cases):**
+
+| Language | Verbose Top-1 | Verbose Top-5 | Concise Top-1 | Concise Top-5 |
+| -------- | ------------- | ------------- | ------------- | ------------- |
+| English  | 55.0%         | 90.0%         | 55.0%         | 85.0%         |
+| Spanish  | 50.0%         | 75.0%         | 45.0%         | 65.0%         |
+| French   | 45.0%         | 90.0%         | 40.0%         | 80.0%         |
+
+### Observations
+
+- Spanish and French achieve ~84% of English accuracy for verbose queries
+- Concise queries show more variance: Spanish 78%, French 82% of English
+- The accuracy drop stems from NACE reference data being English-only
+- Top-5 accuracy remains useful: 80-87% for non-English vs 94% for English
+- N.E.C. codes perform poorly across all languages due to vague semantic boundaries

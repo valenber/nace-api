@@ -253,7 +253,10 @@ async function runTests() {
   const errors: Array<{ code: string; error: string }> = [];
 
   async function processTestCase(tc: TestCase): Promise<void> {
-    if (!tc.results[runName]) {
+    if (!tc.results) {
+      tc.results = {};
+    }
+    if (!tc.results?.[runName]) {
       tc.results[runName] = {
         verbose: { rank: 0, latency: 0, confidence: 0, confidenceSpread: 0 },
         concise: { rank: 0, latency: 0, confidence: 0, confidenceSpread: 0 },

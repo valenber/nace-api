@@ -16,33 +16,9 @@ import { config } from '../../src/config';
 import { createEmbeddingProvider } from '../../src/embedding/embedding.factory';
 
 const EMBEDDING_COLUMNS = new Map([
-  [
-    768,
-    {
-      name: 'embedding768',
-      field: naceCodes.embedding768,
-      dbColumn: 'embedding_768',
-      index: 'idx_nace_embedding_768_hnsw',
-    },
-  ],
-  [
-    1024,
-    {
-      name: 'embedding1024',
-      field: naceCodes.embedding1024,
-      dbColumn: 'embedding_1024',
-      index: 'idx_nace_embedding_1024_hnsw',
-    },
-  ],
-  [
-    1536,
-    {
-      name: 'embedding',
-      field: naceCodes.embedding,
-      dbColumn: 'embedding',
-      index: 'idx_nace_embedding_hnsw',
-    },
-  ],
+  [768, { name: 'embedding768', field: naceCodes.embedding768 }],
+  [1024, { name: 'embedding1024', field: naceCodes.embedding1024 }],
+  [1536, { name: 'embedding', field: naceCodes.embedding }],
 ]);
 
 async function runWithConcurrency<T, R>(
@@ -76,12 +52,7 @@ async function main() {
       `Unsupported embedding dimensions: ${embeddingProvider.dimensions}`,
     );
   }
-  const {
-    name: embeddingColumn,
-    field: embeddingField,
-    index: indexName,
-    dbColumn,
-  } = columnConfig;
+  const { name: embeddingColumn, field: embeddingField } = columnConfig;
   console.log(
     `Using embedding model: ${embeddingProvider.model} (${embeddingProvider.dimensions} dimensions)`,
   );
@@ -206,13 +177,12 @@ async function main() {
     `Summary: ${inserted} inserted, ${updated} updated, ${skipped} skipped`,
   );
 
-  console.log('\nCreating HNSW index...');
-  await db.execute(
-    sql.raw(`
-    CREATE INDEX IF NOT EXISTS ${indexName}
-    ON nace_codes USING hnsw (${dbColumn} vector_cosine_ops)
-  `),
-  );
+  // drop HNSW indexes - for small datasets (~1000 records), exact search is faster
+  // and more accurate than approximate nearest neighbor search
+  console.log('\nDropping HNSW indexes (exact search preferred for small datasets)...');
+  await db.execute(sql.raw(`DROP INDEX IF EXISTS idx_nace_embedding_hnsw`));
+  await db.execute(sql.raw(`DROP INDEX IF EXISTS idx_nace_embedding_1024_hnsw`));
+  await db.execute(sql.raw(`DROP INDEX IF EXISTS idx_nace_embedding_768_hnsw`));
 
   console.log('Running ANALYZE...');
   await db.execute(sql`ANALYZE nace_codes`);
