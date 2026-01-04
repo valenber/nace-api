@@ -77,7 +77,7 @@ export function getEmbeddingTextForLanguage(
 ): string {
   const label = code.labels[language] ?? code.labels.en;
 
-  if (language === 'en' && code.descriptions?.includes) {
+  if (code.descriptions?.includes) {
     return normalizeText(`${label}\n\nIncludes: ${code.descriptions.includes}`);
   }
 

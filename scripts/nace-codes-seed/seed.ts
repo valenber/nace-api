@@ -61,7 +61,7 @@ async function main() {
 
   if (benchmarkOnly) {
     const benchmarkData = JSON.parse(
-      readFileSync('docs/classification-benchmark.json', 'utf-8'),
+      readFileSync('docs/classification-benchmark-en.json', 'utf-8'),
     );
     const benchmarkCodes = new Set(
       benchmarkData.testCases.map(
@@ -89,7 +89,9 @@ async function main() {
   if (!overwrite) {
     const before = codes.length;
     codes = codes.filter((c) => !existingCodes.has(c.code));
-    console.log(`Skipping ${before - codes.length} codes (use --overwrite to regenerate)`);
+    console.log(
+      `Skipping ${before - codes.length} codes (use --overwrite to regenerate)`,
+    );
   }
 
   if (codes.length === 0) {

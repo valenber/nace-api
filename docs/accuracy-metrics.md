@@ -68,16 +68,6 @@ With 128 test cases:
 - 95% confidence interval: ±5%
 - True accuracy likely: 86-96% (verbose), 82-92% (concise)
 
-## Recommendations
-
-1. **Show top 5 suggestions**: Achieves 99% coverage vs 91% for top-1 only
-
-2. **Flag low-confidence results**: When confidence < 0.5 or spread < 0.05, prompt user to refine description
-
-3. **Handle N.E.C. codes differently**: Consider showing multiple suggestions or asking clarifying questions for ambiguous inputs
-
-4. **Re-ranking layer**: An LLM-based re-ranker on top-5 results could improve top-1 accuracy
-
 ## Test Coverage
 
 - 128 test cases covering 87 of 88 NACE divisions (99%)
