@@ -106,6 +106,7 @@ async function classify(
   text: string,
   apiUrl: string,
   apiKey: string,
+  language: string = 'en',
 ): Promise<ClassifyResponse> {
   const response = await fetch(`${apiUrl}/classify`, {
     method: 'POST',
@@ -113,7 +114,7 @@ async function classify(
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`,
     },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({ text, language }),
   });
 
   if (!response.ok) {
@@ -225,12 +226,16 @@ function calculateRunSummary(
 async function runTests() {
   const { apiKey, apiUrl, runName, filterCode, language } = parseArgs();
 
-  const benchmarkFile =
-    language === 'en'
-      ? 'classification-benchmark.json'
-      : `classification-benchmark-${language}.json`;
+  const benchmarkFile = `classification-benchmark-${language}.json`;
   const testFilePath = path.join(__dirname, '../docs', benchmarkFile);
-  const data: TestData = JSON.parse(fs.readFileSync(testFilePath, 'utf-8'));
+
+  let data: TestData;
+  try {
+    data = JSON.parse(fs.readFileSync(testFilePath, 'utf-8'));
+  } catch (error) {
+    console.error(`Error reading benchmark file: ${error}`);
+    process.exit(1);
+  }
 
   const testCases = filterCode
     ? data.testCases.filter((tc) => tc.expectedCode === filterCode)
@@ -265,7 +270,12 @@ async function runTests() {
 
     try {
       const verboseStart = performance.now();
-      const verboseResult = await classify(tc.verbose, apiUrl, apiKey);
+      const verboseResult = await classify(
+        tc.verbose,
+        apiUrl,
+        apiKey,
+        language,
+      );
       const verboseLatency = Math.round(performance.now() - verboseStart);
       const verboseRank = findRank(verboseResult.matches, tc.expectedCode);
       tc.results[runName].verbose = {

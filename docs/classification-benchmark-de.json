@@ -9,7 +9,7 @@
       "verbose": "Wir sind eine familiengeführte Werkstatt, die handgefertigten Gold- und Silberschmuck herstellt. Wir entwerfen und fertigen Verlobungsringe, Halsketten, Armbänder und Ohrringe aus Edelmetallen und Edelsteinen. Wir bieten auch Sonderanfertigungen und Reparaturen an.",
       "concise": "Handgefertigte Gold- und Silberschmuckherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 988,
@@ -19,6 +19,20 @@
           "concise": {
             "rank": 2,
             "latency": 1373,
+            "confidence": 0.38,
+            "confidenceSpread": 0
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1293,
+            "confidence": 0.568,
+            "confidenceSpread": 0.055
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 719,
             "confidence": 0.38,
             "confidenceSpread": 0
           }
@@ -32,7 +46,7 @@
       "verbose": "Wir verwalten ein geschütztes Feuchtgebiet, in dem wir gefährdete Vogelarten und ihre Lebensräume bewahren. Unser Team überwacht die Wildtierpopulationen, pflegt Wanderwege für Bildungsbesuche und führt Naturschutzprogramme mit örtlichen Schulen durch.",
       "concise": "Wildreservat und Feuchtgebietschutz",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 1014,
@@ -42,6 +56,20 @@
           "concise": {
             "rank": 1,
             "latency": 355,
+            "confidence": 0.275,
+            "confidenceSpread": 0.028
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1087,
+            "confidence": 0,
+            "confidenceSpread": 0.446
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1484,
             "confidence": 0.275,
             "confidenceSpread": 0.028
           }
@@ -55,7 +83,7 @@
       "verbose": "Wir stellen Holzpaletten und Kisten für die Logistikbranche her. Unsere Fabrik produziert Transportbehälter, Lagerboxen und maßgefertigte Verpackungen aus Holz. Wir beliefern Lagerhäuser und Exporteure, die robuste Holzverpackungen benötigen.",
       "concise": "Herstellung von Holzpaletten und Transportkisten",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 1128,
@@ -65,6 +93,20 @@
           "concise": {
             "rank": 1,
             "latency": 637,
+            "confidence": 0.366,
+            "confidenceSpread": 0.019
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1497,
+            "confidence": 0.687,
+            "confidenceSpread": 0.131
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 549,
             "confidence": 0.366,
             "confidenceSpread": 0.019
           }
@@ -78,7 +120,7 @@
       "verbose": "Wir betreiben eine Druckerei, die dekorative Wandbeläge produziert. Unsere Hauptprodukte sind Vinyl- und Papiertapeten mit verschiedenen Mustern und Texturen. Wir drucken Designs sowohl für Wohnräume als auch für gewerbliche Räumlichkeiten.",
       "concise": "Dekorativer Tapetendruck und -produktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 1272,
@@ -88,6 +130,20 @@
           "concise": {
             "rank": 4,
             "latency": 852,
+            "confidence": 0.341,
+            "confidenceSpread": 0.037
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1356,
+            "confidence": 0.547,
+            "confidenceSpread": 0.008
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 619,
             "confidence": 0.341,
             "confidenceSpread": 0.037
           }
@@ -101,7 +157,7 @@
       "verbose": "Wir entwickeln und montieren Heimunterhaltungssysteme wie Smart-TVs, Soundbars und Streaming-Geräte. Unsere Produktionslinie deckt alles ab, von der Leiterplattenbestückung bis zur Endprüfung und Verpackung für den Einzelhandel.",
       "concise": "Smart-TV- und Heimunterhaltungsgeräte-Herstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 1541,
@@ -111,6 +167,20 @@
           "concise": {
             "rank": 0,
             "latency": 839,
+            "confidence": 0,
+            "confidenceSpread": 0.4
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1858,
+            "confidence": 0.553,
+            "confidenceSpread": 0.002
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 651,
             "confidence": 0,
             "confidenceSpread": 0.4
           }
@@ -124,7 +194,7 @@
       "verbose": "Unser Unternehmen baut Industriemaschinen für Metallverarbeitungsbetriebe. Wir fertigen CNC-Drehmaschinen, Fräsmaschinen und Hydraulikpressen, mit denen andere Unternehmen Metallteile formen. Wir stellen auch Spezialwerkzeuge für spezifische Fertigungsanforderungen her.",
       "concise": "CNC-Werkzeugmaschinen und Metallumformgeräte",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 1689,
@@ -134,6 +204,20 @@
           "concise": {
             "rank": 1,
             "latency": 756,
+            "confidence": 0.445,
+            "confidenceSpread": 0.066
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1688,
+            "confidence": 0.681,
+            "confidenceSpread": 0.015
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 766,
             "confidence": 0.445,
             "confidenceSpread": 0.066
           }
@@ -147,7 +231,7 @@
       "verbose": "Wir sind Elektriker und arbeiten auf Baustellen und in bestehenden Gebäuden. Wir installieren Leitungen, Schaltschränke, Beleuchtungskörper und Steckdosen. Außerdem richten wir Brandmeldeanlagen und Schwachstromnetze für Daten und Kommunikation ein.",
       "concise": "Elektroinstallation in Gebäuden",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 3,
             "latency": 2076,
@@ -157,6 +241,20 @@
           "concise": {
             "rank": 1,
             "latency": 724,
+            "confidence": 0.448,
+            "confidenceSpread": 0.07
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 2267,
+            "confidence": 0,
+            "confidenceSpread": 0.615
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 868,
             "confidence": 0.448,
             "confidenceSpread": 0.07
           }
@@ -170,7 +268,7 @@
       "verbose": "Wir sind eine Behörde, die das nationale Rentensystem und die Arbeitslosenversicherung verwaltet. Wir erheben Beiträge von Arbeitgebern und Arbeitnehmern, bearbeiten Leistungsanträge und zahlen Leistungen an berechtigte Bürger aus.",
       "concise": "Staatliche Renten- und Arbeitslosenversicherungsverwaltung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 2028,
@@ -180,6 +278,20 @@
           "concise": {
             "rank": 0,
             "latency": 739,
+            "confidence": 0,
+            "confidenceSpread": 0.246
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 2376,
+            "confidence": 0,
+            "confidenceSpread": 0.532
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 800,
             "confidence": 0,
             "confidenceSpread": 0.246
           }
@@ -193,7 +305,7 @@
       "verbose": "Mein Team ist auf Innenausbauarbeiten bei Bauprojekten spezialisiert. Wir tragen Putz und Stuck auf Wände und Decken auf, montieren Gipskartonplatten und führen dekorative Stuckarbeiten aus. Wir arbeiten sowohl bei Neubauten als auch bei Renovierungen.",
       "concise": "Innenputzarbeiten und Trockenbau",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 881,
@@ -206,6 +318,20 @@
             "confidence": 0.288,
             "confidenceSpread": 0.077
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 840,
+            "confidence": 0.576,
+            "confidenceSpread": 0.052
+          },
+          "concise": {
+            "rank": 5,
+            "latency": 941,
+            "confidence": 0.264,
+            "confidenceSpread": 0.103
+          }
         }
       }
     },
@@ -216,7 +342,7 @@
       "verbose": "Wir betreiben Torfmoore, in denen wir Torfmoos für den Gartenbau ernten. Unser Betrieb umfasst das Entwässern der Moorflächen, das Schneiden des Torfs und die Verarbeitung zu Gartenerde. Wir beliefern Gärtnereien und Gartencenter.",
       "concise": "Torfabbau für Gartenprodukte",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 946,
@@ -229,6 +355,20 @@
             "confidence": 0,
             "confidenceSpread": 0.294
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 920,
+            "confidence": 0,
+            "confidenceSpread": 0.58
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 883,
+            "confidence": 0,
+            "confidenceSpread": 0.292
+          }
         }
       }
     },
@@ -239,7 +379,7 @@
       "verbose": "Wir sind ein B2B-Großhändler, der Uhren, Ringe und Schmuck an Einzelhandelsgeschäfte liefert. Wir importieren von Herstellern aus der Schweiz und Italien, lagern Waren in unserem Lager und verkaufen Großmengen an Juweliergeschäfte in der Region.",
       "concise": "Großhandelsvertrieb von Uhren und Schmuck",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 811,
@@ -249,6 +389,20 @@
           "concise": {
             "rank": 2,
             "latency": 877,
+            "confidence": 0.377,
+            "confidenceSpread": 0.013
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1039,
+            "confidence": 0.661,
+            "confidenceSpread": 0.023
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 925,
             "confidence": 0.377,
             "confidenceSpread": 0.013
           }
@@ -262,7 +416,7 @@
       "verbose": "Wir sind ein professionelles Theaterensemble, das Bühnenstücke und Musicals produziert und aufführt. Unsere Schauspieler und Techniker touren das ganze Jahr über durch verschiedene Spielstätten. Wir schaffen Eigenproduktionen und führen auch Klassiker auf.",
       "concise": "Theatergruppe für Schauspiel und Musicals",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 854,
@@ -272,6 +426,20 @@
           "concise": {
             "rank": 3,
             "latency": 927,
+            "confidence": 0.216,
+            "confidenceSpread": 0.044
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 839,
+            "confidence": 0,
+            "confidenceSpread": 0.488
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 924,
             "confidence": 0.216,
             "confidenceSpread": 0.044
           }
@@ -285,7 +453,7 @@
       "verbose": "Wir betreiben eine Konzerthalle, die das ganze Jahr über Musikveranstaltungen beherbergt. Wir kümmern uns um den Spielbetrieb, einschließlich Buchungen, Ticketverkauf, Bühnentechnik sowie die Wartung der Akustikanlage und Bestuhlung.",
       "concise": "Konzerthaus-Management und Veranstaltungsbetrieb",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 999,
@@ -295,6 +463,20 @@
           "concise": {
             "rank": 2,
             "latency": 746,
+            "confidence": 0.351,
+            "confidenceSpread": 0.015
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 986,
+            "confidence": 0.525,
+            "confidenceSpread": 0.019
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 768,
             "confidence": 0.351,
             "confidenceSpread": 0.015
           }
@@ -308,7 +490,7 @@
       "verbose": "Wir betreiben eine Online-Plattform, die Hausbesitzer mit lokalen Handwerkern wie Klempnern, Elektrikern und Dachdeckern verbindet. Wir vermitteln Kunden an qualifizierte Auftragnehmer und erhalten eine Provision für abgeschlossene Aufträge. Wir führen selbst keine Bauarbeiten aus.",
       "concise": "Online-Marktplatz für Handwerkervermittlung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 839,
@@ -318,6 +500,20 @@
           "concise": {
             "rank": 0,
             "latency": 800,
+            "confidence": 0,
+            "confidenceSpread": 0.345
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1130,
+            "confidence": 0.533,
+            "confidenceSpread": 0.005
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 873,
             "confidence": 0,
             "confidenceSpread": 0.345
           }
@@ -331,7 +527,7 @@
       "verbose": "Wir betreiben eine Mälzerei, die Braumalz für die Bierindustrie produziert. Wir nehmen Gerste von lokalen Landwirten, weichen sie ein, lassen sie keimen und darren sie dann, um Malz herzustellen, das Brauereien als Grundzutat verwenden.",
       "concise": "Braumalzherstellung aus Gerste",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 816,
@@ -341,6 +537,20 @@
           "concise": {
             "rank": 0,
             "latency": 709,
+            "confidence": 0,
+            "confidenceSpread": 0.164
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 872,
+            "confidence": 0,
+            "confidenceSpread": 0.546
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 846,
             "confidence": 0,
             "confidenceSpread": 0.164
           }
@@ -354,7 +564,7 @@
       "verbose": "Unsere Fabrik produziert elektrische Komponenten für Pkw und Lkw. Wir fertigen Kabelbäume, Armaturenbrett-Instrumententafeln, Sensoren und Steuermodule. Wir liefern direkt an Automobilwerke für den Einbau in Neufahrzeuge.",
       "concise": "Kfz-Elektrokomponenten und Kabelbaumherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 945,
@@ -364,6 +574,20 @@
           "concise": {
             "rank": 2,
             "latency": 614,
+            "confidence": 0.353,
+            "confidenceSpread": 0.01
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1035,
+            "confidence": 0.594,
+            "confidenceSpread": 0.022
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 840,
             "confidence": 0.353,
             "confidenceSpread": 0.01
           }
@@ -377,7 +601,7 @@
       "verbose": "Wir sind eine weiterführende Schule, die Schüler im Alter von 12 bis 18 Jahren unterrichtet. Unser Lehrplan umfasst Mathematik, Naturwissenschaften, Sprachen und Geisteswissenschaften. Die Schüler erwerben Abschlüsse, die sie zur Universität berechtigen.",
       "concise": "Weiterführende Schule mit allgemeiner Bildung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 1101,
@@ -387,6 +611,20 @@
           "concise": {
             "rank": 1,
             "latency": 473,
+            "confidence": 0.33,
+            "confidenceSpread": 0.038
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 759,
+            "confidence": 0.513,
+            "confidenceSpread": 0.012
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1069,
             "confidence": 0.33,
             "confidenceSpread": 0.038
           }
@@ -400,7 +638,7 @@
       "verbose": "Wir betreiben eine Hühnerfarm, die Masthähnchen für die Fleischproduktion aufzieht. Wir haben große Stallungen, in denen wir Tausende von Küken bis zur Schlachtreife aufziehen. Wir sammeln und verkaufen auch Eier von unseren Legehennen.",
       "concise": "Hühnerzucht für Fleisch- und Eierproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 791,
@@ -410,6 +648,20 @@
           "concise": {
             "rank": 0,
             "latency": 633,
+            "confidence": 0,
+            "confidenceSpread": 0.245
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1049,
+            "confidence": 0,
+            "confidenceSpread": 0.558
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 879,
             "confidence": 0,
             "confidenceSpread": 0.245
           }
@@ -423,7 +675,7 @@
       "verbose": "Ich bin freischaffender Bildhauer und fertige Auftragskunstwerke für öffentliche Räume und private Sammler. Ich arbeite mit Bronze, Stahl und Stein, um Originale zu schaffen. Außerdem restauriere ich beschädigte historische Skulpturen.",
       "concise": "Freischaffender Bildhauer für Auftragskunst",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 680,
@@ -433,6 +685,20 @@
           "concise": {
             "rank": 2,
             "latency": 795,
+            "confidence": 0.249,
+            "confidenceSpread": 0.014
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1534,
+            "confidence": 0.554,
+            "confidenceSpread": 0.009
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1022,
             "confidence": 0.249,
             "confidenceSpread": 0.014
           }
@@ -446,7 +712,7 @@
       "verbose": "Wir bieten Bodenabfertigungsdienste am Flughafen an. Unsere Teams kümmern sich um den Passagier-Check-in, das Be- und Entladen von Gepäck, die Flugzeugbetankung und den Vorfeldbetrieb. Wir arbeiten im Auftrag mehrerer Fluggesellschaften.",
       "concise": "Flughafen-Bodenabfertigung und Gepäckdienste",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 5,
             "latency": 711,
@@ -456,6 +722,20 @@
           "concise": {
             "rank": 0,
             "latency": 720,
+            "confidence": 0,
+            "confidenceSpread": 0.292
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 812,
+            "confidence": 0.57,
+            "confidenceSpread": 0.04
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 965,
             "confidence": 0,
             "confidenceSpread": 0.292
           }
@@ -469,7 +749,7 @@
       "verbose": "Wir produzieren Trocken- und Nassfutter für Hunde und Katzen. Unsere Fabrik mischt Fleisch, Getreide und Vitamine zu ausgewogenen Rezepturen. Wir stellen eigene Marken her und produzieren auch Handelsmarken für Einzelhändler.",
       "concise": "Hunde- und Katzenfutterherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 1164,
@@ -479,6 +759,20 @@
           "concise": {
             "rank": 1,
             "latency": 617,
+            "confidence": 0.419,
+            "confidenceSpread": 0.02
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 926,
+            "confidence": 0.516,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1031,
             "confidence": 0.419,
             "confidenceSpread": 0.02
           }
@@ -492,7 +786,7 @@
       "verbose": "Wir betreiben Marktstände und Pop-up-Standorte, an denen wir Gebrauchtwagen und Motorräder direkt an Verbraucher verkaufen. Wir sind kein traditionelles Autohaus – wir verkaufen auf Freiluftmärkten und Flohmärkten und erledigen alle Formalitäten für die Fahrzeugummeldung.",
       "concise": "Gebrauchtwagenverkauf auf Märkten und Ständen",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 725,
@@ -502,6 +796,20 @@
           "concise": {
             "rank": 1,
             "latency": 712,
+            "confidence": 0.312,
+            "confidenceSpread": 0.029
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1046,
+            "confidence": 0,
+            "confidenceSpread": 0.544
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1036,
             "confidence": 0.312,
             "confidenceSpread": 0.029
           }
@@ -515,7 +823,7 @@
       "verbose": "Wir produzieren handwerklichen Apfelwein aus regional angebauten Äpfeln. Unsere Kelterei vergärt frisch gepressten Apfelsaft zu alkoholischem Cider. Wir stellen auch Birnenmost und Met aus Honig her. Alle unsere Getränke werden natürlich vergoren, nicht destilliert.",
       "concise": "Handwerkliche Cider- und Metproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 806,
@@ -525,6 +833,20 @@
           "concise": {
             "rank": 5,
             "latency": 648,
+            "confidence": 0.304,
+            "confidenceSpread": 0.139
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1099,
+            "confidence": 0.517,
+            "confidenceSpread": 0.127
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 914,
             "confidence": 0.304,
             "confidenceSpread": 0.139
           }
@@ -538,7 +860,7 @@
       "verbose": "Wir betreiben eine Vervielfältigungsanlage für CDs, DVDs und Blu-rays. Wir bearbeiten Großaufträge für Musiklabels, Softwarefirmen und Filmverleihe. Unser Service umfasst auch Druck und Verpackung.",
       "concise": "CD- und DVD-Vervielfältigungsdienste",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 784,
@@ -548,6 +870,20 @@
           "concise": {
             "rank": 0,
             "latency": 656,
+            "confidence": 0,
+            "confidenceSpread": 0.357
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1094,
+            "confidence": 0.611,
+            "confidenceSpread": 0.077
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 941,
             "confidence": 0,
             "confidenceSpread": 0.357
           }
@@ -561,7 +897,7 @@
       "verbose": "Wir betreiben einen Marmorsteinbruch, in dem wir große Steinblöcke für die Bauindustrie gewinnen. Wir schneiden den Rohmarmor mit Drahtsägen aus dem Berg und transportieren die Blöcke zu Verarbeitungsbetrieben, die Fliesen und Platten daraus fertigen.",
       "concise": "Marmorsteinbruch und Natursteingewinnung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 960,
@@ -574,6 +910,20 @@
             "confidence": 0.251,
             "confidenceSpread": 0.038
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 917,
+            "confidence": 0.591,
+            "confidenceSpread": 0.004
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 819,
+            "confidence": 0.251,
+            "confidenceSpread": 0.035
+          }
         }
       }
     },
@@ -584,7 +934,7 @@
       "verbose": "Wir stellen hitzebeständige Steine und Auskleidungen für Industrieöfen und Brennöfen her. Unsere Produkte werden in Stahlwerken, Glasfabriken und Zementwerken eingesetzt, wo Materialien benötigt werden, die extremen Temperaturen standhalten.",
       "concise": "Feuerfeste Ofensteine und Auskleidungen",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 776,
@@ -594,6 +944,20 @@
           "concise": {
             "rank": 0,
             "latency": 833,
+            "confidence": 0,
+            "confidenceSpread": 0.269
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 5,
+            "latency": 1082,
+            "confidence": 0.474,
+            "confidenceSpread": 0.058
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 911,
             "confidence": 0,
             "confidenceSpread": 0.269
           }
@@ -607,7 +971,7 @@
       "verbose": "Ich betreibe eine Physiotherapiepraxis, in der wir Patienten nach Verletzungen und Operationen behandeln. Wir bieten manuelle Therapie, Übungsprogramme und Rehabilitationsleistungen an. Die meisten Patienten werden von Ärzten bei Sportverletzungen oder zur Nachsorge überwiesen.",
       "concise": "Physiotherapie- und Rehabilitationspraxis",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 838,
@@ -617,6 +981,20 @@
           "concise": {
             "rank": 1,
             "latency": 1231,
+            "confidence": 0.416,
+            "confidenceSpread": 0.174
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1083,
+            "confidence": 0.632,
+            "confidenceSpread": 0.072
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 973,
             "confidence": 0.416,
             "confidenceSpread": 0.174
           }
@@ -630,7 +1008,7 @@
       "verbose": "Unsere Fabrik produziert Sportwaffen und Munition für den zivilen Markt und Strafverfolgungsbehörden. Wir fertigen Gewehre, Flinten und Handfeuerwaffen sowie die entsprechenden Patronen. Alle Produkte werden über lizenzierte Händler verkauft.",
       "concise": "Schusswaffen- und Munitionsherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 681,
@@ -640,6 +1018,20 @@
           "concise": {
             "rank": 1,
             "latency": 1168,
+            "confidence": 0.486,
+            "confidenceSpread": 0.082
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 993,
+            "confidence": 0.585,
+            "confidenceSpread": 0.053
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 886,
             "confidence": 0.486,
             "confidenceSpread": 0.082
           }
@@ -653,7 +1045,7 @@
       "verbose": "Wir betreiben ein Tonstudio, in dem Künstler ihre Alben aufnehmen. Wir verwalten auch Musikverlagsrechte – wenn Songs im Radio gespielt oder in der Werbung verwendet werden, kassieren wir die Tantiemen und verteilen sie an die von uns vertretenen Songwriter.",
       "concise": "Tonstudio und Musikverlag",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 813,
@@ -663,6 +1055,20 @@
           "concise": {
             "rank": 1,
             "latency": 1128,
+            "confidence": 0.359,
+            "confidenceSpread": 0.073
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1127,
+            "confidence": 0.677,
+            "confidenceSpread": 0.104
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 685,
             "confidence": 0.359,
             "confidenceSpread": 0.073
           }
@@ -676,7 +1082,7 @@
       "verbose": "Wir bauen Brückenkräne und Hebezeuge für Fabriken und Lagerhäuser. Zu unseren Produkten gehören Laufkräne, Portalkräne und elektrische Kettenzüge. Wir fertigen auch Fördersysteme für den Materialtransport in Industrieanlagen.",
       "concise": "Industriekran- und Förderanlagenherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 990,
@@ -686,6 +1092,20 @@
           "concise": {
             "rank": 4,
             "latency": 1043,
+            "confidence": 0.297,
+            "confidenceSpread": 0.015
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 833,
+            "confidence": 0.513,
+            "confidenceSpread": 0.016
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 845,
             "confidence": 0.297,
             "confidenceSpread": 0.015
           }
@@ -699,7 +1119,7 @@
       "verbose": "Wir sind eine handwerkliche Brennerei und produzieren Whisky, Gin und Wodka. Wir destillieren Spirituosen aus Getreidemaische in Kupferbrennblasen, lagern unseren Whisky in Eichenfässern und verschneiden verschiedene Chargen für gleichbleibende Geschmacksprofile.",
       "concise": "Handwerkliche Whisky- und Gin-Brennerei",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 1144,
@@ -709,6 +1129,20 @@
           "concise": {
             "rank": 1,
             "latency": 876,
+            "confidence": 0.248,
+            "confidenceSpread": 0.009
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1032,
+            "confidence": 0,
+            "confidenceSpread": 0.472
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 822,
             "confidence": 0.248,
             "confidenceSpread": 0.009
           }
@@ -722,7 +1156,7 @@
       "verbose": "Wir sind ein Verlag, der mit Autoren zusammenarbeitet, um Bücher zu produzieren und zu vertreiben. Wir kümmern uns um Lektorat, Covergestaltung, Druck und Vertrieb an Buchhandlungen. Wir verlegen Belletristik, Sachbücher und Kinderbücher in Print und digital.",
       "concise": "Buchverlag und -vertrieb",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 1485,
@@ -732,6 +1166,20 @@
           "concise": {
             "rank": 2,
             "latency": 526,
+            "confidence": 0.364,
+            "confidenceSpread": 0.037
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 3,
+            "latency": 900,
+            "confidence": 0.525,
+            "confidenceSpread": 0.038
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 797,
             "confidence": 0.364,
             "confidenceSpread": 0.037
           }
@@ -745,7 +1193,7 @@
       "verbose": "Unser Unternehmen führt spezialisierte Gründungsarbeiten für große Bauprojekte durch. Wir setzen Tiefgründungspfähle, errichten Stützmauern und stabilisieren den Baugrund für Gebäude und Brücken. Wir arbeiten als Subunternehmer bei großen Tiefbauprojekten.",
       "concise": "Pfahlgründung und Bodenstabilisierung im Bau",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 3,
             "latency": 1230,
@@ -755,6 +1203,20 @@
           "concise": {
             "rank": 0,
             "latency": 769,
+            "confidence": 0,
+            "confidenceSpread": 0.293
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1024,
+            "confidence": 0.634,
+            "confidenceSpread": 0.063
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 957,
             "confidence": 0,
             "confidenceSpread": 0.293
           }
@@ -768,7 +1230,7 @@
       "verbose": "Wir bieten Catering für Firmenveranstaltungen, Hochzeiten und private Feiern an. Unser Team bereitet Speisen in unserer Zentralküche zu und liefert sie zu Veranstaltungsorten, wo wir Aufbau und Service übernehmen. Wir betreiben auch die Betriebskantine eines großen Bürokomplexes.",
       "concise": "Eventcatering und Betriebskantinen-Service",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 1266,
@@ -778,6 +1240,20 @@
           "concise": {
             "rank": 2,
             "latency": 640,
+            "confidence": 0.355,
+            "confidenceSpread": 0.048
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1019,
+            "confidence": 0.538,
+            "confidenceSpread": 0.023
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1232,
             "confidence": 0.355,
             "confidenceSpread": 0.048
           }
@@ -791,7 +1267,7 @@
       "verbose": "Wir sind ein Dachdeckerbetrieb, der Dächer auf Wohn- und Gewerbegebäuden eindeckt und repariert. Wir arbeiten mit Ziegeln, Metallblechen und Flachdachmembranen. Wir installieren auch Dachrinnen und führen Abdichtungsarbeiten gegen Undichtigkeiten durch.",
       "concise": "Dacheindeckung und Dachreparaturen",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 713,
@@ -804,6 +1280,20 @@
             "confidence": 0,
             "confidenceSpread": 0.323
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 972,
+            "confidence": 0.591,
+            "confidenceSpread": 0.058
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 953,
+            "confidence": 0,
+            "confidenceSpread": 0.325
+          }
         }
       }
     },
@@ -814,7 +1304,7 @@
       "verbose": "Wir betreiben ein Day-Spa mit Massagen, Gesichtsbehandlungen und Körperbehandlungen. Unsere ausgebildeten Therapeuten bieten Entspannungs- und Wellnessanwendungen an. Wir verfügen auch über Saunen und Dampfbäder für unsere Gäste.",
       "concise": "Day-Spa mit Massage und Wellness",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 824,
@@ -824,6 +1314,20 @@
           "concise": {
             "rank": 1,
             "latency": 722,
+            "confidence": 0.48,
+            "confidenceSpread": 0.23
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1056,
+            "confidence": 0.659,
+            "confidenceSpread": 0.117
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 868,
             "confidence": 0.48,
             "confidenceSpread": 0.23
           }
@@ -837,7 +1341,7 @@
       "verbose": "Wir betreiben einen Schweinemastbetrieb, in dem wir Schweine für die Fleischproduktion züchten und aufziehen. Unser Betrieb umfasst Abferkelställe, Aufzuchtställe und Mastställe. Wir legen Wert auf Tierwohl und nachhaltige Landwirtschaft.",
       "concise": "Schweinezucht und -mast",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 4,
             "latency": 860,
@@ -850,6 +1354,20 @@
             "confidence": 0.179,
             "confidenceSpread": 0.007
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1203,
+            "confidence": 0.523,
+            "confidenceSpread": 0.025
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 748,
+            "confidence": 0.176,
+            "confidenceSpread": 0.011
+          }
         }
       }
     },
@@ -860,7 +1378,7 @@
       "verbose": "Unser Forstbetrieb ist auf Holzeinschlag spezialisiert. Wir fällen Bäume, schneiden und transportieren Stämme zu Sägewerken. Wir arbeiten mit Waldbesitzern zusammen, um nachhaltige Einschlagprogramme zu planen.",
       "concise": "Holzeinschlag und Stammholztransport",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 909,
@@ -873,6 +1391,20 @@
             "confidence": 0,
             "confidenceSpread": 0.254
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 5,
+            "latency": 1218,
+            "confidence": 0.447,
+            "confidenceSpread": 0.144
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1065,
+            "confidence": 0,
+            "confidenceSpread": 0.243
+          }
         }
       }
     },
@@ -883,7 +1415,7 @@
       "verbose": "Wir betreiben Fischfarmen in Süßwasserteichen und Becken. Wir züchten und mästen Forellen, Tilapien und Karpfen für den Verkauf an Restaurants und Großhändler. Unsere Anlagen umfassen Brutanstalten und Aufzuchtbecken.",
       "concise": "Süßwasserfischzucht und -aufzucht",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 762,
@@ -893,6 +1425,20 @@
           "concise": {
             "rank": 3,
             "latency": 800,
+            "confidence": 0.303,
+            "confidenceSpread": 0.01
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1226,
+            "confidence": 0,
+            "confidenceSpread": 0.562
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 795,
             "confidence": 0.303,
             "confidenceSpread": 0.01
           }
@@ -906,7 +1452,7 @@
       "verbose": "Unser Bergbauunternehmen gewinnt Braunkohle im Tagebau. Wir setzen schwere Bagger ein, um Abraum zu entfernen und die Braunkohlevorkommen abzubauen. Die Braunkohle wird an Kraftwerke zur Stromerzeugung verkauft.",
       "concise": "Braunkohleabbau im Tagebau",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 1010,
@@ -916,6 +1462,20 @@
           "concise": {
             "rank": 0,
             "latency": 882,
+            "confidence": 0,
+            "confidenceSpread": 0.205
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1168,
+            "confidence": 0.506,
+            "confidenceSpread": 0.011
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1032,
             "confidence": 0,
             "confidenceSpread": 0.205
           }
@@ -929,7 +1489,7 @@
       "verbose": "Wir betreiben Erdgasförderbrunnen und Sammelsysteme. Unsere Arbeiten umfassen Bohren, Bohrlochfertigstellung und Gasaufbereitung zur Entfernung von Verunreinigungen vor dem Pipelinetransport.",
       "concise": "Erdgasförderung und -aufbereitung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 851,
@@ -939,6 +1499,20 @@
           "concise": {
             "rank": 2,
             "latency": 741,
+            "confidence": 0.291,
+            "confidenceSpread": 0.093
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 988,
+            "confidence": 0,
+            "confidenceSpread": 0.515
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1082,
             "confidence": 0.291,
             "confidenceSpread": 0.093
           }
@@ -952,7 +1526,7 @@
       "verbose": "Unser Unternehmen betreibt Eisenerzbergwerke, in denen wir Magnetit- und Hämatitlagerstätten abbauen. Wir verarbeiten das Roherz durch Brechen und magnetische Trennung zu Eisenerzkonzentrat für Stahlwerke.",
       "concise": "Eisenerzbergbau und -aufbereitung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 862,
@@ -962,6 +1536,20 @@
           "concise": {
             "rank": 0,
             "latency": 609,
+            "confidence": 0,
+            "confidenceSpread": 0.299
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 738,
+            "confidence": 0.535,
+            "confidenceSpread": 0.004
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1200,
             "confidence": 0,
             "confidenceSpread": 0.299
           }
@@ -975,7 +1563,7 @@
       "verbose": "Wir bieten Auftragsdienstleistungen für Bergbaubetriebe an, darunter Bohrungen, Sprengvorbereitung und Grubenentwässerung. Unsere Spezialausrüstung unterstützt Steinbrüche und Mineralgewinnungsstätten.",
       "concise": "Bergbaudienstleistungen und Bohrdienste",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 784,
@@ -985,6 +1573,20 @@
           "concise": {
             "rank": 0,
             "latency": 679,
+            "confidence": 0,
+            "confidenceSpread": 0.352
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1300,
+            "confidence": 0.6,
+            "confidenceSpread": 0.075
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 857,
             "confidence": 0,
             "confidenceSpread": 0.352
           }
@@ -998,7 +1600,7 @@
       "verbose": "Unser Lebensmittelverarbeitungsbetrieb ist auf das Einfrieren, Trocknen und Einmachen von Obst und Gemüse spezialisiert. Wir beziehen Produkte von lokalen Bauernhöfen und verpacken sie für Einzelhandel und Gastronomie.",
       "concise": "Obst- und Gemüseverarbeitung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 697,
@@ -1008,6 +1610,20 @@
           "concise": {
             "rank": 2,
             "latency": 720,
+            "confidence": 0.309,
+            "confidenceSpread": 0.027
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 946,
+            "confidence": 0.59,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 956,
             "confidence": 0.309,
             "confidenceSpread": 0.027
           }
@@ -1021,7 +1637,7 @@
       "verbose": "Wir produzieren Zigaretten und andere Tabakwaren in unserer Produktionsstätte. Unsere Arbeitsabläufe umfassen Tabakmischung, Rollung, Verpackung und Qualitätskontrolle.",
       "concise": "Zigaretten- und Tabakwarenherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 701,
@@ -1031,6 +1647,20 @@
           "concise": {
             "rank": 1,
             "latency": 771,
+            "confidence": 0.357,
+            "confidenceSpread": 0.021
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1162,
+            "confidence": 0.558,
+            "confidenceSpread": 0.006
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 866,
             "confidence": 0.357,
             "confidenceSpread": 0.021
           }
@@ -1044,7 +1674,7 @@
       "verbose": "Unsere Textilfabrik betreibt Industriewebstühle, um Stoffe aus Baumwolle, Wolle und synthetischen Garnen zu weben. Wir produzieren Gewebe für Bekleidungshersteller und Heimtextilunternehmen.",
       "concise": "Textilweberei und Stoffproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 716,
@@ -1054,6 +1684,20 @@
           "concise": {
             "rank": 4,
             "latency": 712,
+            "confidence": 0.413,
+            "confidenceSpread": 0.023
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1024,
+            "confidence": 0,
+            "confidenceSpread": 0.547
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 692,
             "confidence": 0.413,
             "confidenceSpread": 0.023
           }
@@ -1067,7 +1711,7 @@
       "verbose": "Wir bieten Textilveredelungsdienste wie Bleichen, Färben, Bedrucken und Beschichten von Stoffen an. Unser Betrieb veredelt Textilien für Bekleidungs- und Heimtextilhersteller.",
       "concise": "Stofffärberei und Textilveredelung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 905,
@@ -1077,6 +1721,20 @@
           "concise": {
             "rank": 5,
             "latency": 546,
+            "confidence": 0.352,
+            "confidenceSpread": 0.036
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1072,
+            "confidence": 0.649,
+            "confidenceSpread": 0.038
+          },
+          "concise": {
+            "rank": 5,
+            "latency": 628,
             "confidence": 0.352,
             "confidenceSpread": 0.036
           }
@@ -1090,7 +1748,7 @@
       "verbose": "Unsere Bekleidungsfabrik produziert Unterwäsche und Dessous. Wir fertigen BHs, Slips, Boxershorts und Nachtwäsche durch Zuschnitt, Nähen und Veredelung.",
       "concise": "Unterwäsche- und Dessousherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 664,
@@ -1103,6 +1761,20 @@
             "confidence": 0.503,
             "confidenceSpread": 0.12
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1112,
+            "confidence": 0,
+            "confidenceSpread": 0.549
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 785,
+            "confidence": 0.493,
+            "confidenceSpread": 0.11
+          }
         }
       }
     },
@@ -1113,7 +1785,7 @@
       "verbose": "Wir betreiben eine Gerberei, die Rohhäute zu fertigem Leder verarbeitet. Unsere Arbeitsschritte umfassen Einweichen, Gerben, Färben und Zurichten von Leder für Schuhe und Accessoires.",
       "concise": "Ledergerberei und Häuteverarbeitung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 3,
             "latency": 727,
@@ -1123,6 +1795,20 @@
           "concise": {
             "rank": 0,
             "latency": 598,
+            "confidence": 0,
+            "confidenceSpread": 0.261
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 935,
+            "confidence": 0.63,
+            "confidenceSpread": 0.036
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1164,
             "confidence": 0,
             "confidenceSpread": 0.261
           }
@@ -1136,7 +1822,7 @@
       "verbose": "Wir produzieren Holzpellets und Briketts aus Sägemehl, Holzhackschnitzeln und landwirtschaftlichen Reststoffen. Unser Pelletwerk presst Biomasse zu Brennstoff für Heizungsanlagen und Kraftwerke.",
       "concise": "Holzpellets- und Biomassebrennstoffproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 809,
@@ -1146,6 +1832,20 @@
           "concise": {
             "rank": 1,
             "latency": 658,
+            "confidence": 0.351,
+            "confidenceSpread": 0.025
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 765,
+            "confidence": 0.533,
+            "confidenceSpread": 0.033
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 859,
             "confidence": 0.351,
             "confidenceSpread": 0.025
           }
@@ -1159,7 +1859,7 @@
       "verbose": "Unsere Papierfabrik produziert Papier und Karton aus Zellstoff. Wir betreiben Zellstoffaufbereitung, Press- und Trocknungsanlagen zur Herstellung von Verpackungsmaterial und Druckpapier.",
       "concise": "Papierfabrik und Kartonherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 943,
@@ -1169,6 +1869,20 @@
           "concise": {
             "rank": 1,
             "latency": 791,
+            "confidence": 0.42,
+            "confidenceSpread": 0.002
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 3,
+            "latency": 873,
+            "confidence": 0.597,
+            "confidenceSpread": 0.027
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 764,
             "confidence": 0.42,
             "confidenceSpread": 0.002
           }
@@ -1182,7 +1896,7 @@
       "verbose": "Wir betreiben Koksöfen, die Kohle zu Hüttenkoks für die Stahlproduktion umwandeln. Unsere Anlage erhitzt Kohle unter Luftabschluss, um Koks herzustellen und Nebenproduktgase aufzufangen.",
       "concise": "Koksherstellung für die Stahlindustrie",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 787,
@@ -1195,6 +1909,20 @@
             "confidence": 0.35,
             "confidenceSpread": 0.01
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 937,
+            "confidence": 0,
+            "confidenceSpread": 0.536
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 817,
+            "confidence": 0.35,
+            "confidenceSpread": 0.02
+          }
         }
       }
     },
@@ -1205,7 +1933,7 @@
       "verbose": "Unser Chemiebetrieb produziert Spezialchemikalien wie Klebstoffe, Dichtstoffe und Industrieverbindungen. Wir formulieren und mischen chemische Produkte für verschiedene industrielle Anwendungen.",
       "concise": "Spezialchemikalienherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 716,
@@ -1215,6 +1943,20 @@
           "concise": {
             "rank": 3,
             "latency": 797,
+            "confidence": 0.319,
+            "confidenceSpread": 0.038
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 4,
+            "latency": 650,
+            "confidence": 0.539,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 813,
             "confidence": 0.319,
             "confidenceSpread": 0.038
           }
@@ -1228,7 +1970,7 @@
       "verbose": "Wir stellen Kunstfasern wie Polyester, Nylon und Acryl her. Unser Produktionsprozess umfasst das Extrudieren von Polymerlösungen zu Endlosfilamenten für den Textilbereich.",
       "concise": "Kunstfaserproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 844,
@@ -1238,6 +1980,20 @@
           "concise": {
             "rank": 3,
             "latency": 678,
+            "confidence": 0.287,
+            "confidenceSpread": 0.021
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 794,
+            "confidence": 0,
+            "confidenceSpread": 0.54
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 763,
             "confidence": 0.287,
             "confidenceSpread": 0.021
           }
@@ -1251,7 +2007,7 @@
       "verbose": "Wir produzieren pharmazeutische Wirkstoffe und Grundsubstanzen. Unsere chemischen Syntheseanlagen stellen Rohstoffe her, die Pharmaunternehmen für fertige Arzneimittel verwenden.",
       "concise": "Pharmazeutische Wirkstoffherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 896,
@@ -1261,6 +2017,20 @@
           "concise": {
             "rank": 2,
             "latency": 654,
+            "confidence": 0.375,
+            "confidenceSpread": 0.026
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 987,
+            "confidence": 0.663,
+            "confidenceSpread": 0.049
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 557,
             "confidence": 0.375,
             "confidenceSpread": 0.026
           }
@@ -1274,7 +2044,7 @@
       "verbose": "Unsere Fabrik produziert technische Gummiprodukte wie Dichtungen, Schläuche und Förderbänder. Wir verwenden Form- und Extrusionsverfahren zur Verarbeitung von Gummimischungen.",
       "concise": "Technische Gummiwarenherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 846,
@@ -1284,6 +2054,20 @@
           "concise": {
             "rank": 0,
             "latency": 653,
+            "confidence": 0,
+            "confidenceSpread": 0.335
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 812,
+            "confidence": 0.549,
+            "confidenceSpread": 0.05
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 858,
             "confidence": 0,
             "confidenceSpread": 0.335
           }
@@ -1297,7 +2081,7 @@
       "verbose": "Wir stellen Kunststoffbauprodukte wie PVC-Rohre, Fensterprofile und Kunststoffbeschläge her. Unsere Extrusions- und Spritzgussanlagen produzieren Baumaterialien für Bauunternehmen.",
       "concise": "Kunststoffrohre und Baumaterialien",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 733,
@@ -1310,6 +2094,20 @@
             "confidence": 0.309,
             "confidenceSpread": 0.048
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 812,
+            "confidence": 0.576,
+            "confidenceSpread": 0.023
+          },
+          "concise": {
+            "rank": 5,
+            "latency": 1229,
+            "confidence": 0.309,
+            "confidenceSpread": 0.054
+          }
         }
       }
     },
@@ -1320,7 +2118,7 @@
       "verbose": "Wir produzieren Schleifscheiben, Schleifpapier und Trennscheiben für den industriellen Einsatz. Unsere Produkte werden durch Binden von Schleifkörnern auf Trägermaterialien für Schneid- und Polieranwendungen hergestellt.",
       "concise": "Schleifscheiben- und Schleifpapierproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 849,
@@ -1330,6 +2128,20 @@
           "concise": {
             "rank": 0,
             "latency": 666,
+            "confidence": 0,
+            "confidenceSpread": 0.379
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 828,
+            "confidence": 0.559,
+            "confidenceSpread": 0.017
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1153,
             "confidence": 0,
             "confidenceSpread": 0.379
           }
@@ -1343,7 +2155,7 @@
       "verbose": "Unser Stahlwerk produziert Eisen- und Stahlerzeugnisse aus Rohstoffen. Wir betreiben Hochöfen, Konverter und Walzwerke zur Herstellung von Brammen, Knüppeln und Coils.",
       "concise": "Stahlwerk und Eisenproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 736,
@@ -1353,6 +2165,20 @@
           "concise": {
             "rank": 4,
             "latency": 720,
+            "confidence": 0.312,
+            "confidenceSpread": 0.021
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 901,
+            "confidence": 0.582,
+            "confidenceSpread": 0.031
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 1101,
             "confidence": 0.312,
             "confidenceSpread": 0.021
           }
@@ -1366,7 +2192,7 @@
       "verbose": "Wir produzieren Primäraluminium durch elektrolytisches Schmelzen von Aluminiumoxid. Unsere Hütte betreibt Elektrolysezellen, um Aluminiumoxid in Metallblöcke und Barren umzuwandeln.",
       "concise": "Aluminiumhütte und Barrenproduktion",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 716,
@@ -1376,6 +2202,20 @@
           "concise": {
             "rank": 1,
             "latency": 782,
+            "confidence": 0.446,
+            "confidenceSpread": 0.164
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 976,
+            "confidence": 0.544,
+            "confidenceSpread": 0.058
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1137,
             "confidence": 0.446,
             "confidenceSpread": 0.164
           }
@@ -1389,7 +2229,7 @@
       "verbose": "Unser Maschinenbaubetrieb bietet Präzisions-Metallbearbeitung an. Wir setzen CNC-Drehmaschinen, Fräsmaschinen und Schleifmaschinen ein, um maßgefertigte Metallteile für Industriekunden herzustellen.",
       "concise": "CNC-Bearbeitung und Metallteile",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 4,
             "latency": 815,
@@ -1399,6 +2239,20 @@
           "concise": {
             "rank": 1,
             "latency": 673,
+            "confidence": 0.406,
+            "confidenceSpread": 0.029
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1075,
+            "confidence": 0.573,
+            "confidenceSpread": 0.039
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 974,
             "confidence": 0.406,
             "confidenceSpread": 0.029
           }
@@ -1412,7 +2266,7 @@
       "verbose": "Wir entwickeln und fertigen Telekommunikationsgeräte wie Router, Switches und WLAN-Access-Points. Unsere Produkte ermöglichen Datennetzwerke für Unternehmen und Dienstanbieter.",
       "concise": "Netzwerkgeräte und Telekommunikationshardware",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 3,
             "latency": 766,
@@ -1422,6 +2276,20 @@
           "concise": {
             "rank": 0,
             "latency": 709,
+            "confidence": 0,
+            "confidenceSpread": 0.405
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1233,
+            "confidence": 0.604,
+            "confidenceSpread": 0.039
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 826,
             "confidence": 0,
             "confidenceSpread": 0.405
           }
@@ -1435,7 +2303,7 @@
       "verbose": "Wir fertigen Schaltanlagen, Leistungsschalter und Verteilerfelder. Unsere Produkte steuern und schützen elektrische Anlagen in Gebäuden und Industriebetrieben.",
       "concise": "Schaltanlagen- und Verteilerherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 779,
@@ -1445,6 +2313,20 @@
           "concise": {
             "rank": 0,
             "latency": 680,
+            "confidence": 0,
+            "confidenceSpread": 0.313
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1307,
+            "confidence": 0.598,
+            "confidenceSpread": 0.083
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 779,
             "confidence": 0,
             "confidenceSpread": 0.313
           }
@@ -1458,7 +2340,7 @@
       "verbose": "Unsere Fabrik produziert Batterien und Energiespeichersysteme, darunter Blei-Säure-, Lithium-Ionen- und Nickelbatterien. Wir fertigen Batterien für Automobil-, Industrie- und Verbraucheranwendungen.",
       "concise": "Batterieherstellung und Energiespeicher",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 924,
@@ -1468,6 +2350,20 @@
           "concise": {
             "rank": 1,
             "latency": 648,
+            "confidence": 0.43,
+            "confidenceSpread": 0.082
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1334,
+            "confidence": 0.58,
+            "confidenceSpread": 0.109
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 788,
             "confidence": 0.43,
             "confidenceSpread": 0.082
           }
@@ -1481,7 +2377,7 @@
       "verbose": "Wir bauen industrielle Werkzeugmaschinen für die Metallbearbeitung und Fertigung. Unsere Produkte umfassen Pressen, Scheren und Umformmaschinen für Fabriken zur Formgebung von Metallteilen.",
       "concise": "Werkzeugmaschinen- und Pressenherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 4,
             "latency": 862,
@@ -1491,6 +2387,20 @@
           "concise": {
             "rank": 1,
             "latency": 599,
+            "confidence": 0.37,
+            "confidenceSpread": 0.006
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 769,
+            "confidence": 0,
+            "confidenceSpread": 0.689
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 896,
             "confidence": 0.37,
             "confidenceSpread": 0.006
           }
@@ -1504,7 +2414,7 @@
       "verbose": "Wir fertigen Fahrräder, E-Bikes und Mobilitätshilfen einschließlich Rollstühle. Unsere Produktion umfasst Rahmenschweißen, Komponentenmontage und Endkontrolle.",
       "concise": "Fahrrad- und Rollstuhlherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 794,
@@ -1514,6 +2424,20 @@
           "concise": {
             "rank": 1,
             "latency": 655,
+            "confidence": 0.36,
+            "confidenceSpread": 0.043
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 889,
+            "confidence": 0.571,
+            "confidenceSpread": 0.004
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 843,
             "confidence": 0.36,
             "confidenceSpread": 0.043
           }
@@ -1527,7 +2451,7 @@
       "verbose": "Wir produzieren spezialisierte Transportmittel wie Einkaufswagen, Gepäckwagen und Flughafenbodenaggregaten. Unsere Produkte dienen dem Einzelhandel und der Transportbranche.",
       "concise": "Einkaufswagen- und Transportwagenherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 844,
@@ -1537,6 +2461,20 @@
           "concise": {
             "rank": 4,
             "latency": 746,
+            "confidence": 0.33,
+            "confidenceSpread": 0.068
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 937,
+            "confidence": 0.508,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 777,
             "confidence": 0.33,
             "confidenceSpread": 0.068
           }
@@ -1550,7 +2488,7 @@
       "verbose": "Unsere Möbelfabrik produziert Stühle, Tische, Schränke und Büromöbel. Wir verarbeiten Holz, Metall und Polstermaterialien zur Herstellung von Möbeln für Privat- und Geschäftskunden.",
       "concise": "Möbelherstellung und Holzverarbeitung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 684,
@@ -1560,6 +2498,20 @@
           "concise": {
             "rank": 1,
             "latency": 752,
+            "confidence": 0.449,
+            "confidenceSpread": 0.038
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 716,
+            "confidence": 0.607,
+            "confidenceSpread": 0.068
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 740,
             "confidence": 0.449,
             "confidenceSpread": 0.038
           }
@@ -1573,7 +2525,7 @@
       "verbose": "Wir fertigen Reinigungsbürsten, Besen und Pinsel. Unsere Produktion umfasst das Einsetzen von Borsten in Bürstenköpfe und die Montage von Stielen für Haushalts- und Industriereinigungsprodukte.",
       "concise": "Bürsten- und Besenherstellung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 683,
@@ -1586,6 +2538,20 @@
             "confidence": 0.249,
             "confidenceSpread": 0.003
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 869,
+            "confidence": 0.578,
+            "confidenceSpread": 0.012
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 822,
+            "confidence": 0.245,
+            "confidenceSpread": 0.007
+          }
         }
       }
     },
@@ -1596,7 +2562,7 @@
       "verbose": "Wir reparieren und warten industrielle Elektrogeräte wie Motoren, Transformatoren und Generatoren. Unsere Techniker diagnostizieren Fehler, wickeln Spulen neu und stellen die Funktionsfähigkeit wieder her.",
       "concise": "Elektromotoren- und Transformatorenreparatur",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 752,
@@ -1606,6 +2572,20 @@
           "concise": {
             "rank": 1,
             "latency": 686,
+            "confidence": 0.367,
+            "confidenceSpread": 0.008
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1017,
+            "confidence": 0.566,
+            "confidenceSpread": 0.034
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 668,
             "confidence": 0.367,
             "confidenceSpread": 0.008
           }
@@ -1619,7 +2599,7 @@
       "verbose": "Wir installieren und nehmen Industriemaschinen in Fabriken und Werken in Betrieb. Unsere Teams übernehmen Montage, Ausrichtung, Rohrleitungsanschlüsse und Inbetriebnahmetests für Produktionsanlagen.",
       "concise": "Industriemaschinen-Montageservice",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 779,
@@ -1632,6 +2612,20 @@
             "confidence": 0.381,
             "confidenceSpread": 0.027
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1010,
+            "confidence": 0.655,
+            "confidenceSpread": 0.089
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 623,
+            "confidence": 0.381,
+            "confidenceSpread": 0.033
+          }
         }
       }
     },
@@ -1642,7 +2636,7 @@
       "verbose": "Wir betreiben Windparks und Solaranlagen zur Erzeugung erneuerbarer Energie. Unsere Anlagen umfassen Windturbinen und Photovoltaikmodule, die an das Stromnetz angeschlossen sind.",
       "concise": "Wind- und Solarstromerzeugung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 680,
@@ -1652,6 +2646,20 @@
           "concise": {
             "rank": 1,
             "latency": 511,
+            "confidence": 0.357,
+            "confidenceSpread": 0.022
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 952,
+            "confidence": 0.515,
+            "confidenceSpread": 0.017
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 970,
             "confidence": 0.357,
             "confidenceSpread": 0.022
           }
@@ -1665,7 +2673,7 @@
       "verbose": "Wir betreiben Hochspannungsleitungen, die Strom über große Entfernungen transportieren. Unsere Infrastruktur verbindet Kraftwerke mit lokalen Verteilnetzen.",
       "concise": "Hochspannungsleitungsbetrieb",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 810,
@@ -1678,6 +2686,20 @@
             "confidence": 0.335,
             "confidenceSpread": 0.034
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 830,
+            "confidence": 0,
+            "confidenceSpread": 0.533
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 911,
+            "confidence": 0.342,
+            "confidenceSpread": 0.055
+          }
         }
       }
     },
@@ -1688,7 +2710,7 @@
       "verbose": "Wir betreiben Wasserwerke, die Trinkwasser aufbereiten und verteilen. Unsere Anlagen sammeln Rohwasser, filtern und desinfizieren es und pumpen es durch das kommunale Wassernetz.",
       "concise": "Wasseraufbereitung und Trinkwasserversorgung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 933,
@@ -1698,6 +2720,20 @@
           "concise": {
             "rank": 1,
             "latency": 414,
+            "confidence": 0.431,
+            "confidenceSpread": 0.097
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 617,
+            "confidence": 0.55,
+            "confidenceSpread": 0.041
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 948,
             "confidence": 0.431,
             "confidenceSpread": 0.097
           }
@@ -1711,7 +2747,7 @@
       "verbose": "Wir betreiben Kläranlagen, die Abwasser aus Haushalten und Betrieben reinigen. Unsere Anlage entfernt Schadstoffe durch biologische und chemische Behandlung vor der Einleitung.",
       "concise": "Kläranlage und Abwasserreinigung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 537,
@@ -1724,6 +2760,20 @@
             "confidence": 0,
             "confidenceSpread": 0.297
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 963,
+            "confidence": 0,
+            "confidenceSpread": 0.513
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 701,
+            "confidence": 0,
+            "confidenceSpread": 0.294
+          }
         }
       }
     },
@@ -1734,7 +2784,7 @@
       "verbose": "Wir bieten Müllabfuhr für Privat- und Gewerbekunden an. Unsere Fahrzeuge fahren planmäßige Touren, um Hausmüll abzuholen und zu Deponien oder Recyclinganlagen zu bringen.",
       "concise": "Müllabfuhr und Abfallentsorgung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 655,
@@ -1744,6 +2794,20 @@
           "concise": {
             "rank": 4,
             "latency": 548,
+            "confidence": 0.261,
+            "confidenceSpread": 0.005
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 923,
+            "confidence": 0,
+            "confidenceSpread": 0.487
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 739,
             "confidence": 0.261,
             "confidenceSpread": 0.005
           }
@@ -1757,7 +2821,7 @@
       "verbose": "Wir betreiben eine geordnete Deponie, die Siedlungsabfälle aufnimmt und dauerhaft lagert. Unsere Anlage umfasst technische Abschnitte, Sickerwassererfassung und Deponiegasnutzung.",
       "concise": "Deponiebetrieb und Abfallablagerung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 607,
@@ -1767,6 +2831,20 @@
           "concise": {
             "rank": 2,
             "latency": 696,
+            "confidence": 0.288,
+            "confidenceSpread": 0
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 784,
+            "confidence": 0.596,
+            "confidenceSpread": 0.109
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 677,
             "confidence": 0.288,
             "confidenceSpread": 0
           }
@@ -1780,7 +2858,7 @@
       "verbose": "Wir sanieren kontaminierte Industrie- und Altlastenstandorte. Unsere Umweltsanierung umfasst Bodenaushub, Grundwasserbehandlung und Entfernung gefährlicher Stoffe.",
       "concise": "Altlastensanierung und Umweltreinigung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 1234,
@@ -1793,6 +2871,20 @@
             "confidence": 0.294,
             "confidenceSpread": 0.03
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1073,
+            "confidence": 0.46,
+            "confidenceSpread": 0.036
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1024,
+            "confidence": 0.294,
+            "confidenceSpread": 0.031
+          }
         }
       }
     },
@@ -1803,7 +2895,7 @@
       "verbose": "Unser Bauunternehmen errichtet Wohnhäuser, Mehrfamilienhäuser und Gewerbeimmobilien. Wir übernehmen die Generalunternehmung vom Fundament bis zum Innenausbau und koordinieren alle Gewerke auf der Baustelle.",
       "concise": "Hochbau und Generalunternehmung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 463,
@@ -1813,6 +2905,20 @@
           "concise": {
             "rank": 0,
             "latency": 787,
+            "confidence": 0,
+            "confidenceSpread": 0.325
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 828,
+            "confidence": 0,
+            "confidenceSpread": 0.59
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 644,
             "confidence": 0,
             "confidenceSpread": 0.325
           }
@@ -1826,7 +2932,7 @@
       "verbose": "Wir bauen Strom- und Telekommunikationsinfrastruktur. Unsere Projekte umfassen Freileitungen, Erdkabel und Umspannwerke für Versorgungsunternehmen und Telekommunikationsanbieter.",
       "concise": "Stromleitungs- und Telekommunikationsbau",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 691,
@@ -1836,6 +2942,20 @@
           "concise": {
             "rank": 1,
             "latency": 590,
+            "confidence": 0.437,
+            "confidenceSpread": 0.073
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 706,
+            "confidence": 0.597,
+            "confidenceSpread": 0.081
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1177,
             "confidence": 0.437,
             "confidenceSpread": 0.073
           }
@@ -1849,7 +2969,7 @@
       "verbose": "Wir sind ein Tischlereibetrieb, der auf den Einbau von Innenausbauten spezialisiert ist. Wir montieren Türen, Fenster, Treppen, Einbauschränke und maßgefertigte Holzelemente in Neubauten und Renovierungsprojekten.",
       "concise": "Tischlerarbeiten und Innenausbau",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 817,
@@ -1862,6 +2982,20 @@
             "confidence": 0,
             "confidenceSpread": 0.323
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 3,
+            "latency": 650,
+            "confidence": 0.541,
+            "confidenceSpread": 0.021
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 1078,
+            "confidence": 0,
+            "confidenceSpread": 0.305
+          }
         }
       }
     },
@@ -1872,7 +3006,7 @@
       "verbose": "Wir sind ein Bekleidungsgroßhändler, der Mode und Schuhe an Einzelhändler verkauft. Wir importieren von Herstellern, lagern Waren und beliefern Boutiquen und Kaufhäuser in der Region.",
       "concise": "Großhandel mit Bekleidung und Schuhen",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 504,
@@ -1882,6 +3016,20 @@
           "concise": {
             "rank": 1,
             "latency": 638,
+            "confidence": 0.41,
+            "confidenceSpread": 0.035
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 963,
+            "confidence": 0.67,
+            "confidenceSpread": 0.015
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1058,
             "confidence": 0.41,
             "confidenceSpread": 0.035
           }
@@ -1895,7 +3043,7 @@
       "verbose": "Wir betreiben Tankstellen, die Benzin, Diesel und alternative Kraftstoffe an Autofahrer verkaufen. Unsere Stationen bieten auch Autowäsche und einen Shop für Snacks und Autozubehör.",
       "concise": "Tankstellenbetrieb mit Kraftstoffverkauf",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 687,
@@ -1905,6 +3053,20 @@
           "concise": {
             "rank": 1,
             "latency": 636,
+            "confidence": 0.321,
+            "confidenceSpread": 0.03
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 5,
+            "latency": 1164,
+            "confidence": 0.496,
+            "confidenceSpread": 0.017
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 822,
             "confidence": 0.321,
             "confidenceSpread": 0.03
           }
@@ -1918,7 +3080,7 @@
       "verbose": "Wir transportieren Güter mit der Bahn durch unser eigenes Schienennetz und gemietete Kapazitäten. Wir befördern Container, Schüttgut und Industriewaren zwischen Häfen, Terminals und Produktionsstätten.",
       "concise": "Schienengüterverkehr und Bahntransport",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 703,
@@ -1928,6 +3090,20 @@
           "concise": {
             "rank": 3,
             "latency": 636,
+            "confidence": 0.359,
+            "confidenceSpread": 0.013
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1009,
+            "confidence": 0.643,
+            "confidenceSpread": 0.082
+          },
+          "concise": {
+            "rank": 3,
+            "latency": 888,
             "confidence": 0.359,
             "confidenceSpread": 0.013
           }
@@ -1941,7 +3117,7 @@
       "verbose": "Wir betreiben Pipelines, die Erdöl, Erdgas und andere Flüssigkeiten über weite Strecken transportieren. Unsere Infrastruktur verbindet Fördergebiete mit Raffinerien und Verteilzentren.",
       "concise": "Pipelinetransport für Öl und Gas",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 824,
@@ -1951,6 +3127,20 @@
           "concise": {
             "rank": 1,
             "latency": 565,
+            "confidence": 0.476,
+            "confidenceSpread": 0.151
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 4,
+            "latency": 1200,
+            "confidence": 0.478,
+            "confidenceSpread": 0.076
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 671,
             "confidence": 0.476,
             "confidenceSpread": 0.151
           }
@@ -1964,7 +3154,7 @@
       "verbose": "Wir bieten Personenbeförderung auf Flüssen und Seen an. Unsere Flotte umfasst Fahrgastschiffe und Fähren, die Pendler und Touristen zwischen Anlegestellen in der Region befördern.",
       "concise": "Fahrgastschifffahrt auf Binnengewässern",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 741,
@@ -1974,6 +3164,20 @@
           "concise": {
             "rank": 1,
             "latency": 571,
+            "confidence": 0.386,
+            "confidenceSpread": 0.019
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 3,
+            "latency": 1192,
+            "confidence": 0.505,
+            "confidenceSpread": 0.052
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 652,
             "confidence": 0.386,
             "confidenceSpread": 0.019
           }
@@ -1987,7 +3191,7 @@
       "verbose": "Wir sind eine Fluggesellschaft, die Passagiere auf nationalen und internationalen Strecken befördert. Unsere Flotte bedient Linien- und Charterflüge von unserem Heimatflughafen zu verschiedenen Zielen.",
       "concise": "Passagierfluggesellschaft und Luftverkehr",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 494,
@@ -1997,6 +3201,20 @@
           "concise": {
             "rank": 1,
             "latency": 605,
+            "confidence": 0.42,
+            "confidenceSpread": 0.091
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 880,
+            "confidence": 0.508,
+            "confidenceSpread": 0.013
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 779,
             "confidence": 0.42,
             "confidenceSpread": 0.091
           }
@@ -2010,7 +3228,7 @@
       "verbose": "Wir betreiben Hafenanlagen, die Schiffe be- und entladen. Unsere Terminals verfügen über Kräne, Lagerflächen und Logistikeinrichtungen für den Containerumschlag und Stückgutverkehr.",
       "concise": "Hafenbetrieb und Terminalmanagement",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 674,
@@ -2020,6 +3238,20 @@
           "concise": {
             "rank": 0,
             "latency": 640,
+            "confidence": 0,
+            "confidenceSpread": 0.245
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 660,
+            "confidence": 0,
+            "confidenceSpread": 0.531
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 983,
             "confidence": 0,
             "confidenceSpread": 0.245
           }
@@ -2033,7 +3265,7 @@
       "verbose": "Wir sind ein Postdienstleister, der Briefe und Pakete im Rahmen des Universaldienstes zustellt. Unsere Zusteller befördern die Post zu Haushalten und Unternehmen im gesamten Zustellgebiet.",
       "concise": "Postzustellung und Universaldienst",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 668,
@@ -2043,6 +3275,20 @@
           "concise": {
             "rank": 2,
             "latency": 665,
+            "confidence": 0.303,
+            "confidenceSpread": 0.114
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 896,
+            "confidence": 0.587,
+            "confidenceSpread": 0.071
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 729,
             "confidence": 0.303,
             "confidenceSpread": 0.114
           }
@@ -2056,7 +3302,7 @@
       "verbose": "Wir betreiben einen Campingplatz mit Stellplätzen für Zelte, Wohnwagen und Wohnmobile. Unsere Anlage bietet Sanitäranlagen, Stromanschlüsse und Freizeiteinrichtungen für Urlauber.",
       "concise": "Campingplatz und Wohnmobilstellplätze",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 679,
@@ -2066,6 +3312,20 @@
           "concise": {
             "rank": 1,
             "latency": 591,
+            "confidence": 0.433,
+            "confidenceSpread": 0.145
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 617,
+            "confidence": 0.595,
+            "confidenceSpread": 0.096
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 936,
             "confidence": 0.433,
             "confidenceSpread": 0.145
           }
@@ -2079,7 +3339,7 @@
       "verbose": "Wir betreiben einen Radiosender, der Musik, Nachrichten und Unterhaltung ausstrahlt. Unsere Redaktion produziert Sendungen und unser technisches Team sorgt für die UKW- und Internetübertragung.",
       "concise": "Radiosender und Hörfunkausstrahlung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 730,
@@ -2089,6 +3349,20 @@
           "concise": {
             "rank": 1,
             "latency": 549,
+            "confidence": 0.436,
+            "confidenceSpread": 0.131
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 919,
+            "confidence": 0.526,
+            "confidenceSpread": 0.012
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 745,
             "confidence": 0.436,
             "confidenceSpread": 0.131
           }
@@ -2102,7 +3376,7 @@
       "verbose": "Wir bieten spezialisierte Telekommunikationsdienste wie Satellitenübertragung, VPN-Netzwerke und Videokonferenzlösungen für Unternehmen an. Wir betreiben eigene Infrastruktur für sichere Datenübertragung.",
       "concise": "Spezielle Telekommunikationsdienste",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 639,
@@ -2112,6 +3386,20 @@
           "concise": {
             "rank": 1,
             "latency": 610,
+            "confidence": 0.397,
+            "confidenceSpread": 0.005
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 3,
+            "latency": 973,
+            "confidence": 0.561,
+            "confidenceSpread": 0.017
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 702,
             "confidence": 0.397,
             "confidenceSpread": 0.005
           }
@@ -2125,7 +3413,7 @@
       "verbose": "Wir beraten Unternehmen bei der IT-Strategie und Systemarchitektur. Unsere Berater analysieren Geschäftsanforderungen, empfehlen Technologielösungen und unterstützen bei der Implementierung von Software und Infrastruktur.",
       "concise": "IT-Beratung und Systemarchitektur",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 586,
@@ -2135,6 +3423,20 @@
           "concise": {
             "rank": 1,
             "latency": 586,
+            "confidence": 0.378,
+            "confidenceSpread": 0.034
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 669,
+            "confidence": 0.581,
+            "confidenceSpread": 0.009
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 871,
             "confidence": 0.378,
             "confidenceSpread": 0.034
           }
@@ -2148,7 +3450,7 @@
       "verbose": "Wir betreiben Rechenzentren, die Serverflächen, Cloud-Hosting und Datenverarbeitung anbieten. Unsere Infrastruktur hostet Websites, Anwendungen und speichert Unternehmensdaten mit hoher Verfügbarkeit.",
       "concise": "Rechenzentrum und Cloud-Hosting",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 636,
@@ -2158,6 +3460,20 @@
           "concise": {
             "rank": 1,
             "latency": 607,
+            "confidence": 0.374,
+            "confidenceSpread": 0.094
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1011,
+            "confidence": 0.626,
+            "confidenceSpread": 0.049
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 639,
             "confidence": 0.374,
             "confidenceSpread": 0.094
           }
@@ -2171,7 +3487,7 @@
       "verbose": "Wir sind die Zentralbank des Landes und verantwortlich für Geldpolitik, Währungsstabilität und Bankenaufsicht. Wir geben Bargeld aus, verwalten Devisenreserven und regulieren das Finanzsystem.",
       "concise": "Zentralbank und Geldpolitik",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 696,
@@ -2181,6 +3497,20 @@
           "concise": {
             "rank": 1,
             "latency": 577,
+            "confidence": 0.327,
+            "confidenceSpread": 0.038
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1003,
+            "confidence": 0.558,
+            "confidenceSpread": 0.099
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 655,
             "confidence": 0.327,
             "confidenceSpread": 0.038
           }
@@ -2194,7 +3524,7 @@
       "verbose": "Wir bieten Finanzierungsleasing für Investitionsgüter wie Maschinen, Fahrzeuge und Produktionsanlagen an. Unsere Kunden nutzen die Güter gegen monatliche Raten und können sie am Ende der Laufzeit übernehmen.",
       "concise": "Finanzierungsleasing für Investitionsgüter",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 648,
@@ -2204,6 +3534,20 @@
           "concise": {
             "rank": 2,
             "latency": 695,
+            "confidence": 0.41,
+            "confidenceSpread": 0.004
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 915,
+            "confidence": 0.603,
+            "confidenceSpread": 0.029
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 865,
             "confidence": 0.41,
             "confidenceSpread": 0.004
           }
@@ -2217,7 +3561,7 @@
       "verbose": "Wir verwalten betriebliche Pensionskassen und Versorgungswerke. Wir sammeln Beiträge, legen sie am Kapitalmarkt an und zahlen Renten an Begünstigte bei Eintritt in den Ruhestand aus.",
       "concise": "Pensionskasse und Altersvorsorge",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 661,
@@ -2227,6 +3571,20 @@
           "concise": {
             "rank": 1,
             "latency": 632,
+            "confidence": 0.361,
+            "confidenceSpread": 0.064
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 807,
+            "confidence": 0.544,
+            "confidenceSpread": 0.003
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 912,
             "confidence": 0.361,
             "confidenceSpread": 0.064
           }
@@ -2240,7 +3598,7 @@
       "verbose": "Wir sind Sachverständige für Versicherungsschäden und bewerten Risiken für Versicherungsgesellschaften. Wir begutachten Schadensfälle, ermitteln Schadenshöhen und erstellen Gutachten für die Regulierung.",
       "concise": "Schadensgutachten und Risikobewertung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 699,
@@ -2253,6 +3611,20 @@
             "confidence": 0.438,
             "confidenceSpread": 0.169
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 727,
+            "confidence": 0.557,
+            "confidenceSpread": 0.027
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 915,
+            "confidence": 0.438,
+            "confidenceSpread": 0.187
+          }
         }
       }
     },
@@ -2263,7 +3635,7 @@
       "verbose": "Wir kaufen und verkaufen Immobilien auf eigene Rechnung. Wir erwerben Grundstücke und Gebäude zur Wertsteigerung, entwickeln sie bei Bedarf und verkaufen sie mit Gewinn an Endkäufer.",
       "concise": "Immobilienhandel im eigenen Bestand",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 608,
@@ -2273,6 +3645,20 @@
           "concise": {
             "rank": 1,
             "latency": 620,
+            "confidence": 0.417,
+            "confidenceSpread": 0.083
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 859,
+            "confidence": 0.716,
+            "confidenceSpread": 0.146
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 823,
             "confidence": 0.417,
             "confidenceSpread": 0.083
           }
@@ -2286,7 +3672,7 @@
       "verbose": "Wir sind eine Steuerberatungs- und Wirtschaftsprüfungskanzlei. Wir erstellen Jahresabschlüsse, führen Buchführung, prüfen Unternehmen und beraten in Steuerfragen für Privat- und Geschäftskunden.",
       "concise": "Steuerberatung, Buchhaltung und Wirtschaftsprüfung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 605,
@@ -2296,6 +3682,20 @@
           "concise": {
             "rank": 1,
             "latency": 584,
+            "confidence": 0.493,
+            "confidenceSpread": 0.153
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1114,
+            "confidence": 0.637,
+            "confidenceSpread": 0.121
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 648,
             "confidence": 0.493,
             "confidenceSpread": 0.153
           }
@@ -2309,7 +3709,7 @@
       "verbose": "Wir sind die Konzernzentrale einer Unternehmensgruppe und übernehmen strategische Planung, Finanzsteuerung und Führungsaufgaben für unsere Tochtergesellschaften. Wir koordinieren gruppenweite Aktivitäten und treffen Investitionsentscheidungen.",
       "concise": "Konzernzentrale und Holdingverwaltung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 713,
@@ -2319,6 +3719,20 @@
           "concise": {
             "rank": 0,
             "latency": 540,
+            "confidence": 0,
+            "confidenceSpread": 0.313
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 961,
+            "confidence": 0.549,
+            "confidenceSpread": 0.024
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 698,
             "confidence": 0,
             "confidenceSpread": 0.313
           }
@@ -2332,7 +3746,7 @@
       "verbose": "Wir sind ein Ingenieurbüro und bieten technische Planung und Beratung an. Wir erstellen Konstruktionszeichnungen, berechnen Statik, planen Anlagen und begleiten Bauprojekte als beratende Ingenieure.",
       "concise": "Ingenieurbüro und technische Planung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 637,
@@ -2342,6 +3756,20 @@
           "concise": {
             "rank": 1,
             "latency": 665,
+            "confidence": 0.363,
+            "confidenceSpread": 0.076
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1118,
+            "confidence": 0.606,
+            "confidenceSpread": 0.055
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 594,
             "confidence": 0.363,
             "confidenceSpread": 0.076
           }
@@ -2355,7 +3783,7 @@
       "verbose": "Wir sind ein Forschungsinstitut, das Grundlagen- und angewandte Forschung in Naturwissenschaften und Technik betreibt. Unsere Wissenschaftler führen Experimente durch und entwickeln neue Technologien und Materialien.",
       "concise": "Naturwissenschaftliche Forschung und Entwicklung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 682,
@@ -2365,6 +3793,20 @@
           "concise": {
             "rank": 1,
             "latency": 599,
+            "confidence": 0.545,
+            "confidenceSpread": 0.101
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 984,
+            "confidence": 0.568,
+            "confidenceSpread": 0.029
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 782,
             "confidence": 0.545,
             "confidenceSpread": 0.101
           }
@@ -2378,7 +3820,7 @@
       "verbose": "Wir führen Marktforschung und Meinungsumfragen durch. Wir befragen Verbraucher, analysieren Markttrends und erstellen Studien für Unternehmen, die ihre Zielgruppen besser verstehen wollen.",
       "concise": "Marktforschung und Meinungsumfragen",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 613,
@@ -2388,6 +3830,20 @@
           "concise": {
             "rank": 0,
             "latency": 686,
+            "confidence": 0,
+            "confidenceSpread": 0.449
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 726,
+            "confidence": 0,
+            "confidenceSpread": 0.635
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 838,
             "confidence": 0,
             "confidenceSpread": 0.449
           }
@@ -2401,7 +3857,7 @@
       "verbose": "Wir sind ein Fotostudio und bieten professionelle Fotografie für Porträts, Hochzeiten und kommerzielle Aufträge an. Wir fotografieren auch Produkte, Events und erstellen Bildbearbeitungen für unsere Kunden.",
       "concise": "Fotostudio und professionelle Fotografie",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 657,
@@ -2411,6 +3867,20 @@
           "concise": {
             "rank": 1,
             "latency": 637,
+            "confidence": 0.354,
+            "confidenceSpread": 0.018
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 788,
+            "confidence": 0.588,
+            "confidenceSpread": 0.094
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 788,
             "confidence": 0.354,
             "confidenceSpread": 0.018
           }
@@ -2424,7 +3894,7 @@
       "verbose": "Wir bieten spezialisierte Beratungsdienste an, die nicht in andere Kategorien fallen. Dazu gehören Umweltberatung, Nachhaltigkeitsanalysen und Innovationsmanagement für Unternehmen verschiedener Branchen.",
       "concise": "Spezialisierte Unternehmensberatung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 735,
@@ -2434,6 +3904,20 @@
           "concise": {
             "rank": 0,
             "latency": 577,
+            "confidence": 0,
+            "confidenceSpread": 0.327
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 694,
+            "confidence": 0,
+            "confidenceSpread": 0.542
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 749,
             "confidence": 0,
             "confidenceSpread": 0.327
           }
@@ -2447,7 +3931,7 @@
       "verbose": "Wir betreiben eine Tierarztpraxis, die Haus- und Nutztiere behandelt. Unsere Tierärzte führen Untersuchungen, Impfungen, Operationen und Notfallbehandlungen durch. Wir bieten auch Tiergesundheitsberatung an.",
       "concise": "Tierarztpraxis für Haus- und Nutztiere",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 705,
@@ -2460,6 +3944,20 @@
             "confidence": 0.221,
             "confidenceSpread": 0.007
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 801,
+            "confidence": 0,
+            "confidenceSpread": 0.499
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 831,
+            "confidence": 0.221,
+            "confidenceSpread": 0.015
+          }
         }
       }
     },
@@ -2470,7 +3968,7 @@
       "verbose": "Wir vermieten und verleasen Flugzeuge und Hubschrauber an Airlines und Unternehmen. Unsere Flotte umfasst Passagier- und Frachtflugzeuge, die kurz- oder langfristig gemietet werden können.",
       "concise": "Flugzeugvermietung und Leasing",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 721,
@@ -2480,6 +3978,20 @@
           "concise": {
             "rank": 1,
             "latency": 557,
+            "confidence": 0.472,
+            "confidenceSpread": 0.049
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 940,
+            "confidence": 0.563,
+            "confidenceSpread": 0.058
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 702,
             "confidence": 0.472,
             "confidenceSpread": 0.049
           }
@@ -2493,7 +4005,7 @@
       "verbose": "Wir verleihen Berufs- und Eventbekleidung an Unternehmen und Privatpersonen. Unser Sortiment umfasst Arbeitskleidung, Tischdecken, Bettwäsche und Kostüme, die wir auch reinigen und instand halten.",
       "concise": "Textilverleih und Berufsbekleidung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 761,
@@ -2503,6 +4015,20 @@
           "concise": {
             "rank": 0,
             "latency": 581,
+            "confidence": 0,
+            "confidenceSpread": 0.353
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1048,
+            "confidence": 0,
+            "confidenceSpread": 0.564
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 778,
             "confidence": 0,
             "confidenceSpread": 0.353
           }
@@ -2516,7 +4042,7 @@
       "verbose": "Wir sind eine Zeitarbeitsfirma, die Arbeitnehmer an Unternehmen verleiht. Wir rekrutieren Fachkräfte und stellen sie für befristete Einsätze bei Kundenunternehmen zur Verfügung.",
       "concise": "Zeitarbeit und Arbeitnehmerüberlassung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 647,
@@ -2529,6 +4055,20 @@
             "confidence": 0.338,
             "confidenceSpread": 0.077
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 865,
+            "confidence": 0,
+            "confidenceSpread": 0.537
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 726,
+            "confidence": 0.338,
+            "confidenceSpread": 0.082
+          }
         }
       }
     },
@@ -2539,7 +4079,7 @@
       "verbose": "Wir bieten Buchungs- und Reservierungsdienste für Veranstaltungen, Attraktionen und Freizeitaktivitäten an. Wir verkaufen Tickets für Konzerte, Museen und Ausflüge über unsere Plattform.",
       "concise": "Ticketverkauf und Reservierungsdienste",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 699,
@@ -2549,6 +4089,20 @@
           "concise": {
             "rank": 1,
             "latency": 830,
+            "confidence": 0.383,
+            "confidenceSpread": 0.039
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 856,
+            "confidence": 0,
+            "confidenceSpread": 0.519
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1003,
             "confidence": 0.383,
             "confidenceSpread": 0.039
           }
@@ -2562,7 +4116,7 @@
       "verbose": "Wir bieten Sicherheitsdienstleistungen wie Objektschutz, Veranstaltungssicherheit und Personenschutz an. Unsere ausgebildeten Mitarbeiter sichern Gebäude, Events und begleiten Werttransporte.",
       "concise": "Sicherheitsdienste und Objektschutz",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 613,
@@ -2572,6 +4126,20 @@
           "concise": {
             "rank": 2,
             "latency": 792,
+            "confidence": 0.338,
+            "confidenceSpread": 0.006
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 642,
+            "confidence": 0.529,
+            "confidenceSpread": 0.006
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 1026,
             "confidence": 0.338,
             "confidenceSpread": 0.006
           }
@@ -2585,7 +4153,7 @@
       "verbose": "Wir bieten professionelle Reinigungsdienste für Büros, Fabriken und öffentliche Einrichtungen an. Unsere Teams führen Unterhaltsreinigung, Grundreinigung und Spezialreinigungen wie Fassaden und Maschinen durch.",
       "concise": "Gebäude- und Industriereinigung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 798,
@@ -2598,6 +4166,20 @@
             "confidence": 0.522,
             "confidenceSpread": 0.097
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 955,
+            "confidence": 0.623,
+            "confidenceSpread": 0.059
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 886,
+            "confidence": 0.538,
+            "confidenceSpread": 0.113
+          }
         }
       }
     },
@@ -2608,7 +4190,7 @@
       "verbose": "Wir bieten unterstützende Bürodienstleistungen wie Postbearbeitung, Datenerfassung und Adressverwaltung an. Unsere Services entlasten Unternehmen bei administrativen Routineaufgaben.",
       "concise": "Büroservices und Administrationsunterstützung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 4,
             "latency": 748,
@@ -2618,6 +4200,20 @@
           "concise": {
             "rank": 0,
             "latency": 599,
+            "confidence": 0,
+            "confidenceSpread": 0.444
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1095,
+            "confidence": 0,
+            "confidenceSpread": 0.567
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 739,
             "confidence": 0,
             "confidenceSpread": 0.444
           }
@@ -2631,7 +4227,7 @@
       "verbose": "Wir sind die örtliche Feuerwehr und rücken zu Bränden, Unfällen und technischen Hilfeleistungen aus. Unsere Einsatzkräfte löschen Feuer, bergen Verletzte und sichern Gefahrenstellen.",
       "concise": "Feuerwehr und Brandbekämpfung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 712,
@@ -2641,6 +4237,20 @@
           "concise": {
             "rank": 1,
             "latency": 585,
+            "confidence": 0.34,
+            "confidenceSpread": 0.077
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 982,
+            "confidence": 0.512,
+            "confidenceSpread": 0.016
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 785,
             "confidence": 0.34,
             "confidenceSpread": 0.077
           }
@@ -2654,7 +4264,7 @@
       "verbose": "Wir sind eine Grundschule, die Kinder im Alter von 6 bis 10 Jahren unterrichtet. Unser Lehrplan umfasst Lesen, Schreiben, Rechnen und Sachunterricht. Wir vermitteln grundlegende Bildung in einem kindgerechten Umfeld.",
       "concise": "Grundschule für Primärbildung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 2,
             "latency": 853,
@@ -2664,6 +4274,20 @@
           "concise": {
             "rank": 2,
             "latency": 609,
+            "confidence": 0.358,
+            "confidenceSpread": 0.023
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1016,
+            "confidence": 0.538,
+            "confidenceSpread": 0.017
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 764,
             "confidence": 0.358,
             "confidenceSpread": 0.023
           }
@@ -2677,7 +4301,7 @@
       "verbose": "Wir sind eine Facharztpraxis für Orthopädie. Unsere Ärzte behandeln Erkrankungen des Bewegungsapparats, führen Diagnostik durch und bieten konservative sowie operative Therapien an.",
       "concise": "Facharztpraxis für Orthopädie",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 812,
@@ -2690,6 +4314,20 @@
             "confidence": 0.218,
             "confidenceSpread": 0.067
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1067,
+            "confidence": 0.524,
+            "confidenceSpread": 0.003
+          },
+          "concise": {
+            "rank": 4,
+            "latency": 725,
+            "confidence": 0.218,
+            "confidenceSpread": 0.066
+          }
         }
       }
     },
@@ -2700,7 +4338,7 @@
       "verbose": "Wir betreiben ein Wohnheim für Menschen mit psychischen Erkrankungen und Suchtproblemen. Unsere Fachkräfte bieten Betreuung, Therapie und Unterstützung im Alltag für die Bewohner.",
       "concise": "Wohnheim für psychisch Kranke und Suchtkranke",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 711,
@@ -2710,6 +4348,20 @@
           "concise": {
             "rank": 1,
             "latency": 796,
+            "confidence": 0.351,
+            "confidenceSpread": 0.095
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 1026,
+            "confidence": 0.571,
+            "confidenceSpread": 0.003
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 800,
             "confidence": 0.351,
             "confidenceSpread": 0.095
           }
@@ -2723,7 +4375,7 @@
       "verbose": "Wir bieten ambulante Sozialarbeit und Beratung für Menschen in schwierigen Lebenslagen an. Unsere Sozialarbeiter unterstützen bei Behördengängen, Familienkrisen und sozialer Integration.",
       "concise": "Ambulante Sozialarbeit und Beratung",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 4,
             "latency": 729,
@@ -2733,6 +4385,20 @@
           "concise": {
             "rank": 2,
             "latency": 574,
+            "confidence": 0.265,
+            "confidenceSpread": 0.036
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 840,
+            "confidence": 0,
+            "confidenceSpread": 0.499
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 954,
             "confidence": 0.265,
             "confidenceSpread": 0.036
           }
@@ -2746,7 +4412,7 @@
       "verbose": "Wir betreiben eine Spielbank mit Tischspielen und Automaten. Unsere Gäste können Roulette, Blackjack und Poker spielen. Wir halten alle gesetzlichen Vorgaben zum Spielerschutz ein.",
       "concise": "Spielbank und Casino-Betrieb",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 614,
@@ -2756,6 +4422,20 @@
           "concise": {
             "rank": 1,
             "latency": 581,
+            "confidence": 0.376,
+            "confidenceSpread": 0.099
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 785,
+            "confidence": 0.518,
+            "confidenceSpread": 0.016
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 1053,
             "confidence": 0.376,
             "confidenceSpread": 0.099
           }
@@ -2769,7 +4449,7 @@
       "verbose": "Wir betreiben einen Freizeitpark mit Fahrgeschäften, Shows und Themenbereichen. Unsere Attraktionen bieten Unterhaltung für Familien und Abenteuerlustige jeden Alters.",
       "concise": "Freizeitpark mit Fahrgeschäften",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 681,
@@ -2779,6 +4459,20 @@
           "concise": {
             "rank": 2,
             "latency": 689,
+            "confidence": 0.299,
+            "confidenceSpread": 0.062
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 958,
+            "confidence": 0.595,
+            "confidenceSpread": 0.088
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 823,
             "confidence": 0.299,
             "confidenceSpread": 0.062
           }
@@ -2792,7 +4486,7 @@
       "verbose": "Wir sind eine Kirchengemeinde, die Gottesdienste, Seelsorge und Gemeindearbeit anbietet. Unsere Aktivitäten umfassen religiöse Feiern, Jugendarbeit und karitative Projekte in der Gemeinde.",
       "concise": "Kirchengemeinde und religiöse Gemeinschaft",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 751,
@@ -2802,6 +4496,20 @@
           "concise": {
             "rank": 1,
             "latency": 630,
+            "confidence": 0.356,
+            "confidenceSpread": 0.143
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 945,
+            "confidence": 0.498,
+            "confidenceSpread": 0.047
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 856,
             "confidence": 0.356,
             "confidenceSpread": 0.143
           }
@@ -2815,7 +4523,7 @@
       "verbose": "Wir sind ein Schuhmacherbetrieb, der Schuhe und Lederwaren repariert. Wir besohlen Schuhe, reparieren Reißverschlüsse an Taschen und stellen Ersatzschlüssel her.",
       "concise": "Schuhmacher und Lederwarenreparatur",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 708,
@@ -2825,6 +4533,20 @@
           "concise": {
             "rank": 1,
             "latency": 566,
+            "confidence": 0.413,
+            "confidenceSpread": 0.077
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 881,
+            "confidence": 0.674,
+            "confidenceSpread": 0.08
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 785,
             "confidence": 0.413,
             "confidenceSpread": 0.077
           }
@@ -2838,7 +4560,7 @@
       "verbose": "Wir reparieren Haushaltsgeräte und persönliche Gegenstände wie Nähmaschinen, Uhren und Spielzeug. Unser Werkstatt-Team bringt defekte Artikel wieder in Gang.",
       "concise": "Reparatur von Haushalts- und Privatgegenständen",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 818,
@@ -2851,6 +4573,20 @@
             "confidence": 0.361,
             "confidenceSpread": 0.104
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 998,
+            "confidence": 0,
+            "confidenceSpread": 0.567
+          },
+          "concise": {
+            "rank": 5,
+            "latency": 727,
+            "confidence": 0.364,
+            "confidenceSpread": 0.101
+          }
         }
       }
     },
@@ -2861,7 +4597,7 @@
       "verbose": "Wir bieten Haustierpflege wie Hundesalon, Tierpension und Gassigeh-Service an. Unsere geschulten Mitarbeiter kümmern sich um das Wohlbefinden der Tiere, während die Besitzer unterwegs sind.",
       "concise": "Haustierpflege und Tierpension",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 0,
             "latency": 752,
@@ -2871,6 +4607,20 @@
           "concise": {
             "rank": 0,
             "latency": 600,
+            "confidence": 0,
+            "confidenceSpread": 0.258
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 0,
+            "latency": 1124,
+            "confidence": 0,
+            "confidenceSpread": 0.495
+          },
+          "concise": {
+            "rank": 0,
+            "latency": 559,
             "confidence": 0,
             "confidenceSpread": 0.258
           }
@@ -2884,7 +4634,7 @@
       "verbose": "Wir vermitteln Haushaltshilfen an Privathaushalte. Unsere Mitarbeiter übernehmen Putzen, Kochen, Kinderbetreuung und andere hauswirtschaftliche Tätigkeiten direkt bei den Familien.",
       "concise": "Haushaltshilfen und häusliche Dienste",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 648,
@@ -2894,6 +4644,20 @@
           "concise": {
             "rank": 2,
             "latency": 404,
+            "confidence": 0.372,
+            "confidenceSpread": 0.013
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 2,
+            "latency": 1069,
+            "confidence": 0.545,
+            "confidenceSpread": 0.022
+          },
+          "concise": {
+            "rank": 2,
+            "latency": 520,
             "confidence": 0.372,
             "confidenceSpread": 0.013
           }
@@ -2907,7 +4671,7 @@
       "verbose": "Wir sind ein Privathaushalt, der Güter für den eigenen Bedarf herstellt. Wir bauen Gemüse im Garten an, konservieren Lebensmittel und fertigen Handarbeiten für den Eigengebrauch.",
       "concise": "Haushaltsproduktion für den Eigenbedarf",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 718,
@@ -2917,6 +4681,20 @@
           "concise": {
             "rank": 1,
             "latency": 376,
+            "confidence": 0.397,
+            "confidenceSpread": 0.013
+          }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 858,
+            "confidence": 0.58,
+            "confidenceSpread": 0.035
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 339,
             "confidence": 0.397,
             "confidenceSpread": 0.013
           }
@@ -2930,7 +4708,7 @@
       "verbose": "Wir sind eine internationale Organisation mit diplomatischem Status. Wir koordinieren zwischenstaatliche Zusammenarbeit, veranstalten Konferenzen und unterstützen Mitgliedsländer bei gemeinsamen Projekten.",
       "concise": "Internationale Organisation mit diplomatischem Status",
       "results": {
-        "128-nomic-embed-text-v2-moe-normalized-no-index": {
+        "128-nomic-embed-text-v2-moe": {
           "verbose": {
             "rank": 1,
             "latency": 749,
@@ -2943,12 +4721,26 @@
             "confidence": 0.482,
             "confidenceSpread": 0.165
           }
+        },
+        "128-nomic-embed-text-v2-moe-native": {
+          "verbose": {
+            "rank": 1,
+            "latency": 593,
+            "confidence": 0.518,
+            "confidenceSpread": 0.016
+          },
+          "concise": {
+            "rank": 1,
+            "latency": 285,
+            "confidence": 0.471,
+            "confidenceSpread": 0.154
+          }
         }
       }
     }
   ],
   "summary": {
-    "128-nomic-embed-text-v2-moe-normalized-no-index": {
+    "128-nomic-embed-text-v2-moe": {
       "timestamp": "2026-01-04T07:09:00.851Z",
       "totalCases": 128,
       "verbose": {
@@ -2965,6 +4757,25 @@
         "medianConfidence": 0.341,
         "medianConfidenceSpread": 0.068
       }
+    },
+    "128-nomic-embed-text-v2-moe-native": {
+      "timestamp": "2026-01-04T13:05:46.670Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 55.47,
+        "top5Accuracy": 75.78,
+        "medianLatency": 968,
+        "medianConfidence": 0.545,
+        "medianConfidenceSpread": 0.053
+      },
+      "concise": {
+        "top1Accuracy": 46.88,
+        "top5Accuracy": 76.56,
+        "medianLatency": 829,
+        "medianConfidence": 0.342,
+        "medianConfidenceSpread": 0.067
+      }
     }
   }
 }
+
