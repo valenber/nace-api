@@ -40,13 +40,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1218,
+            "latency": 1101,
             "confidence": 0.514,
             "confidenceSpread": 0.025
           },
           "concise": {
             "rank": 1,
-            "latency": 407,
+            "latency": 1431,
             "confidence": 0.433,
             "confidenceSpread": 0.029
           }
@@ -91,13 +91,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 4,
-            "latency": 977,
+            "latency": 1646,
             "confidence": 0.42,
             "confidenceSpread": 0.027
           },
           "concise": {
             "rank": 2,
-            "latency": 2124,
+            "latency": 732,
             "confidence": 0.27,
             "confidenceSpread": 0.007
           }
@@ -142,13 +142,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1312,
+            "latency": 1296,
             "confidence": 0.603,
             "confidenceSpread": 0.071
           },
           "concise": {
             "rank": 1,
-            "latency": 545,
+            "latency": 694,
             "confidence": 0.429,
             "confidenceSpread": 0.025
           }
@@ -193,13 +193,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1197,
+            "latency": 1500,
             "confidence": 0.575,
             "confidenceSpread": 0.055
           },
           "concise": {
             "rank": 1,
-            "latency": 452,
+            "latency": 797,
             "confidence": 0.487,
             "confidenceSpread": 0.147
           }
@@ -244,13 +244,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1814,
+            "latency": 1945,
             "confidence": 0.507,
             "confidenceSpread": 0.022
           },
           "concise": {
             "rank": 3,
-            "latency": 889,
+            "latency": 662,
             "confidence": 0.402,
             "confidenceSpread": 0.032
           }
@@ -295,13 +295,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1594,
+            "latency": 1917,
             "confidence": 0.657,
             "confidenceSpread": 0.039
           },
           "concise": {
             "rank": 1,
-            "latency": 907,
+            "latency": 596,
             "confidence": 0.537,
             "confidenceSpread": 0.128
           }
@@ -346,13 +346,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 2248,
+            "latency": 2100,
             "confidence": 0.556,
             "confidenceSpread": 0.025
           },
           "concise": {
             "rank": 1,
-            "latency": 932,
+            "latency": 753,
             "confidence": 0.489,
             "confidenceSpread": 0.067
           }
@@ -397,13 +397,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 2473,
+            "latency": 2222,
             "confidence": 0,
             "confidenceSpread": 0.537
           },
           "concise": {
             "rank": 0,
-            "latency": 748,
+            "latency": 658,
             "confidence": 0,
             "confidenceSpread": 0.387
           }
@@ -448,13 +448,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 615,
+            "latency": 810,
             "confidence": 0.628,
             "confidenceSpread": 0.097
           },
           "concise": {
             "rank": 1,
-            "latency": 968,
+            "latency": 765,
             "confidence": 0.522,
             "confidenceSpread": 0.191
           }
@@ -499,13 +499,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 986,
+            "latency": 705,
             "confidence": 0.523,
             "confidenceSpread": 0.053
           },
           "concise": {
             "rank": 1,
-            "latency": 809,
+            "latency": 921,
             "confidence": 0.396,
             "confidenceSpread": 0.069
           }
@@ -550,13 +550,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 1231,
+            "latency": 872,
             "confidence": 0.613,
             "confidenceSpread": 0.006
           },
           "concise": {
             "rank": 1,
-            "latency": 574,
+            "latency": 720,
             "confidence": 0.619,
             "confidenceSpread": 0.056
           }
@@ -601,13 +601,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 849,
+            "latency": 954,
             "confidence": 0.444,
             "confidenceSpread": 0.017
           },
           "concise": {
             "rank": 0,
-            "latency": 877,
+            "latency": 614,
             "confidence": 0,
             "confidenceSpread": 0.302
           }
@@ -652,13 +652,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 904,
+            "latency": 798,
             "confidence": 0.502,
             "confidenceSpread": 0.052
           },
           "concise": {
             "rank": 1,
-            "latency": 835,
+            "latency": 684,
             "confidence": 0.401,
             "confidenceSpread": 0.081
           }
@@ -703,13 +703,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 956,
+            "latency": 904,
             "confidence": 0.492,
             "confidenceSpread": 0.01
           },
           "concise": {
             "rank": 1,
-            "latency": 611,
+            "latency": 613,
             "confidence": 0.362,
             "confidenceSpread": 0.039
           }
@@ -754,13 +754,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 770,
+            "latency": 1044,
             "confidence": 0.609,
             "confidenceSpread": 0.074
           },
           "concise": {
             "rank": 1,
-            "latency": 720,
+            "latency": 583,
             "confidence": 0.479,
             "confidenceSpread": 0.096
           }
@@ -805,13 +805,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 879,
+            "latency": 877,
             "confidence": 0.588,
             "confidenceSpread": 0.016
           },
           "concise": {
             "rank": 1,
-            "latency": 678,
+            "latency": 717,
             "confidence": 0.474,
             "confidenceSpread": 0.037
           }
@@ -856,13 +856,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 928,
+            "latency": 676,
             "confidence": 0.397,
             "confidenceSpread": 0.013
           },
           "concise": {
             "rank": 1,
-            "latency": 639,
+            "latency": 1099,
             "confidence": 0.425,
             "confidenceSpread": 0.12
           }
@@ -907,13 +907,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 898,
+            "latency": 695,
             "confidence": 0.565,
             "confidenceSpread": 0.018
           },
           "concise": {
             "rank": 4,
-            "latency": 694,
+            "latency": 1177,
             "confidence": 0.32,
             "confidenceSpread": 0.074
           }
@@ -958,13 +958,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 962,
+            "latency": 751,
             "confidence": 0.448,
             "confidenceSpread": 0.037
           },
           "concise": {
             "rank": 2,
-            "latency": 521,
+            "latency": 1156,
             "confidence": 0.29,
             "confidenceSpread": 0.002
           }
@@ -1009,13 +1009,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 4,
-            "latency": 806,
+            "latency": 992,
             "confidence": 0.467,
             "confidenceSpread": 0.033
           },
           "concise": {
             "rank": 4,
-            "latency": 831,
+            "latency": 909,
             "confidence": 0.279,
             "confidenceSpread": 0.086
           }
@@ -1060,13 +1060,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 680,
+            "latency": 994,
             "confidence": 0.556,
             "confidenceSpread": 0.054
           },
           "concise": {
             "rank": 1,
-            "latency": 911,
+            "latency": 921,
             "confidence": 0.499,
             "confidenceSpread": 0.082
           }
@@ -1111,13 +1111,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1354,
+            "latency": 1172,
             "confidence": 0.571,
             "confidenceSpread": 0.02
           },
           "concise": {
             "rank": 1,
-            "latency": 651,
+            "latency": 772,
             "confidence": 0.362,
             "confidenceSpread": 0.033
           }
@@ -1162,13 +1162,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 734,
+            "latency": 1272,
             "confidence": 0.521,
             "confidenceSpread": 0.127
           },
           "concise": {
             "rank": 2,
-            "latency": 1459,
+            "latency": 648,
             "confidence": 0.294,
             "confidenceSpread": 0.172
           }
@@ -1213,13 +1213,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 779,
+            "latency": 1122,
             "confidence": 0,
             "confidenceSpread": 0.514
           },
           "concise": {
             "rank": 0,
-            "latency": 767,
+            "latency": 738,
             "confidence": 0,
             "confidenceSpread": 0.331
           }
@@ -1264,13 +1264,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 857,
+            "latency": 979,
             "confidence": 0.552,
             "confidenceSpread": 0.024
           },
           "concise": {
             "rank": 1,
-            "latency": 763,
+            "latency": 948,
             "confidence": 0.432,
             "confidenceSpread": 0.051
           }
@@ -1315,13 +1315,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 816,
+            "latency": 833,
             "confidence": 0.508,
             "confidenceSpread": 0.046
           },
           "concise": {
             "rank": 3,
-            "latency": 673,
+            "latency": 810,
             "confidence": 0.362,
             "confidenceSpread": 0.032
           }
@@ -1366,13 +1366,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1008,
+            "latency": 750,
             "confidence": 0.591,
             "confidenceSpread": 0.12
           },
           "concise": {
             "rank": 1,
-            "latency": 653,
+            "latency": 864,
             "confidence": 0.309,
             "confidenceSpread": 0.04
           }
@@ -1417,13 +1417,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 594,
+            "latency": 933,
             "confidence": 0.585,
             "confidenceSpread": 0.062
           },
           "concise": {
             "rank": 1,
-            "latency": 659,
+            "latency": 692,
             "confidence": 0.61,
             "confidenceSpread": 0.164
           }
@@ -1468,13 +1468,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 707,
+            "latency": 954,
             "confidence": 0.585,
             "confidenceSpread": 0.106
           },
           "concise": {
             "rank": 1,
-            "latency": 688,
+            "latency": 694,
             "confidence": 0.486,
             "confidenceSpread": 0.146
           }
@@ -1519,13 +1519,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 641,
+            "latency": 959,
             "confidence": 0,
             "confidenceSpread": 0.519
           },
           "concise": {
             "rank": 1,
-            "latency": 823,
+            "latency": 759,
             "confidence": 0.333,
             "confidenceSpread": 0.002
           }
@@ -1570,13 +1570,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 645,
+            "latency": 900,
             "confidence": 0.528,
             "confidenceSpread": 0.038
           },
           "concise": {
             "rank": 1,
-            "latency": 773,
+            "latency": 654,
             "confidence": 0.295,
             "confidenceSpread": 0.04
           }
@@ -1621,13 +1621,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 761,
+            "latency": 970,
             "confidence": 0.551,
             "confidenceSpread": 0.035
           },
           "concise": {
             "rank": 1,
-            "latency": 688,
+            "latency": 560,
             "confidence": 0.541,
             "confidenceSpread": 0.11
           }
@@ -1672,13 +1672,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 749,
+            "latency": 555,
             "confidence": 0.55,
             "confidenceSpread": 0.019
           },
           "concise": {
             "rank": 0,
-            "latency": 673,
+            "latency": 784,
             "confidence": 0,
             "confidenceSpread": 0.285
           }
@@ -1723,13 +1723,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 742,
+            "latency": 724,
             "confidence": 0.562,
             "confidenceSpread": 0.033
           },
           "concise": {
             "rank": 2,
-            "latency": 692,
+            "latency": 822,
             "confidence": 0.395,
             "confidenceSpread": 0.045
           }
@@ -1774,13 +1774,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 817,
+            "latency": 737,
             "confidence": 0.524,
             "confidenceSpread": 0.069
           },
           "concise": {
             "rank": 1,
-            "latency": 599,
+            "latency": 800,
             "confidence": 0.39,
             "confidenceSpread": 0.038
           }
@@ -1825,13 +1825,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 804,
+            "latency": 811,
             "confidence": 0.648,
             "confidenceSpread": 0.179
           },
           "concise": {
             "rank": 1,
-            "latency": 699,
+            "latency": 753,
             "confidence": 0.509,
             "confidenceSpread": 0.182
           }
@@ -1876,13 +1876,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 732,
+            "latency": 840,
             "confidence": 0.581,
             "confidenceSpread": 0.067
           },
           "concise": {
             "rank": 1,
-            "latency": 779,
+            "latency": 686,
             "confidence": 0.524,
             "confidenceSpread": 0.187
           }
@@ -1927,13 +1927,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 766,
+            "latency": 785,
             "confidence": 0,
             "confidenceSpread": 0.524
           },
           "concise": {
             "rank": 1,
-            "latency": 717,
+            "latency": 927,
             "confidence": 0.299,
             "confidenceSpread": 0.012
           }
@@ -1978,13 +1978,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 738,
+            "latency": 818,
             "confidence": 0.52,
             "confidenceSpread": 0.012
           },
           "concise": {
             "rank": 2,
-            "latency": 698,
+            "latency": 787,
             "confidence": 0.481,
             "confidenceSpread": 0.012
           }
@@ -2029,13 +2029,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 796,
+            "latency": 1055,
             "confidence": 0.577,
             "confidenceSpread": 0.049
           },
           "concise": {
             "rank": 1,
-            "latency": 690,
+            "latency": 522,
             "confidence": 0.531,
             "confidenceSpread": 0.106
           }
@@ -2080,13 +2080,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 820,
+            "latency": 617,
             "confidence": 0.572,
             "confidenceSpread": 0.012
           },
           "concise": {
             "rank": 1,
-            "latency": 663,
+            "latency": 781,
             "confidence": 0.418,
             "confidenceSpread": 0.032
           }
@@ -2131,13 +2131,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 890,
+            "latency": 724,
             "confidence": 0.582,
             "confidenceSpread": 0.082
           },
           "concise": {
             "rank": 1,
-            "latency": 639,
+            "latency": 617,
             "confidence": 0.603,
             "confidenceSpread": 0.125
           }
@@ -2182,13 +2182,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 914,
+            "latency": 663,
             "confidence": 0.54,
             "confidenceSpread": 0.047
           },
           "concise": {
             "rank": 1,
-            "latency": 627,
+            "latency": 698,
             "confidence": 0.504,
             "confidenceSpread": 0.088
           }
@@ -2233,13 +2233,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 751,
+            "latency": 714,
             "confidence": 0.547,
             "confidenceSpread": 0.059
           },
           "concise": {
             "rank": 2,
-            "latency": 763,
+            "latency": 650,
             "confidence": 0.452,
             "confidenceSpread": 0.003
           }
@@ -2284,13 +2284,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 804,
+            "latency": 809,
             "confidence": 0.625,
             "confidenceSpread": 0.057
           },
           "concise": {
             "rank": 1,
-            "latency": 896,
+            "latency": 565,
             "confidence": 0.547,
             "confidenceSpread": 0.067
           }
@@ -2335,13 +2335,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 711,
+            "latency": 681,
             "confidence": 0.523,
             "confidenceSpread": 0.014
           },
           "concise": {
             "rank": 1,
-            "latency": 862,
+            "latency": 615,
             "confidence": 0.578,
             "confidenceSpread": 0.096
           }
@@ -2386,13 +2386,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 825,
+            "latency": 789,
             "confidence": 0.602,
             "confidenceSpread": 0.057
           },
           "concise": {
             "rank": 1,
-            "latency": 765,
+            "latency": 552,
             "confidence": 0.513,
             "confidenceSpread": 0.064
           }
@@ -2437,13 +2437,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 816,
+            "latency": 1116,
             "confidence": 0.611,
             "confidenceSpread": 0.102
           },
           "concise": {
             "rank": 1,
-            "latency": 756,
+            "latency": 721,
             "confidence": 0.568,
             "confidenceSpread": 0.126
           }
@@ -2488,13 +2488,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 849,
+            "latency": 726,
             "confidence": 0.627,
             "confidenceSpread": 0.078
           },
           "concise": {
             "rank": 1,
-            "latency": 738,
+            "latency": 654,
             "confidence": 0.535,
             "confidenceSpread": 0.13
           }
@@ -2539,13 +2539,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 807,
+            "latency": 650,
             "confidence": 0.485,
             "confidenceSpread": 0.016
           },
           "concise": {
             "rank": 1,
-            "latency": 594,
+            "latency": 700,
             "confidence": 0.41,
             "confidenceSpread": 0.059
           }
@@ -2590,13 +2590,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 961,
+            "latency": 845,
             "confidence": 0.596,
             "confidenceSpread": 0.033
           },
           "concise": {
             "rank": 2,
-            "latency": 449,
+            "latency": 539,
             "confidence": 0.513,
             "confidenceSpread": 0.013
           }
@@ -2641,13 +2641,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 830,
+            "latency": 848,
             "confidence": 0.558,
             "confidenceSpread": 0.053
           },
           "concise": {
             "rank": 1,
-            "latency": 710,
+            "latency": 502,
             "confidence": 0.411,
             "confidenceSpread": 0.029
           }
@@ -2692,13 +2692,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 908,
+            "latency": 743,
             "confidence": 0.512,
             "confidenceSpread": 0.02
           },
           "concise": {
             "rank": 1,
-            "latency": 709,
+            "latency": 462,
             "confidence": 0.408,
             "confidenceSpread": 0.02
           }
@@ -2743,13 +2743,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 816,
+            "latency": 705,
             "confidence": 0.552,
             "confidenceSpread": 0.044
           },
           "concise": {
             "rank": 1,
-            "latency": 686,
+            "latency": 723,
             "confidence": 0.452,
             "confidenceSpread": 0.033
           }
@@ -2794,13 +2794,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 493,
+            "latency": 764,
             "confidence": 0.637,
             "confidenceSpread": 0.034
           },
           "concise": {
             "rank": 2,
-            "latency": 867,
+            "latency": 680,
             "confidence": 0.493,
             "confidenceSpread": 0.016
           }
@@ -2845,13 +2845,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 727,
+            "latency": 713,
             "confidence": 0.548,
             "confidenceSpread": 0.02
           },
           "concise": {
             "rank": 1,
-            "latency": 709,
+            "latency": 752,
             "confidence": 0.511,
             "confidenceSpread": 0.046
           }
@@ -2896,13 +2896,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 735,
+            "latency": 706,
             "confidence": 0.568,
             "confidenceSpread": 0.011
           },
           "concise": {
             "rank": 1,
-            "latency": 701,
+            "latency": 775,
             "confidence": 0.419,
             "confidenceSpread": 0.058
           }
@@ -2947,13 +2947,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 929,
+            "latency": 789,
             "confidence": 0.625,
             "confidenceSpread": 0.142
           },
           "concise": {
             "rank": 1,
-            "latency": 516,
+            "latency": 743,
             "confidence": 0.371,
             "confidenceSpread": 0.058
           }
@@ -2998,13 +2998,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 932,
+            "latency": 967,
             "confidence": 0.618,
             "confidenceSpread": 0.096
           },
           "concise": {
             "rank": 1,
-            "latency": 509,
+            "latency": 705,
             "confidence": 0.455,
             "confidenceSpread": 0.058
           }
@@ -3049,13 +3049,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 748,
+            "latency": 761,
             "confidence": 0.535,
             "confidenceSpread": 0.079
           },
           "concise": {
             "rank": 1,
-            "latency": 651,
+            "latency": 786,
             "confidence": 0.442,
             "confidenceSpread": 0.177
           }
@@ -3100,13 +3100,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 3,
-            "latency": 811,
+            "latency": 965,
             "confidence": 0.5,
             "confidenceSpread": 0.075
           },
           "concise": {
             "rank": 1,
-            "latency": 583,
+            "latency": 653,
             "confidence": 0.463,
             "confidenceSpread": 0.042
           }
@@ -3151,13 +3151,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 763,
+            "latency": 754,
             "confidence": 0.53,
             "confidenceSpread": 0.008
           },
           "concise": {
             "rank": 4,
-            "latency": 630,
+            "latency": 790,
             "confidence": 0.375,
             "confidenceSpread": 0.014
           }
@@ -3202,13 +3202,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 719,
+            "latency": 854,
             "confidence": 0.531,
             "confidenceSpread": 0.039
           },
           "concise": {
             "rank": 5,
-            "latency": 1008,
+            "latency": 668,
             "confidence": 0.341,
             "confidenceSpread": 0.02
           }
@@ -3253,13 +3253,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 690,
+            "latency": 886,
             "confidence": 0.579,
             "confidenceSpread": 0.117
           },
           "concise": {
             "rank": 1,
-            "latency": 681,
+            "latency": 749,
             "confidence": 0.483,
             "confidenceSpread": 0.099
           }
@@ -3304,13 +3304,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 4,
-            "latency": 877,
+            "latency": 847,
             "confidence": 0.575,
             "confidenceSpread": 0.114
           },
           "concise": {
             "rank": 2,
-            "latency": 531,
+            "latency": 681,
             "confidence": 0.464,
             "confidenceSpread": 0.014
           }
@@ -3355,13 +3355,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 633,
+            "latency": 710,
             "confidence": 0.548,
             "confidenceSpread": 0.095
           },
           "concise": {
             "rank": 1,
-            "latency": 675,
+            "latency": 877,
             "confidence": 0.506,
             "confidenceSpread": 0.143
           }
@@ -3406,13 +3406,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 873,
+            "latency": 701,
             "confidence": 0.49,
             "confidenceSpread": 0.011
           },
           "concise": {
             "rank": 0,
-            "latency": 565,
+            "latency": 710,
             "confidence": 0,
             "confidenceSpread": 0.356
           }
@@ -3457,13 +3457,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 685,
+            "latency": 934,
             "confidence": 0.604,
             "confidenceSpread": 0.055
           },
           "concise": {
             "rank": 1,
-            "latency": 834,
+            "latency": 576,
             "confidence": 0.525,
             "confidenceSpread": 0.059
           }
@@ -3508,13 +3508,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 618,
+            "latency": 931,
             "confidence": 0.691,
             "confidenceSpread": 0.141
           },
           "concise": {
             "rank": 1,
-            "latency": 830,
+            "latency": 556,
             "confidence": 0.609,
             "confidenceSpread": 0.23
           }
@@ -3559,13 +3559,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 710,
+            "latency": 936,
             "confidence": 0.611,
             "confidenceSpread": 0.062
           },
           "concise": {
             "rank": 3,
-            "latency": 709,
+            "latency": 581,
             "confidence": 0.381,
             "confidenceSpread": 0.037
           }
@@ -3610,13 +3610,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 719,
+            "latency": 721,
             "confidence": 0.572,
             "confidenceSpread": 0.074
           },
           "concise": {
             "rank": 1,
-            "latency": 557,
+            "latency": 675,
             "confidence": 0.536,
             "confidenceSpread": 0.165
           }
@@ -3661,13 +3661,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 723,
+            "latency": 620,
             "confidence": 0.524,
             "confidenceSpread": 0.036
           },
           "concise": {
             "rank": 1,
-            "latency": 624,
+            "latency": 749,
             "confidence": 0.32,
             "confidenceSpread": 0.02
           }
@@ -3712,13 +3712,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 809,
+            "latency": 668,
             "confidence": 0.622,
             "confidenceSpread": 0.037
           },
           "concise": {
             "rank": 1,
-            "latency": 699,
+            "latency": 939,
             "confidence": 0.391,
             "confidenceSpread": 0.017
           }
@@ -3763,13 +3763,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 816,
+            "latency": 803,
             "confidence": 0.541,
             "confidenceSpread": 0.071
           },
           "concise": {
             "rank": 1,
-            "latency": 672,
+            "latency": 904,
             "confidence": 0.449,
             "confidenceSpread": 0.139
           }
@@ -3814,13 +3814,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 4,
-            "latency": 945,
+            "latency": 802,
             "confidence": 0.415,
             "confidenceSpread": 0.04
           },
           "concise": {
             "rank": 1,
-            "latency": 691,
+            "latency": 927,
             "confidence": 0.373,
             "confidenceSpread": 0.037
           }
@@ -3865,13 +3865,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 652,
+            "latency": 817,
             "confidence": 0,
             "confidenceSpread": 0.465
           },
           "concise": {
             "rank": 2,
-            "latency": 1003,
+            "latency": 879,
             "confidence": 0.423,
             "confidenceSpread": 0.027
           }
@@ -3916,13 +3916,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 615,
+            "latency": 1188,
             "confidence": 0.524,
             "confidenceSpread": 0.082
           },
           "concise": {
             "rank": 1,
-            "latency": 865,
+            "latency": 787,
             "confidence": 0.439,
             "confidenceSpread": 0.042
           }
@@ -3967,13 +3967,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 794,
+            "latency": 1048,
             "confidence": 0.507,
             "confidenceSpread": 0.008
           },
           "concise": {
             "rank": 1,
-            "latency": 821,
+            "latency": 689,
             "confidence": 0.411,
             "confidenceSpread": 0.052
           }
@@ -4018,13 +4018,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 3,
-            "latency": 899,
+            "latency": 1090,
             "confidence": 0.505,
             "confidenceSpread": 0.022
           },
           "concise": {
             "rank": 2,
-            "latency": 715,
+            "latency": 612,
             "confidence": 0.406,
             "confidenceSpread": 0.001
           }
@@ -4069,13 +4069,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 899,
+            "latency": 912,
             "confidence": 0.553,
             "confidenceSpread": 0.06
           },
           "concise": {
             "rank": 1,
-            "latency": 626,
+            "latency": 843,
             "confidence": 0.438,
             "confidenceSpread": 0.115
           }
@@ -4120,13 +4120,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 4,
-            "latency": 886,
+            "latency": 748,
             "confidence": 0.473,
             "confidenceSpread": 0.022
           },
           "concise": {
             "rank": 0,
-            "latency": 688,
+            "latency": 778,
             "confidence": 0,
             "confidenceSpread": 0.345
           }
@@ -4171,13 +4171,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 939,
+            "latency": 867,
             "confidence": 0.546,
             "confidenceSpread": 0.002
           },
           "concise": {
             "rank": 1,
-            "latency": 709,
+            "latency": 747,
             "confidence": 0.614,
             "confidenceSpread": 0.13
           }
@@ -4222,13 +4222,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 884,
+            "latency": 649,
             "confidence": 0.545,
             "confidenceSpread": 0.026
           },
           "concise": {
             "rank": 1,
-            "latency": 860,
+            "latency": 926,
             "confidence": 0.456,
             "confidenceSpread": 0.101
           }
@@ -4273,13 +4273,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 681,
+            "latency": 902,
             "confidence": 0.595,
             "confidenceSpread": 0.065
           },
           "concise": {
             "rank": 1,
-            "latency": 1057,
+            "latency": 750,
             "confidence": 0.577,
             "confidenceSpread": 0.109
           }
@@ -4324,13 +4324,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 890,
+            "latency": 808,
             "confidence": 0.525,
             "confidenceSpread": 0.016
           },
           "concise": {
             "rank": 1,
-            "latency": 956,
+            "latency": 728,
             "confidence": 0.355,
             "confidenceSpread": 0.004
           }
@@ -4375,13 +4375,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 3,
-            "latency": 1049,
+            "latency": 834,
             "confidence": 0.457,
             "confidenceSpread": 0.047
           },
           "concise": {
             "rank": 0,
-            "latency": 834,
+            "latency": 712,
             "confidence": 0,
             "confidenceSpread": 0.342
           }
@@ -4426,13 +4426,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1125,
+            "latency": 897,
             "confidence": 0.509,
             "confidenceSpread": 0.011
           },
           "concise": {
             "rank": 1,
-            "latency": 1002,
+            "latency": 688,
             "confidence": 0.404,
             "confidenceSpread": 0.131
           }
@@ -4477,13 +4477,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 944,
+            "latency": 682,
             "confidence": 0.528,
             "confidenceSpread": 0.01
           },
           "concise": {
             "rank": 2,
-            "latency": 880,
+            "latency": 690,
             "confidence": 0.346,
             "confidenceSpread": 0.036
           }
@@ -4528,13 +4528,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1191,
+            "latency": 745,
             "confidence": 0.492,
             "confidenceSpread": 0.022
           },
           "concise": {
             "rank": 1,
-            "latency": 845,
+            "latency": 730,
             "confidence": 0.327,
             "confidenceSpread": 0.003
           }
@@ -4579,13 +4579,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1145,
+            "latency": 637,
             "confidence": 0.508,
             "confidenceSpread": 0.07
           },
           "concise": {
             "rank": 1,
-            "latency": 830,
+            "latency": 824,
             "confidence": 0.385,
             "confidenceSpread": 0.08
           }
@@ -4630,13 +4630,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 965,
+            "latency": 685,
             "confidence": 0.572,
             "confidenceSpread": 0.038
           },
           "concise": {
             "rank": 1,
-            "latency": 779,
+            "latency": 705,
             "confidence": 0.498,
             "confidenceSpread": 0.147
           }
@@ -4681,13 +4681,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 995,
+            "latency": 790,
             "confidence": 0.455,
             "confidenceSpread": 0.093
           },
           "concise": {
             "rank": 5,
-            "latency": 1005,
+            "latency": 598,
             "confidence": 0.345,
             "confidenceSpread": 0.134
           }
@@ -4732,13 +4732,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 966,
+            "latency": 751,
             "confidence": 0.589,
             "confidenceSpread": 0.037
           },
           "concise": {
             "rank": 1,
-            "latency": 1063,
+            "latency": 613,
             "confidence": 0.438,
             "confidenceSpread": 0.017
           }
@@ -4783,13 +4783,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1111,
+            "latency": 756,
             "confidence": 0.592,
             "confidenceSpread": 0.106
           },
           "concise": {
             "rank": 1,
-            "latency": 1023,
+            "latency": 568,
             "confidence": 0.417,
             "confidenceSpread": 0.073
           }
@@ -4834,13 +4834,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1179,
+            "latency": 809,
             "confidence": 0.543,
             "confidenceSpread": 0.076
           },
           "concise": {
             "rank": 1,
-            "latency": 913,
+            "latency": 524,
             "confidence": 0.485,
             "confidenceSpread": 0.155
           }
@@ -4885,13 +4885,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 1012,
+            "latency": 687,
             "confidence": 0,
             "confidenceSpread": 0.642
           },
           "concise": {
             "rank": 0,
-            "latency": 889,
+            "latency": 691,
             "confidence": 0,
             "confidenceSpread": 0.54
           }
@@ -4936,13 +4936,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1030,
+            "latency": 674,
             "confidence": 0.521,
             "confidenceSpread": 0.004
           },
           "concise": {
             "rank": 1,
-            "latency": 856,
+            "latency": 699,
             "confidence": 0.475,
             "confidenceSpread": 0.028
           }
@@ -4987,13 +4987,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 2,
-            "latency": 1093,
+            "latency": 746,
             "confidence": 0.428,
             "confidenceSpread": 0.029
           },
           "concise": {
             "rank": 2,
-            "latency": 822,
+            "latency": 652,
             "confidence": 0.3,
             "confidenceSpread": 0.011
           }
@@ -5038,13 +5038,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1101,
+            "latency": 629,
             "confidence": 0.558,
             "confidenceSpread": 0.03
           },
           "concise": {
             "rank": 1,
-            "latency": 1092,
+            "latency": 686,
             "confidence": 0.389,
             "confidenceSpread": 0.045
           }
@@ -5089,13 +5089,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 870,
+            "latency": 759,
             "confidence": 0.618,
             "confidenceSpread": 0.177
           },
           "concise": {
             "rank": 1,
-            "latency": 1028,
+            "latency": 829,
             "confidence": 0.49,
             "confidenceSpread": 0.141
           }
@@ -5140,13 +5140,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1008,
+            "latency": 926,
             "confidence": 0.499,
             "confidenceSpread": 0.078
           },
           "concise": {
             "rank": 1,
-            "latency": 861,
+            "latency": 613,
             "confidence": 0.306,
             "confidenceSpread": 0.019
           }
@@ -5191,13 +5191,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 848,
+            "latency": 757,
             "confidence": 0.569,
             "confidenceSpread": 0.064
           },
           "concise": {
             "rank": 1,
-            "latency": 790,
+            "latency": 707,
             "confidence": 0.472,
             "confidenceSpread": 0.143
           }
@@ -5242,13 +5242,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 925,
+            "latency": 890,
             "confidence": 0.505,
             "confidenceSpread": 0.046
           },
           "concise": {
             "rank": 1,
-            "latency": 805,
+            "latency": 600,
             "confidence": 0.483,
             "confidenceSpread": 0.039
           }
@@ -5293,13 +5293,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1077,
+            "latency": 748,
             "confidence": 0.507,
             "confidenceSpread": 0.018
           },
           "concise": {
             "rank": 1,
-            "latency": 638,
+            "latency": 706,
             "confidence": 0.503,
             "confidenceSpread": 0.109
           }
@@ -5344,13 +5344,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1036,
+            "latency": 729,
             "confidence": 0.511,
             "confidenceSpread": 0.005
           },
           "concise": {
             "rank": 1,
-            "latency": 710,
+            "latency": 716,
             "confidence": 0.389,
             "confidenceSpread": 0.046
           }
@@ -5395,13 +5395,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 1067,
+            "latency": 687,
             "confidence": 0,
             "confidenceSpread": 0.508
           },
           "concise": {
             "rank": 0,
-            "latency": 928,
+            "latency": 715,
             "confidence": 0,
             "confidenceSpread": 0.422
           }
@@ -5446,13 +5446,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 811,
+            "latency": 800,
             "confidence": 0.5,
             "confidenceSpread": 0.1
           },
           "concise": {
             "rank": 1,
-            "latency": 890,
+            "latency": 594,
             "confidence": 0.349,
             "confidenceSpread": 0.055
           }
@@ -5497,13 +5497,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 733,
+            "latency": 593,
             "confidence": 0.571,
             "confidenceSpread": 0.065
           },
           "concise": {
             "rank": 1,
-            "latency": 1005,
+            "latency": 734,
             "confidence": 0.539,
             "confidenceSpread": 0.13
           }
@@ -5548,7 +5548,7 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1085,
+            "latency": 657,
             "confidence": 0.525,
             "confidenceSpread": 0.04
           },
@@ -5599,13 +5599,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1028,
+            "latency": 744,
             "confidence": 0.545,
             "confidenceSpread": 0.097
           },
           "concise": {
             "rank": 1,
-            "latency": 685,
+            "latency": 661,
             "confidence": 0.407,
             "confidenceSpread": 0.12
           }
@@ -5650,13 +5650,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 997,
+            "latency": 777,
             "confidence": 0.461,
             "confidenceSpread": 0.011
           },
           "concise": {
             "rank": 1,
-            "latency": 717,
+            "latency": 607,
             "confidence": 0.354,
             "confidenceSpread": 0.032
           }
@@ -5701,13 +5701,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 1051,
+            "latency": 775,
             "confidence": 0,
             "confidenceSpread": 0.467
           },
           "concise": {
             "rank": 0,
-            "latency": 708,
+            "latency": 824,
             "confidence": 0,
             "confidenceSpread": 0.349
           }
@@ -5752,13 +5752,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 1007,
+            "latency": 753,
             "confidence": 0.626,
             "confidenceSpread": 0.139
           },
           "concise": {
             "rank": 1,
-            "latency": 739,
+            "latency": 710,
             "confidence": 0.53,
             "confidenceSpread": 0.149
           }
@@ -5803,13 +5803,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 3,
-            "latency": 794,
+            "latency": 669,
             "confidence": 0.489,
             "confidenceSpread": 0.054
           },
           "concise": {
             "rank": 2,
-            "latency": 662,
+            "latency": 793,
             "confidence": 0.342,
             "confidenceSpread": 0.172
           }
@@ -5854,13 +5854,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 829,
+            "latency": 753,
             "confidence": 0.519,
             "confidenceSpread": 0.113
           },
           "concise": {
             "rank": 1,
-            "latency": 644,
+            "latency": 698,
             "confidence": 0.384,
             "confidenceSpread": 0.169
           }
@@ -5905,13 +5905,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 723,
+            "latency": 784,
             "confidence": 0.387,
             "confidenceSpread": 0.006
           },
           "concise": {
             "rank": 1,
-            "latency": 715,
+            "latency": 472,
             "confidence": 0.509,
             "confidenceSpread": 0.076
           }
@@ -5956,13 +5956,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 848,
+            "latency": 691,
             "confidence": 0.456,
             "confidenceSpread": 0.024
           },
           "concise": {
             "rank": 1,
-            "latency": 623,
+            "latency": 658,
             "confidence": 0.492,
             "confidenceSpread": 0.13
           }
@@ -6007,13 +6007,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 796,
+            "latency": 769,
             "confidence": 0.633,
             "confidenceSpread": 0.125
           },
           "concise": {
             "rank": 1,
-            "latency": 636,
+            "latency": 607,
             "confidence": 0.506,
             "confidenceSpread": 0.205
           }
@@ -6058,13 +6058,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 0,
-            "latency": 747,
+            "latency": 829,
             "confidence": 0,
             "confidenceSpread": 0.454
           },
           "concise": {
             "rank": 3,
-            "latency": 961,
+            "latency": 614,
             "confidence": 0.222,
             "confidenceSpread": 0.019
           }
@@ -6109,13 +6109,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 769,
+            "latency": 1380,
             "confidence": 0.556,
             "confidenceSpread": 0.064
           },
           "concise": {
             "rank": 1,
-            "latency": 603,
+            "latency": 542,
             "confidence": 0.539,
             "confidenceSpread": 0.192
           }
@@ -6160,13 +6160,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 750,
+            "latency": 708,
             "confidence": 0.549,
             "confidenceSpread": 0.076
           },
           "concise": {
             "rank": 1,
-            "latency": 599,
+            "latency": 694,
             "confidence": 0.533,
             "confidenceSpread": 0.132
           }
@@ -6211,13 +6211,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 828,
+            "latency": 624,
             "confidence": 0.464,
             "confidenceSpread": 0.05
           },
           "concise": {
             "rank": 1,
-            "latency": 581,
+            "latency": 838,
             "confidence": 0.394,
             "confidenceSpread": 0.161
           }
@@ -6262,13 +6262,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 916,
+            "latency": 813,
             "confidence": 0.707,
             "confidenceSpread": 0.109
           },
           "concise": {
             "rank": 1,
-            "latency": 448,
+            "latency": 610,
             "confidence": 0.58,
             "confidenceSpread": 0.187
           }
@@ -6313,13 +6313,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 656,
+            "latency": 810,
             "confidence": 0.517,
             "confidenceSpread": 0.043
           },
           "concise": {
             "rank": 1,
-            "latency": 633,
+            "latency": 592,
             "confidence": 0.406,
             "confidenceSpread": 0.06
           }
@@ -6364,13 +6364,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 597,
+            "latency": 773,
             "confidence": 0.472,
             "confidenceSpread": 0.024
           },
           "concise": {
             "rank": 2,
-            "latency": 456,
+            "latency": 529,
             "confidence": 0.336,
             "confidenceSpread": 0.01
           }
@@ -6415,13 +6415,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 746,
+            "latency": 823,
             "confidence": 0.593,
             "confidenceSpread": 0.004
           },
           "concise": {
             "rank": 1,
-            "latency": 403,
+            "latency": 476,
             "confidence": 0.437,
             "confidenceSpread": 0.063
           }
@@ -6466,13 +6466,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 610,
+            "latency": 932,
             "confidence": 0.542,
             "confidenceSpread": 0.029
           },
           "concise": {
             "rank": 1,
-            "latency": 429,
+            "latency": 299,
             "confidence": 0.47,
             "confidenceSpread": 0.022
           }
@@ -6517,13 +6517,13 @@
         "128-nomic-embed-text-v2-moe-native": {
           "verbose": {
             "rank": 1,
-            "latency": 723,
+            "latency": 577,
             "confidence": 0.529,
             "confidenceSpread": 0.102
           },
           "concise": {
             "rank": 1,
-            "latency": 409,
+            "latency": 364,
             "confidence": 0.464,
             "confidenceSpread": 0.147
           }
@@ -6532,4 +6532,3 @@
     }
   ]
 }
-

@@ -37,19 +37,19 @@
       }
     },
     "128-nomic-embed-text-v2-moe-native": {
-      "timestamp": "2026-01-04T16:15:37.662Z",
+      "timestamp": "2026-01-04T16:41:11.619Z",
       "totalCases": 128,
       "verbose": {
         "top1Accuracy": 76.56,
         "top5Accuracy": 92.97,
-        "medianLatency": 839,
+        "medianLatency": 799,
         "medianConfidence": 0.542,
         "medianConfidenceSpread": 0.05
       },
       "concise": {
         "top1Accuracy": 72.66,
         "top5Accuracy": 92.19,
-        "medianLatency": 710,
+        "medianLatency": 703,
         "medianConfidence": 0.427,
         "medianConfidenceSpread": 0.068
       }
@@ -75,19 +75,19 @@
       }
     },
     "128-nomic-embed-text-v2-moe-native": {
-      "timestamp": "2026-01-04T16:17:08.083Z",
+      "timestamp": "2026-01-04T16:39:41.921Z",
       "totalCases": 128,
       "verbose": {
-        "top1Accuracy": 70.31,
+        "top1Accuracy": 72.66,
         "top5Accuracy": 92.19,
-        "medianLatency": 972,
-        "medianConfidence": 0.561,
-        "medianConfidenceSpread": 0.04
+        "medianLatency": 899,
+        "medianConfidence": 0.566,
+        "medianConfidenceSpread": 0.038
       },
       "concise": {
         "top1Accuracy": 61.72,
         "top5Accuracy": 79.69,
-        "medianLatency": 844,
+        "medianLatency": 777,
         "medianConfidence": 0.395,
         "medianConfidenceSpread": 0.068
       }
@@ -113,19 +113,19 @@
       }
     },
     "128-nomic-embed-text-v2-moe-native": {
-      "timestamp": "2026-01-04T16:18:16.726Z",
+      "timestamp": "2026-01-04T16:38:26.865Z",
       "totalCases": 128,
       "verbose": {
-        "top1Accuracy": 68.75,
+        "top1Accuracy": 71.88,
         "top5Accuracy": 89.06,
-        "medianLatency": 966,
-        "medianConfidence": 0.576,
-        "medianConfidenceSpread": 0.041
+        "medianLatency": 1016,
+        "medianConfidence": 0.577,
+        "medianConfidenceSpread": 0.042
       },
       "concise": {
         "top1Accuracy": 63.28,
         "top5Accuracy": 84.38,
-        "medianLatency": 814,
+        "medianLatency": 838,
         "medianConfidence": 0.372,
         "medianConfidenceSpread": 0.056
       }
@@ -151,23 +151,22 @@
       }
     },
     "128-nomic-embed-text-v2-moe-native": {
-      "timestamp": "2026-01-04T16:19:26.126Z",
+      "timestamp": "2026-01-04T16:35:49.242Z",
       "totalCases": 128,
       "verbose": {
-        "top1Accuracy": 55.47,
-        "top5Accuracy": 75.78,
-        "medianLatency": 896,
-        "medianConfidence": 0.545,
+        "top1Accuracy": 56.25,
+        "top5Accuracy": 77.34,
+        "medianLatency": 874,
+        "medianConfidence": 0.548,
         "medianConfidenceSpread": 0.053
       },
       "concise": {
         "top1Accuracy": 46.88,
         "top5Accuracy": 76.56,
-        "medianLatency": 760,
+        "medianLatency": 734,
         "medianConfidence": 0.342,
         "medianConfidenceSpread": 0.067
       }
     }
   }
 }
-
