@@ -1,0 +1,82 @@
+{
+  "id": "5759ef52-fddb-4b57-9e6f-ee4240e475e4",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.nace_codes": {
+      "name": "nace_codes",
+      "schema": "",
+      "columns": {
+        "code": {
+          "name": "code",
+          "type": "varchar(8)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "labels": {
+          "name": "labels",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "embeddings_en": {
+          "name": "embeddings_en",
+          "type": "vector(768)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "embeddings_es": {
+          "name": "embeddings_es",
+          "type": "vector(768)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "embeddings_fr": {
+          "name": "embeddings_fr",
+          "type": "vector(768)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "embeddings_de": {
+          "name": "embeddings_de",
+          "type": "vector(768)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

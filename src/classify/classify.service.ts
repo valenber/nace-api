@@ -36,6 +36,7 @@ export class ClassifyService {
     const results = await this.naceService.searchSimilar(
       normalizedText,
       MAX_MATCHES,
+      language,
     );
 
     return {

@@ -71,6 +71,19 @@ export function getEmbeddingText(code: FlattenedCode): string {
   return normalizedText;
 }
 
+export function getEmbeddingTextForLanguage(
+  code: FlattenedCode,
+  language: string,
+): string {
+  const label = code.labels[language] ?? code.labels.en;
+
+  if (language === 'en' && code.descriptions?.includes) {
+    return normalizeText(`${label}\n\nIncludes: ${code.descriptions.includes}`);
+  }
+
+  return normalizeText(label);
+}
+
 export function flattenNaceData(data: NaceData): FlattenedCode[] {
   const result: FlattenedCode[] = [];
 
