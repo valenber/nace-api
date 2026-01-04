@@ -4,10 +4,10 @@ Last updated: 2026-01-03
 
 ## Test Configuration
 
-- **Embedding model**: mxbai-embed-large via Ollama (1024 dimensions)
-- **Vector search**: pgvector with HNSW index (cosine similarity)
+- **Embedding model**: 128-nomic-embed-text-v2-moe via Ollama (1024 dimensions)
+- **Vector search**: cosine similarity raw search without index
 - **Test cases**: 256 business descriptions across 128 NACE classes covering 87 divisions
-- **Embedding content**: label (in English) + descriptions.includes if available
+- **Embedding content**: class label (in search language) + descriptions.includes if available
 
 ## Summary Results
 
@@ -59,18 +59,6 @@ Most failures are rank 2 - the correct code is second, not missing.
 
 4. **Completely missing (1 code)**:
    - 74.99 "All other professional activities n.e.c."
-
-## Embedding Optimization History - Top 1 Accuracy
-
-| Run                   | Cases | Verbose | Concise | Changes                            |
-| --------------------- | ----- | ------- | ------- | ---------------------------------- |
-| baseline              | 36    | 88.9%   | 80.6%   | Original embeddings                |
-| +includes             | 36    | 91.7%   | 77.8%   | Added descriptions.includes        |
-| -codes                | 36    | 97.2%   | 88.9%   | Stripped code prefixes from labels |
-| 128-baseline (OpenAI) | 128   | 82.0%   | 76.6%   | Expanded test set                  |
-| 128-mxbai-embed-large | 128   | 91.4%   | 86.7%   | Switched to Ollama mxbai model     |
-
-The switch from OpenAI `text-embedding-3-small` to `mxbai-embed-large` improved top-1 accuracy by ~10% on both verbose and concise queries.
 
 ## Statistical Confidence
 

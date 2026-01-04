@@ -1,0 +1,173 @@
+{
+  "en": {
+    "128-mxbai-embed-large": {
+      "timestamp": "2026-01-02T23:50:20.309Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 91.41,
+        "top5Accuracy": 99.22,
+        "medianLatency": 772,
+        "medianConfidence": 0.757,
+        "medianConfidenceSpread": 0.11
+      },
+      "concise": {
+        "top1Accuracy": 86.72,
+        "top5Accuracy": 99.22,
+        "medianLatency": 630,
+        "medianConfidence": 0.812,
+        "medianConfidenceSpread": 0.143
+      }
+    },
+    "128-nomic-embed-text-v2-moe": {
+      "timestamp": "2026-01-04T07:02:32.015Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 76.56,
+        "top5Accuracy": 92.97,
+        "medianLatency": 999,
+        "medianConfidence": 0.542,
+        "medianConfidenceSpread": 0.049
+      },
+      "concise": {
+        "top1Accuracy": 72.66,
+        "top5Accuracy": 92.19,
+        "medianLatency": 885,
+        "medianConfidence": 0.427,
+        "medianConfidenceSpread": 0.07
+      }
+    },
+    "128-nomic-embed-text-v2-moe-native": {
+      "timestamp": "2026-01-04T16:15:37.662Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 76.56,
+        "top5Accuracy": 92.97,
+        "medianLatency": 839,
+        "medianConfidence": 0.542,
+        "medianConfidenceSpread": 0.05
+      },
+      "concise": {
+        "top1Accuracy": 72.66,
+        "top5Accuracy": 92.19,
+        "medianLatency": 710,
+        "medianConfidence": 0.427,
+        "medianConfidenceSpread": 0.068
+      }
+    }
+  },
+  "es": {
+    "128-nomic-embed-text-v2-moe": {
+      "timestamp": "2026-01-04T07:05:36.843Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 67.19,
+        "top5Accuracy": 86.72,
+        "medianLatency": 884,
+        "medianConfidence": 0.505,
+        "medianConfidenceSpread": 0.037
+      },
+      "concise": {
+        "top1Accuracy": 60.94,
+        "top5Accuracy": 80.47,
+        "medianLatency": 767,
+        "medianConfidence": 0.393,
+        "medianConfidenceSpread": 0.066
+      }
+    },
+    "128-nomic-embed-text-v2-moe-native": {
+      "timestamp": "2026-01-04T16:17:08.083Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 70.31,
+        "top5Accuracy": 92.19,
+        "medianLatency": 972,
+        "medianConfidence": 0.561,
+        "medianConfidenceSpread": 0.04
+      },
+      "concise": {
+        "top1Accuracy": 61.72,
+        "top5Accuracy": 79.69,
+        "medianLatency": 844,
+        "medianConfidence": 0.395,
+        "medianConfidenceSpread": 0.068
+      }
+    }
+  },
+  "fr": {
+    "128-nomic-embed-text-v2-moe": {
+      "timestamp": "2026-01-04T07:06:59.267Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 65.63,
+        "top5Accuracy": 85.16,
+        "medianLatency": 923,
+        "medianConfidence": 0.517,
+        "medianConfidenceSpread": 0.04
+      },
+      "concise": {
+        "top1Accuracy": 64.06,
+        "top5Accuracy": 84.38,
+        "medianLatency": 767,
+        "medianConfidence": 0.372,
+        "medianConfidenceSpread": 0.057
+      }
+    },
+    "128-nomic-embed-text-v2-moe-native": {
+      "timestamp": "2026-01-04T16:18:16.726Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 68.75,
+        "top5Accuracy": 89.06,
+        "medianLatency": 966,
+        "medianConfidence": 0.576,
+        "medianConfidenceSpread": 0.041
+      },
+      "concise": {
+        "top1Accuracy": 63.28,
+        "top5Accuracy": 84.38,
+        "medianLatency": 814,
+        "medianConfidence": 0.372,
+        "medianConfidenceSpread": 0.056
+      }
+    }
+  },
+  "de": {
+    "128-nomic-embed-text-v2-moe": {
+      "timestamp": "2026-01-04T07:09:00.851Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 53.13,
+        "top5Accuracy": 77.34,
+        "medianLatency": 757,
+        "medianConfidence": 0.5,
+        "medianConfidenceSpread": 0.042
+      },
+      "concise": {
+        "top1Accuracy": 46.88,
+        "top5Accuracy": 76.56,
+        "medianLatency": 659,
+        "medianConfidence": 0.341,
+        "medianConfidenceSpread": 0.068
+      }
+    },
+    "128-nomic-embed-text-v2-moe-native": {
+      "timestamp": "2026-01-04T16:19:26.126Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 55.47,
+        "top5Accuracy": 75.78,
+        "medianLatency": 896,
+        "medianConfidence": 0.545,
+        "medianConfidenceSpread": 0.053
+      },
+      "concise": {
+        "top1Accuracy": 46.88,
+        "top5Accuracy": 76.56,
+        "medianLatency": 760,
+        "medianConfidence": 0.342,
+        "medianConfidenceSpread": 0.067
+      }
+    }
+  }
+}
+

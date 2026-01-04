@@ -328,11 +328,22 @@ async function runTests() {
 
   // calculate and store summary
   const summary = calculateRunSummary(testCases, runName);
-  if (!data.summary) {
-    data.summary = {};
+
+  const summaryFile = 'classification-benchmark.summary.json';
+  const summaryFilePath = path.join(__dirname, '../docs', summaryFile);
+
+  let summaryData: Record<string, Record<string, RunSummary>>;
+  try {
+    summaryData = JSON.parse(fs.readFileSync(summaryFilePath, 'utf-8'));
+  } catch (error) {
+    console.error(`Error reading summary file: ${error}`);
+    process.exit(1);
   }
-  data.summary[runName] = summary;
-  fs.writeFileSync(testFilePath, JSON.stringify(data, null, 2));
+  if (!summaryData[language]) {
+    summaryData[language] = {};
+  }
+  summaryData[language][runName] = summary;
+  fs.writeFileSync(summaryFilePath, JSON.stringify(summaryData, null, 2));
 
   // print summary
   console.log('\n--- Summary ---');
