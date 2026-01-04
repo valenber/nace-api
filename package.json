@@ -20,7 +20,9 @@
     "test:cov": "node --env-file=.env.test node_modules/.bin/jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "node --env-file=.env.test node_modules/.bin/jest --config ./test/jest-e2e.json --forceExit",
-    "types": "tsc --noEmit"
+    "types": "tsc --noEmit",
+    "drizzle:generate:main": "drizzle-kit generate --config ./drizzle.config.ts",
+    "drizzle:generate:vector": "drizzle-kit generate --config ./drizzle.config.vector.ts"
   },
   "dependencies": {
     "@knaadh/nestjs-drizzle-postgres": "1.2.0",
@@ -89,11 +91,7 @@
     "typescript-eslint": "^8.51.0"
   },
   "jest": {
-    "moduleFileExtensions": [
-      "js",
-      "json",
-      "ts"
-    ],
+    "moduleFileExtensions": ["js", "json", "ts"],
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
@@ -102,9 +100,7 @@
     "moduleNameMapper": {
       "^(\\.{1,2}/.*)\\.js$": "$1"
     },
-    "collectCoverageFrom": [
-      "**/*.(t|j)s"
-    ],
+    "collectCoverageFrom": ["**/*.(t|j)s"],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"
   }

@@ -23,6 +23,9 @@ const schema = z
     // redis (optional in dev/test, required in production)
     REDIS_URL: z.string().url().optional(),
 
+    // URL for vector storage database
+    VECTOR_STORAGE_URL: z.string().url(),
+
     // auth - never default secrets
     JWT_SECRET: z.string().min(32),
     JWT_ACCESS_TOKEN_TTL: z.coerce.number().int().positive().default(1800),
@@ -72,6 +75,9 @@ export const config = {
   redis: {
     url: env.REDIS_URL,
     enabled: !!env.REDIS_URL,
+  },
+  vectorStorage: {
+    url: env.VECTOR_STORAGE_URL,
   },
   auth: {
     jwtSecret: env.JWT_SECRET,
