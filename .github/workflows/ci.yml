@@ -133,6 +133,7 @@ jobs:
         run: |
           cat > .env.test << EOF
           DATABASE_URL=postgresql://test:test@localhost:5432/test
+          VECTOR_STORAGE_URL=postgresql://test:test@localhost:5432/test
           JWT_SECRET=test-secret-key-for-ci-at-least-32-chars
           EMAIL_TRANSPORT=console
           OPENAI_API_KEY=sk-xxxxxxxxxxxxx
@@ -182,6 +183,7 @@ jobs:
         run: |
           cat > .env.test << EOF
           DATABASE_URL=postgresql://test_user:test_password@localhost:5432/test_db
+          VECTOR_STORAGE_URL=postgresql://test:test@localhost:5432/test
           JWT_SECRET=test-secret-key-for-ci-at-least-32-chars
           JWT_ACCESS_TOKEN_TTL=1800
           JWT_REFRESH_TOKEN_TTL=604800
