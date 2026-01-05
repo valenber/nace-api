@@ -4,13 +4,24 @@ import { ApiKeyGuard } from '../api-keys/guards/api-key.guard';
 import { ApiKeyThrottlerGuard } from '../api-keys/guards/api-key-throttler.guard';
 import { SubscriptionUsageGuard } from '../subscription/subscription-usage.guard';
 import { ClassifyService } from './classify.service';
-import { ClassifyDto } from './dto/classify.dto';
+import { ClassifyDto, ClassifyResultDto } from './dto/classify.dto';
 import { config } from '../config';
+import {
+  ApiHeader,
+  ApiOkResponse,
+  ApiUnauthorizedResponse,
+} from '@nestjs/swagger';
 
 @Controller('classify')
 export class ClassifyController {
   constructor(private readonly classifyService: ClassifyService) {}
 
+  @ApiHeader({
+    name: 'Authorization',
+    description: 'Private API key',
+  })
+  @ApiOkResponse({ type: ClassifyResultDto })
+  @ApiUnauthorizedResponse()
   @Post()
   @HttpCode(200)
   @UseGuards(ApiKeyGuard, ApiKeyThrottlerGuard, SubscriptionUsageGuard)

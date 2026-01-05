@@ -7,6 +7,9 @@ import helmet from 'helmet';
 import { logSystem } from './logger/logger.config';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { config } from './config';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { ClassifyModule } from './classify/classify.module';
+import { RedocModule } from '@andrewronscki/nestjs-redoc';
 
 async function bootstrap() {
   const { port, nodeEnv } = config.server;
@@ -112,6 +115,20 @@ async function bootstrap() {
 
   // Parse cookies
   app.use(cookieParser());
+
+  // API documentation with Swagger and Redoc
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('NACE codes API')
+    .setDescription('API documentation for NACE codes service')
+    .setVersion('1.0')
+    .build();
+  const documentFactory = () =>
+    SwaggerModule.createDocument(app, swaggerConfig, {
+      include: [ClassifyModule],
+    });
+  await RedocModule.setup('/api/docs', app, documentFactory(), {
+    title: 'NACE codes API Docs',
+  });
 
   await app.listen(port);
 
