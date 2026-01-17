@@ -55,8 +55,13 @@ async function main() {
   const rawData = readFileSync(jsonPath, 'utf-8');
   const data: NaceData = JSON.parse(rawData);
 
+  console.log('Loading class descriptions...');
+  const classDescriptions: Record<string, Record<string, string>> = JSON.parse(
+    readFileSync('docs/nace-class-includes.json', 'utf-8'),
+  );
+
   console.log('Flattening hierarchy...');
-  const allCodes = flattenNaceData(data);
+  const allCodes = flattenNaceData(data, classDescriptions);
   let codes = allCodes.filter((c) => c.level === 'class');
 
   if (benchmarkOnly) {
