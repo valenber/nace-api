@@ -54,7 +54,7 @@
     "pino-http": "11.0.0",
     "postgres": "3.4.7",
     "reflect-metadata": "0.2.2",
-    "resend": "6.6.0",
+    "resend": "6.7.0",
     "rotating-file-stream": "3.2.7",
     "rxjs": "7.8.2",
     "zod": "4.3.5"
