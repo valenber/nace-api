@@ -61,14 +61,14 @@ export function normalizeText(input: string): string {
 }
 
 export function getEmbeddingText(code: FlattenedCode): string {
-  const text = code.labels.en;
+  const label = code.labels.en;
+  const desc = code.descriptions?.en;
 
-  if (code.descriptions?.includes) {
-    return `${text}\n\nIncludes: ${code.descriptions.includes}`;
+  if (desc) {
+    return normalizeText(`${label}\n\n${desc}`);
   }
 
-  const normalizedText = normalizeText(text);
-  return normalizedText;
+  return normalizeText(label);
 }
 
 export function getEmbeddingTextForLanguage(
@@ -76,15 +76,19 @@ export function getEmbeddingTextForLanguage(
   language: string,
 ): string {
   const label = code.labels[language] ?? code.labels.en;
+  const desc = code.descriptions?.[language] ?? code.descriptions?.en;
 
-  if (code.descriptions?.includes) {
-    return normalizeText(`${label}\n\nIncludes: ${code.descriptions.includes}`);
+  if (desc) {
+    return normalizeText(`${label}\n\n${desc}`);
   }
 
   return normalizeText(label);
 }
 
-export function flattenNaceData(data: NaceData): FlattenedCode[] {
+export function flattenNaceData(
+  data: NaceData,
+  classDescriptions?: Record<string, Record<string, string>>,
+): FlattenedCode[] {
   const result: FlattenedCode[] = [];
 
   for (const section of Object.values(data)) {
@@ -120,7 +124,7 @@ export function flattenNaceData(data: NaceData): FlattenedCode[] {
             level: 'class',
             parentCode: group.code,
             labels: naceClass.labels,
-            descriptions: nonEmptyOrNull(naceClass.descriptions),
+            descriptions: classDescriptions?.[naceClass.code] ?? null,
             ancestry: {
               section: section.labels,
               division: division.labels,

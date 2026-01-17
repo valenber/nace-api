@@ -91,17 +91,27 @@ describe('flattenNaceData', () => {
     expect(sectionA?.labels).toEqual({ en: 'Agriculture', fr: 'Agriculture' });
   });
 
-  it('sets descriptions to object when non-empty', () => {
+  it('sets class descriptions to null when no external descriptions provided', () => {
     const result = flattenNaceData(mockNaceData);
     const class0111 = result.find((c) => c.code === '01.11');
-
-    expect(class0111?.descriptions).toEqual({ en: 'Includes wheat and spelt' });
-  });
-
-  it('sets descriptions to null when empty', () => {
-    const result = flattenNaceData(mockNaceData);
     const class0112 = result.find((c) => c.code === '01.12');
 
+    expect(class0111?.descriptions).toBeNull();
+    expect(class0112?.descriptions).toBeNull();
+  });
+
+  it('uses external classDescriptions for class-level entries', () => {
+    const classDescriptions = {
+      '01.11': { en: 'Wheat cultivation', es: 'Cultivo de trigo' },
+    };
+    const result = flattenNaceData(mockNaceData, classDescriptions);
+    const class0111 = result.find((c) => c.code === '01.11');
+    const class0112 = result.find((c) => c.code === '01.12');
+
+    expect(class0111?.descriptions).toEqual({
+      en: 'Wheat cultivation',
+      es: 'Cultivo de trigo',
+    });
     expect(class0112?.descriptions).toBeNull();
   });
 
@@ -137,12 +147,12 @@ describe('flattenNaceData', () => {
 });
 
 describe('getEmbeddingText', () => {
-  const classWithAncestry: FlattenedCode = {
+  const classWithDescription: FlattenedCode = {
     code: '47.21',
     level: 'class',
     parentCode: '47.2',
     labels: { en: 'Retail sale of fruit and vegetables' },
-    descriptions: { includes: 'fresh and organic produce' },
+    descriptions: { en: 'This class includes fresh and organic produce' },
     ancestry: {
       section: { en: 'Wholesale and retail trade' },
       division: { en: 'Retail trade' },
@@ -150,7 +160,7 @@ describe('getEmbeddingText', () => {
     },
   };
 
-  const classWithoutIncludes: FlattenedCode = {
+  const classWithoutDescription: FlattenedCode = {
     code: '47.22',
     level: 'class',
     parentCode: '47.2',
@@ -163,17 +173,17 @@ describe('getEmbeddingText', () => {
     },
   };
 
-  it('builds text with label and includes', () => {
-    const result = getEmbeddingText(classWithAncestry);
+  it('builds text with label and description', () => {
+    const result = getEmbeddingText(classWithDescription);
 
     expect(result).toBe(
-      'Retail sale of fruit and vegetables\n\nIncludes: fresh and organic produce',
+      'retail sale of fruit and vegetables this class includes fresh and organic produce',
     );
   });
 
-  it('builds text with label only when no includes', () => {
-    const result = getEmbeddingText(classWithoutIncludes);
+  it('builds text with label only when no description', () => {
+    const result = getEmbeddingText(classWithoutDescription);
 
-    expect(result).toBe('Retail sale of meat');
+    expect(result).toBe('retail sale of meat');
   });
 });
