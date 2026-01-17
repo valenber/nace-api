@@ -20,6 +20,7 @@
     "test:cov": "node --env-file=.env.test node_modules/.bin/jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "node --env-file=.env.test node_modules/.bin/jest --config ./test/jest-e2e.json --forceExit",
+    "test:scripts": "jest --config ./scripts/jest.config.json",
     "types": "tsc --noEmit",
     "drizzle:generate:main": "drizzle-kit generate --config ./drizzle.config.ts",
     "drizzle:generate:vector": "drizzle-kit generate --config ./drizzle.config.vector.ts"
