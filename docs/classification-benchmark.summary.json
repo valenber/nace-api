@@ -167,6 +167,24 @@
         "medianConfidence": 0.342,
         "medianConfidenceSpread": 0.067
       }
+    },
+    "128-nomic-embed-text-v2-moe-native-includes": {
+      "timestamp": "2026-01-17T07:27:26.432Z",
+      "totalCases": 128,
+      "verbose": {
+        "top1Accuracy": 57.03,
+        "top5Accuracy": 77.34,
+        "medianLatency": 680,
+        "medianConfidence": 0.55,
+        "medianConfidenceSpread": 0.054
+      },
+      "concise": {
+        "top1Accuracy": 46.88,
+        "top5Accuracy": 76.56,
+        "medianLatency": 591,
+        "medianConfidence": 0.346,
+        "medianConfidenceSpread": 0.067
+      }
     }
   }
 }

@@ -57,7 +57,7 @@ async function main() {
 
   console.log('Loading class descriptions...');
   const classDescriptions: Record<string, Record<string, string>> = JSON.parse(
-    readFileSync('docs/nace-class-descriptions.json', 'utf-8'),
+    readFileSync('docs/nace-class-includes.json', 'utf-8'),
   );
 
   console.log('Flattening hierarchy...');
