@@ -223,6 +223,14 @@ select:disabled {
   cursor: not-allowed;
 }
 
+input[type='submit']:disabled,
+button:disabled {
+  background-color: var(--color-border);
+  color: var(--color-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 form input + label,
 form textarea + label,
 form select + label {

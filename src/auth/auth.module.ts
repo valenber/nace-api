@@ -7,6 +7,7 @@ import { LocalStrategy } from './local.strategy';
 import { JwtStrategy } from './jwt.strategy';
 import { PasswordService } from './password.service';
 import { HibpService } from './hibp.service';
+import { TurnstileService } from './turnstile.service';
 import { UserModule } from '../user/user.module';
 import { jwtConstants } from './constants';
 
@@ -36,6 +37,7 @@ import { jwtConstants } from './constants';
     JwtStrategy,
     PasswordService,
     HibpService,
+    TurnstileService,
   ],
 })
 export class AuthModule {}

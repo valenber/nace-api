@@ -45,6 +45,10 @@ const schema = z
     EMAIL_FROM_NAME: z.string().optional(),
     APP_URL: z.string().url().optional(),
 
+    // captcha
+    TURNSTILE_SITE_KEY: z.string().optional(),
+    TURNSTILE_SECRET_KEY: z.string().optional(),
+
     OPENAI_API_KEY: z.string().min(1),
 
     // embedding
@@ -97,6 +101,10 @@ export const config = {
     from: env.EMAIL_FROM,
     fromName: env.EMAIL_FROM_NAME,
     appUrl: env.APP_URL,
+  },
+  turnstile: {
+    siteKey: env.TURNSTILE_SITE_KEY,
+    secretKey: env.TURNSTILE_SECRET_KEY,
   },
   subscription: {
     tierLimits: {
