@@ -83,7 +83,7 @@
     "prettier": "^3.8.1",
     "source-map-support": "^0.5.21",
     "stylelint": "^16.26.1",
-    "stylelint-config-standard": "^39.0.1",
+    "stylelint-config-standard": "^40.0.0",
     "supertest": "^7.2.2",
     "testcontainers": "^11.11.0",
     "ts-jest": "^29.4.6",
