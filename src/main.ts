@@ -111,7 +111,26 @@ async function bootstrap() {
   app.useBodyParser('urlencoded', { limit: '10kb', extended: true });
 
   // Security: Set security headers
-  app.use(helmet());
+  // Configure CSP to allow Turnstile CAPTCHA from Cloudflare
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: [
+            "'self'",
+            "'unsafe-inline'",
+            'https://challenges.cloudflare.com',
+          ],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+          imgSrc: ["'self'", 'data:', 'https://challenges.cloudflare.com'],
+          frameSrc: ['https://challenges.cloudflare.com'],
+          connectSrc: ["'self'", 'https://challenges.cloudflare.com'],
+          formAction: ["'self'"],
+        },
+      },
+    }),
+  );
 
   // Parse cookies
   app.use(cookieParser());

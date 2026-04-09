@@ -27,6 +27,7 @@ import { EmailThrottlerGuard } from '../email/guards/email-throttler.guard';
 import { hashEmail } from '../email/utils/email-hash.util';
 import { HibpService } from './hibp.service';
 import { PasswordService } from './password.service';
+import { TurnstileService } from './turnstile.service';
 import { config } from '../config';
 
 const { ACCESS_TOKEN, REFRESH_TOKEN } = COOKIE_NAMES;
@@ -52,6 +53,7 @@ export class AuthController {
     private emailService: EmailService,
     private passwordService: PasswordService,
     private hibpService: HibpService,
+    private turnstileService: TurnstileService,
   ) {}
 
   @Post('register')
@@ -59,6 +61,12 @@ export class AuthController {
   @Throttle({ default: { limit: 3, ttl: 3600000 } })
   @UseGuards(EmailThrottlerGuard)
   async register(@Body() registerDto: RegisterDto, @Req() req: ExpressRequest) {
+    // Validate CAPTCHA token before proceeding
+    await this.turnstileService.validate(
+      registerDto.captchaToken,
+      req.ip || undefined,
+    );
+
     const token = this.authService.generateRegistrationToken(registerDto.email);
 
     await this.emailService.sendRegistrationEmail(registerDto.email, token);
@@ -262,5 +270,16 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   getMe(@Req() req: AuthedRequest) {
     return { email: req.user.email };
+  }
+
+  /**
+   * Get public configuration for CAPTCHA
+   */
+  @Get('captcha-config')
+  getCaptchaConfig() {
+    return {
+      siteKey: config.turnstile.siteKey || '',
+      enabled: !!config.turnstile.secretKey,
+    };
   }
 }
